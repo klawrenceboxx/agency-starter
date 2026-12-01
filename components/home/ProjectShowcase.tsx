@@ -8,7 +8,7 @@ const projects = [
     description:
       "An e-commerce website for professional GPR and PDR tools.",
     tags: ["Shopify", "Klaviyo email flows", "Technical SEO"],
-    image: "/projects/camautopro-mockup.png",
+    image: "/projects/camautopro-mockup.webp",
     imageAlt:
       "CamAutoPro e-commerce website shown on desktop and mobile devices",
     url: "https://camautopro.com",
@@ -21,7 +21,7 @@ const projects = [
     description:
       "My own e-commerce website, built with the same conversion-first approach I use for clients.",
     tags: ["Next.js e-commerce", "Responsive", "Mobile optimized"],
-    image: "/projects/postergenius-mockup.png",
+    image: "/projects/postergenius-mockup.webp",
     imageAlt:
       "PosterGenius e-commerce website shown on desktop and mobile devices",
     url: "https://postergenius.ca",

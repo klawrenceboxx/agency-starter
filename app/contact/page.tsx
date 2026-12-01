@@ -2,7 +2,7 @@ import { CALENDLY_URL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_E164 } from '@/lib/sit
 import styles from './contact.module.css'
 
 export const metadata = {
-  title: 'Contact',
+  title: 'Contact: Free Strategy Call in Vaughan',
   description: 'Book a free strategy call with Boxx Automations in Vaughan, or call and text directly. Get help with your website and automated email follow-up.',
   alternates: { canonical: '/contact' },
 }

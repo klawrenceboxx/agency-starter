@@ -50,6 +50,9 @@ export default function GuidesIndex() {
               </li>
             ))}
           </ul>
+          <p className={styles.muted}>
+            Also free: <Link href="/mood">Mood to Motion, a three-colour AI design skill &rarr;</Link>
+          </p>
         </div>
       </section>
 

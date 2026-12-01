@@ -5,9 +5,9 @@ import { milestones } from './journey-data'
 import styles from './about.module.css'
 
 export const metadata = {
-  title: 'About',
+  title: 'About the Founder in Vaughan',
   alternates: { canonical: '/about' },
-  description: 'Meet Kaleel Lawrence-Boxx, engineer, developer, and founder of BOXX Automations. Discover the journey behind a founder-led approach to websites and automated follow-ups.',
+  description: 'Meet Kaleel Lawrence-Boxx, engineer, developer and founder of BOXX Automations. See the founder-led approach to websites and automated follow-up.',
 }
 
 export default function AboutPage() {

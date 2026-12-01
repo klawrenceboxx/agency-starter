@@ -21,7 +21,7 @@ export const LOCAL_PAGES: LocalPage[] = [
   {
     // target: "web design vaughan" (320/mo, KD 12) + "website design vaughan" (170/mo, KD 7)
     slug: 'web-design-vaughan',
-    metaTitle: 'Web Design Vaughan | Websites That Turn Visitors Into Customers',
+    metaTitle: 'Web Design Vaughan | Sites That Convert',
     metaDescription:
       'Web design in Vaughan built to turn more visitors into customers. Fast, mobile-first sites with a 30-day money-back guarantee. Get a free audit.',
     eyebrow: 'Web design in Vaughan',
@@ -82,7 +82,7 @@ export const LOCAL_PAGES: LocalPage[] = [
     // target: "seo vaughan" (590/mo, KD 19), "seo services vaughan" (260/mo, KD 20),
     // "seo company vaughan" (260/mo, KD 14), "local seo vaughan" (70/mo, KD 11)
     slug: 'seo-vaughan',
-    metaTitle: 'SEO Services Vaughan | Local SEO That Brings You Leads',
+    metaTitle: 'SEO Services Vaughan | Local Leads',
     metaDescription:
       'SEO for Vaughan businesses. Search fixes, local search setup, and a site built to turn the visits you get into leads. Start with a free audit.',
     eyebrow: 'SEO in Vaughan',
@@ -126,7 +126,7 @@ export const LOCAL_PAGES: LocalPage[] = [
   {
     // target: "web design markham" (480/mo, KD 12)
     slug: 'web-design-markham',
-    metaTitle: 'Web Design Markham | Conversion-Focused Websites',
+    metaTitle: 'Web Design Markham | Convert More Leads',
     metaDescription:
       'Web design for Markham businesses. Websites planned around one goal: more calls, bookings, and sales. 30-day money-back guarantee. Free audit.',
     eyebrow: 'Web design in Markham',
@@ -175,7 +175,7 @@ export const LOCAL_PAGES: LocalPage[] = [
   {
     // target: "web design richmond hill" (390/mo, KD 17)
     slug: 'web-design-richmond-hill',
-    metaTitle: 'Web Design Richmond Hill | Websites That Convert',
+    metaTitle: 'Web Design Richmond Hill | Convert Leads',
     metaDescription:
       'Richmond Hill web design focused on results. Clear messaging, fast mobile pages, and a free audit to show where your site loses leads.',
     eyebrow: 'Web design in Richmond Hill',
@@ -224,7 +224,7 @@ export const LOCAL_PAGES: LocalPage[] = [
     // target: "email marketing agency toronto" (90/mo, KD 9), "klaviyo agency" (30/mo),
     // "email automation services" (40/mo). Low volume: this page exists mainly to convert, not to rank.
     slug: 'email-marketing-automation',
-    metaTitle: 'Email Marketing Automation | Klaviyo Setup for GTA Businesses',
+    metaTitle: 'Email Marketing Automation | Klaviyo GTA',
     metaDescription:
       'Automated welcome, nurture, abandoned cart and win-back emails for GTA businesses. 90-day money-back guarantee. Start with a free audit.',
     eyebrow: 'Automated email follow-up',

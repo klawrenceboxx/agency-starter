@@ -374,7 +374,7 @@ section {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #2a0a4a url('/hero-bg.png') center / cover no-repeat; /* fallback while video loads / reduced motion */
+  background: #2a0a4a url('/hero-bg.webp') center / cover no-repeat; /* fallback while video loads / reduced motion */
 }
 /* Readability: darker on the left where the copy sits */
 .hero::after {

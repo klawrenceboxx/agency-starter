@@ -18,9 +18,9 @@ export const KLAVIYO_POSTS: Post[] = [
     // primary: "klaviyo pricing" (480, KD 26)
     // cluster: "klaviyo vs mailchimp" (50, KD 32), "klaviyo vs omnisend" (20)
     slug: 'klaviyo-pricing',
-    metaTitle: 'Klaviyo Pricing in Canada (2026): Free Plan, Tiers & Real Cost',
+    metaTitle: 'Klaviyo Pricing in Canada (2026): Plans & Real Cost',
     metaDescription:
-      'Klaviyo cost per month in Canada: the free plan, US-dollar prices from 500 to 50,000 active profiles, the SMS add-on, CASL basics and how to keep your bill down.',
+      'Klaviyo cost per month in Canada: the free plan, US-dollar prices from 500 to 50,000 profiles, the SMS add-on, CASL basics and how to keep your bill down.',
     h1: 'Klaviyo pricing in Canada: what you really pay in 2026',
     quickAnswer:
       "Klaviyo is free for up to 250 active profiles and 500 email sends a month. Paid email plans start around US$20 a month for 500 profiles, US$30 for 1,000, US$60 for 2,500 and US$100 for 5,000. Your price depends on how many active profiles you have, not how many emails you send.",

@@ -46,7 +46,6 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: 'website',
       siteName: settings?.companyName || 'Boxx Automations',
-      url: settings?.siteUrl,
     },
     // Preview deployments must never be indexed; only the production deployment is.
     robots: process.env.VERCEL_ENV === 'preview' ? { index: false, follow: false } : { index: true, follow: true },

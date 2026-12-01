@@ -12,42 +12,39 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ])
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/mood`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: siteUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${siteUrl}/services`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${siteUrl}/case-studies`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${siteUrl}/how-it-works`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${siteUrl}/partners`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${siteUrl}/tools/missed-lead-calculator`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${siteUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${siteUrl}/contact`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.6 },
+    { url: `${siteUrl}/mood`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: siteUrl, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${siteUrl}/services`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/case-studies`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/how-it-works`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/partners`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${siteUrl}/tools/missed-lead-calculator`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${siteUrl}/about`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${siteUrl}/contact`, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${siteUrl}/privacy`, lastModified: new Date('2026-10-15'), changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteUrl}/terms`, lastModified: new Date('2026-10-15'), changeFrequency: 'yearly', priority: 0.3 },
   ]
 
   const servicePages: MetadataRoute.Sitemap = serviceslugs.map((s) => ({
     url: `${siteUrl}/services/${s.slug}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 0.7,
   }))
 
   const caseStudyPages: MetadataRoute.Sitemap = caseStudySlugs.map((s) => ({
     url: `${siteUrl}/case-studies/${s.slug}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 0.7,
   }))
 
   const localPages: MetadataRoute.Sitemap = LOCAL_PAGES.map((p) => ({
     url: `${siteUrl}/services/${p.slug}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 0.7,
   }))
 
   const blogPages: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/blog`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${siteUrl}/blog`, changeFrequency: 'monthly', priority: 0.6 },
     ...POSTS.map((p) => ({
       url: `${siteUrl}/blog/${p.slug}`,
       lastModified: new Date(p.updated),
@@ -57,10 +54,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   const guidePages: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/guides`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${siteUrl}/guides`, changeFrequency: 'weekly', priority: 0.7 },
     ...GUIDES.map((g) => ({
       url: `${siteUrl}/guides/${g.slug}`,
-      lastModified: g.published ? new Date(g.published) : new Date(),
+      ...(g.published ? { lastModified: new Date(g.published) } : {}),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

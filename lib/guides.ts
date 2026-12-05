@@ -5,6 +5,7 @@ import addOneColour from '@/content/guides/add-one-colour-design-kit.json'
 import classifiedFile from '@/content/guides/classified-file-animation.json'
 import landingPageChecklist from '@/content/guides/landing-page-checklist.json'
 import claudeVideoEditingLevels from '@/content/guides/claude-video-editing-levels.json'
+import tenReactBitsBackgrounds from '@/content/guides/ten-react-bits-backgrounds.json'
 
 export type GuideTool = {
   job: string
@@ -22,6 +23,9 @@ export type GuideStep = {
   title: string
   prompt: string
   check: string
+  // Optional short looping preview above the prompt (visual guides, 007). The PDF shows the poster.
+  clip?: string
+  poster?: string
 }
 
 export type ChecklistItem = { id: string; title: string; desc: string; audit: string; build: string }
@@ -56,7 +60,7 @@ export type Guide = {
 }
 
 // Newest first.
-export const GUIDES: Guide[] = [claudeVideoEditingLevels as Guide, landingPageChecklist as Guide, classifiedFile, addOneColour, networkingFollowUp]
+export const GUIDES: Guide[] = [tenReactBitsBackgrounds as Guide, claudeVideoEditingLevels as Guide, landingPageChecklist as Guide, classifiedFile, addOneColour, networkingFollowUp]
 
 export function getGuide(slug: string) {
   return GUIDES.find((g) => g.slug === slug)

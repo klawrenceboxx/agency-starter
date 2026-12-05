@@ -19,6 +19,14 @@ const auditUrl = `${SITE}/audit?${tags('pdf-cta', 'audit-button')}`
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const brackets = (s) => esc(s).replace(/(\[[^\]]+\])/g, '<mark>$1</mark>')
 const builtWith = g.tools.filter((t) => t.used_in_video).slice(0, 2).map((t) => t.name.replace(/\s*\(.*\)\s*/, '').toUpperCase()).join(' + ')
+// Step posters (visual guides) are inlined so the PDF needs no server.
+const poster = (s) => {
+  if (!s.poster) return ''
+  const file = path.join(root, 'public', s.poster)
+  if (!fs.existsSync(file)) return ''
+  const ext = path.extname(file).slice(1).replace('jpg', 'jpeg')
+  return `<img class="poster" alt="" src="data:image/${ext};base64,${fs.readFileSync(file).toString('base64')}">`
+}
 const notes = (g.build_notes || '').split('\n').map((s) => s.trim()).filter(Boolean)
 const monoFace = process.env.GUIDE_MONO_FONT
   ? `@font-face { font-family: 'JetBrains Mono'; src: url('file://${process.env.GUIDE_MONO_FONT}'); }`
@@ -57,6 +65,7 @@ code, mark { background: #f1e3ff; color: #5a0a92; border-radius: 3px; padding: 0
 .num { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #9c16f4; display: grid; place-items: center; font-weight: 700; font-size: 13pt; flex-shrink: 0; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font-size: 9.5pt; line-height: 1.6; background: #faf7fd; border: 1px solid #e7ddf2; border-radius: 12px; padding: 14px 16px; }
 pre.long { font-size: 9pt; line-height: 1.5; }
+.poster { display: block; width: 100%; max-width: 5in; height: auto; border-radius: 12px; margin: 0 0 12px; }
 .pbar { display: flex; justify-content: space-between; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: #5b5566; margin: 0 0 6px; }
 .check { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: #e9f8f1; border: 1px solid #a8e2c8; break-inside: avoid; }
 .check b { color: #1fa971; }
@@ -103,6 +112,7 @@ a { color: #7a10c4; }
 ${g.steps.map((s) => `
 <section class="step">
   <div class="stephead"><div class="num">${esc(s.number)}</div><div><span class="label">${esc(s.phase)}</span><h3>${esc(s.title)}</h3></div></div>
+  ${poster(s)}
   <div class="pbar"><span>Prompt ${Number(s.number)}</span><span>Copy everything in the box</span></div>
   <pre${s.prompt.length > 3000 ? ' class="long"' : ''}>${brackets(s.prompt)}</pre>
   <p class="check"><b>✓</b> ${esc(s.check)}</p>

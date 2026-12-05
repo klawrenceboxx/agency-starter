@@ -2,7 +2,7 @@
   "name": "BOXX - Guide Delivery",
   "nodes": [
     {
-      "id": "c9ed18fa-71ae-4237-8b42-3adc7593da56",
+      "id": "d673dfb9-d57d-4997-b866-4adc662d91d0",
       "position": [
         0,
         200
@@ -10,7 +10,7 @@
       "name": "Guide form webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "webhookId": "34432420-61ec-4e02-bf1b-6bd2f824a906",
+      "webhookId": "d1139d1d-9604-4343-9a99-033d82a878ef",
       "parameters": {
         "httpMethod": "POST",
         "path": "boxx-guide",
@@ -21,7 +21,7 @@
       }
     },
     {
-      "id": "1eb79a9d-8852-4c56-aff4-b23ebc23866f",
+      "id": "8f7c9924-7490-4f0c-a66b-573047d2e75a",
       "position": [
         260,
         200
@@ -31,11 +31,11 @@
       "typeVersion": 2,
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "// ====== BOXX GUIDE DELIVERY CONFIG (secrets live in n8n Credentials, not here) ======\n// Same sheet, sender and unsubscribe group as the other BOXX workflows.\nreturn [{ json: {\n  sheetId: '16s4qGSyevCuW_aZjPkbQDoDForhP7V-DzIqXQihAG6g',\n  siteUrl: 'https://boxxautomations.space',\n  fromEmail: 'hello@boxxautomations.space',\n  fromName: 'Kaleel at BOXX',\n  replyTo: 'hello@boxxautomations.space',\n  mailingAddress: '54 Cannes Ave, Vaughan, ON, Canada',\n  asmGroupId: 42909, // SendGrid unsubscribe group. Unsubscribes here also stop the weekly email.\n  resendWindowMinutes: 10, // Same email + same guide inside this window: no second send.\n  // Generated from content/guides/*.json by n8n/build-guide-workflow.js\n  guides: {\n    \"add-one-colour-design-kit\": {\n      \"number\": \"003\",\n      \"title\": \"The Add One Colour Design Kit\",\n      \"promise\": \"Make three art-directed website heroes from two quiet colours and one loud one: a Claude skill plans the designs and writes the briefs, and a ChatGPT setup makes the images.\",\n      \"prompts\": 5,\n      \"label\": \"\",\n      \"builtWith\": \"CLAUDE + CHATGPT\",\n      \"pdfPath\": \"/guides/pdf/add-one-colour-design-kit.pdf\",\n      \"cover\": \"/guides/add-one-colour-design-kit-cover.jpg\"\n    },\n    \"classified-file-animation\": {\n      \"number\": \"004\",\n      \"title\": \"The Classified File Animation\",\n      \"promise\": \"Turn any photo into a classified file that redacts itself: pages flip like a declassified dossier, and your subject is drawn out of the redaction bars. One Claude prompt, no editing software.\",\n      \"prompts\": 3,\n      \"label\": \"\",\n      \"builtWith\": \"CLAUDE + BACKGROUND REMOVER\",\n      \"pdfPath\": \"/guides/pdf/classified-file-animation.pdf\",\n      \"cover\": \"/guides/classified-file-animation-cover.jpg\"\n    },\n    \"claude-video-editing-levels\": {\n      \"number\": \"006\",\n      \"title\": \"The 3 Levels of Claude Video Editing\",\n      \"promise\": \"Upload a raw phone video to Claude and get it back with the gaps cut, captions and on-screen text added, and edited in the style of a creator you like.\",\n      \"prompts\": 3,\n      \"label\": \"\",\n      \"builtWith\": \"CLAUDE + FFMPEG\",\n      \"pdfPath\": \"/guides/pdf/claude-video-editing-levels.pdf\",\n      \"cover\": \"/guides/claude-video-editing-levels-cover.jpg\"\n    },\n    \"landing-page-checklist\": {\n      \"number\": \"005\",\n      \"title\": \"The Landing Page Checklist\",\n      \"promise\": \"Score your landing page in two minutes with my 10-point Leak Report, then fix it with the full 11-phase, 77-item conversion framework I use on every build.\",\n      \"prompts\": 0,\n      \"label\": \"11 PHASES · 77 ITEMS\",\n      \"builtWith\": \"\",\n      \"pdfPath\": \"/guides/pdf/landing-page-checklist.pdf\",\n      \"cover\": \"/guides/landing-page-checklist-cover.jpg\"\n    },\n    \"networking-follow-up\": {\n      \"number\": \"002\",\n      \"title\": \"The Networking Follow-Up System\",\n      \"promise\": \"Turn a stack of business cards into personal follow-up emails and LinkedIn messages in about 5 minutes.\",\n      \"prompts\": 3,\n      \"label\": \"\",\n      \"builtWith\": \"CLAUDE + GMAIL\",\n      \"pdfPath\": \"/guides/pdf/networking-follow-up.pdf\",\n      \"cover\": \"/guides/networking-follow-up-cover.jpg\"\n    }\n  },\n} }]"
+        "jsCode": "// ====== BOXX GUIDE DELIVERY CONFIG (secrets live in n8n Credentials, not here) ======\n// Same sheet, sender and unsubscribe group as the other BOXX workflows.\nreturn [{ json: {\n  sheetId: '16s4qGSyevCuW_aZjPkbQDoDForhP7V-DzIqXQihAG6g',\n  siteUrl: 'https://boxxautomations.space',\n  fromEmail: 'hello@boxxautomations.space',\n  fromName: 'Kaleel at BOXX',\n  replyTo: 'hello@boxxautomations.space',\n  mailingAddress: '54 Cannes Ave, Vaughan, ON, Canada',\n  asmGroupId: 42909, // SendGrid unsubscribe group. Unsubscribes here also stop the weekly email.\n  resendWindowMinutes: 10, // Same email + same guide inside this window: no second send.\n  // Generated from content/guides/*.json by n8n/build-guide-workflow.js\n  guides: {\n    \"add-one-colour-design-kit\": {\n      \"number\": \"003\",\n      \"title\": \"The Add One Colour Design Kit\",\n      \"promise\": \"Make three art-directed website heroes from two quiet colours and one loud one: a Claude skill plans the designs and writes the briefs, and a ChatGPT setup makes the images.\",\n      \"prompts\": 5,\n      \"label\": \"\",\n      \"builtWith\": \"CLAUDE + CHATGPT\",\n      \"pdfPath\": \"/guides/pdf/add-one-colour-design-kit.pdf\",\n      \"cover\": \"/guides/add-one-colour-design-kit-cover.jpg\"\n    },\n    \"classified-file-animation\": {\n      \"number\": \"004\",\n      \"title\": \"The Classified File Animation\",\n      \"promise\": \"Turn any photo into a classified file that redacts itself: pages flip like a declassified dossier, and your subject is drawn out of the redaction bars. One Claude prompt, no editing software.\",\n      \"prompts\": 3,\n      \"label\": \"\",\n      \"builtWith\": \"CLAUDE + BACKGROUND REMOVER\",\n      \"pdfPath\": \"/guides/pdf/classified-file-animation.pdf\",\n      \"cover\": \"/guides/classified-file-animation-cover.jpg\"\n    },\n    \"claude-video-editing-levels\": {\n      \"number\": \"006\",\n      \"title\": \"The 3 Levels of Claude Video Editing\",\n      \"promise\": \"Upload a raw phone video to Claude and get it back with the gaps cut, captions and on-screen text added, and edited in the style of a creator you like.\",\n      \"prompts\": 3,\n      \"label\": \"\",\n      \"builtWith\": \"CLAUDE + FFMPEG\",\n      \"pdfPath\": \"/guides/pdf/claude-video-editing-levels.pdf\",\n      \"cover\": \"/guides/claude-video-editing-levels-cover.jpg\"\n    },\n    \"landing-page-checklist\": {\n      \"number\": \"005\",\n      \"title\": \"The Landing Page Checklist\",\n      \"promise\": \"Score your landing page in two minutes with my 10-point Leak Report, then fix it with the full 11-phase, 77-item conversion framework I use on every build.\",\n      \"prompts\": 0,\n      \"label\": \"11 PHASES · 77 ITEMS\",\n      \"builtWith\": \"\",\n      \"pdfPath\": \"/guides/pdf/landing-page-checklist.pdf\",\n      \"cover\": \"/guides/landing-page-checklist-cover.jpg\"\n    },\n    \"networking-follow-up\": {\n      \"number\": \"002\",\n      \"title\": \"The Networking Follow-Up System\",\n      \"promise\": \"Turn a stack of business cards into personal follow-up emails and LinkedIn messages in about 5 minutes.\",\n      \"prompts\": 3,\n      \"label\": \"\",\n      \"builtWith\": \"CLAUDE + GMAIL\",\n      \"pdfPath\": \"/guides/pdf/networking-follow-up.pdf\",\n      \"cover\": \"/guides/networking-follow-up-cover.jpg\"\n    },\n    \"ten-react-bits-backgrounds\": {\n      \"number\": \"007\",\n      \"title\": \"10 Animated Website Backgrounds\",\n      \"promise\": \"Ten homepage heroes built on free React Bits backgrounds that react to your cursor: heat waves, contour maps, glitching terminals, warp-speed light and more. One prompt each.\",\n      \"prompts\": 10,\n      \"label\": \"\",\n      \"builtWith\": \"CLAUDE CODE + REACT BITS\",\n      \"pdfPath\": \"/guides/pdf/ten-react-bits-backgrounds.pdf\",\n      \"cover\": \"/guides/ten-react-bits-backgrounds-cover.jpg\"\n    }\n  },\n} }]"
       }
     },
     {
-      "id": "55fe8ffc-3256-4186-af1d-0cc7277f2f1b",
+      "id": "1de1d712-a071-4cdd-b3b9-642c8bc92c0c",
       "position": [
         520,
         200
@@ -49,7 +49,7 @@
       }
     },
     {
-      "id": "0aa17553-bed1-41bb-b8b4-7d7f61d7cf63",
+      "id": "3088a59a-850f-4190-aa11-2fb01e573664",
       "position": [
         780,
         200
@@ -67,7 +67,7 @@
           },
           "conditions": [
             {
-              "id": "ce619c56-ae9d-4f69-b1e1-49f22b4f63a4",
+              "id": "078c07cf-ad11-40dc-9cca-58744ee2447e",
               "leftValue": "={{ $json.ok }}",
               "rightValue": true,
               "operator": {
@@ -82,7 +82,7 @@
       }
     },
     {
-      "id": "aef0db1d-9195-471b-80ad-0f1ff042c14b",
+      "id": "0113b629-7073-4753-b93c-1a2b894c3e6a",
       "position": [
         1040,
         400
@@ -96,7 +96,7 @@
       }
     },
     {
-      "id": "884af65d-6d04-4d34-9c5c-aaee2bc22610",
+      "id": "688241d5-9be5-4c63-b937-5ccecac9d054",
       "position": [
         1300,
         400
@@ -138,7 +138,7 @@
       }
     },
     {
-      "id": "94f04680-81ad-4cd1-bd09-a3ed9040f193",
+      "id": "18d3a19b-27e6-4882-860a-faa7be237026",
       "position": [
         1560,
         400
@@ -163,7 +163,7 @@
       }
     },
     {
-      "id": "4b099ba7-30e4-4c56-ae1f-8fa4b2405f79",
+      "id": "4f01ceba-53c2-494d-8b77-94c25d5922ac",
       "position": [
         1040,
         200
@@ -203,7 +203,7 @@
       }
     },
     {
-      "id": "e508eb62-c610-4731-88d5-f655a47983ca",
+      "id": "f002e2fc-67ca-4ec1-a214-c7e4bbcc548b",
       "position": [
         1300,
         200
@@ -217,7 +217,7 @@
       }
     },
     {
-      "id": "357fef03-83f6-4ae4-aa09-d66415e3a8a1",
+      "id": "37bfe01f-5047-4fa9-88b9-185a11607f7e",
       "position": [
         1560,
         200
@@ -231,7 +231,7 @@
       }
     },
     {
-      "id": "cce6e510-d4df-47e0-81b0-5dfeaa196314",
+      "id": "5605459d-03c4-4546-ba5b-4a87bdbe9691",
       "position": [
         1820,
         200
@@ -275,7 +275,7 @@
       }
     },
     {
-      "id": "19d2c9c9-508a-4119-a4ff-d1c5743549ec",
+      "id": "de62142c-459a-4505-a164-0f991f90da20",
       "position": [
         2080,
         200
@@ -300,7 +300,7 @@
       }
     },
     {
-      "id": "33085440-4132-41c5-a9ee-8310b1875c73",
+      "id": "0d290d8b-deb1-400a-bb30-19b57b52b012",
       "position": [
         2340,
         200
@@ -318,7 +318,7 @@
           },
           "conditions": [
             {
-              "id": "5b3c8edd-8c5b-42e0-ad3c-db4a76e5a2b4",
+              "id": "20283a30-b654-4de2-a7a4-0d3cfd794824",
               "leftValue": "={{ $('Decide').first().json.send }}",
               "rightValue": true,
               "operator": {
@@ -333,7 +333,7 @@
       }
     },
     {
-      "id": "b27b12b2-ca67-4c61-9e95-cccfca6894bb",
+      "id": "27c0be18-63e1-40dd-afb3-4618dcda05a5",
       "position": [
         2600,
         200
@@ -347,7 +347,7 @@
       }
     },
     {
-      "id": "2ee790c4-ceaf-411a-ab3b-e536ee3ba019",
+      "id": "909bce05-380a-4a6d-b3e4-beca00580691",
       "position": [
         2860,
         200
@@ -383,7 +383,7 @@
       }
     },
     {
-      "id": "32ef28e3-dfc8-4e68-a257-b1a17de058a8",
+      "id": "64968d07-f54d-4113-8027-9eca9ca24ef2",
       "position": [
         3120,
         0
@@ -397,7 +397,7 @@
       }
     },
     {
-      "id": "8b88951f-782a-4a7b-abce-a94beb1d7f88",
+      "id": "e2b5cb55-2bfe-48a5-a553-290d1aa021f8",
       "position": [
         3380,
         0
@@ -439,7 +439,7 @@
       }
     },
     {
-      "id": "4750da90-96f5-4fdd-92b3-c33b66c3b6d5",
+      "id": "aa112b88-b178-4633-a2ce-059df4a998ce",
       "position": [
         3120,
         400
@@ -453,7 +453,7 @@
       }
     },
     {
-      "id": "ed97d45b-d4be-4668-8f50-6c75f6a045a7",
+      "id": "987496be-7527-44b3-b01a-503fbcccc170",
       "position": [
         3380,
         400
@@ -495,7 +495,7 @@
       }
     },
     {
-      "id": "f9eba90b-b22e-41d0-9f0d-75d92b6da1c3",
+      "id": "e936b5e5-2353-4998-a981-4092ab3cb9ec",
       "position": [
         0,
         0

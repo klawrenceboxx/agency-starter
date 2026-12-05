@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import AuditTrigger from '@/components/audit/AuditTrigger'
 import CopyPrompt from '@/components/guides/CopyPrompt'
+import StepClip from '@/components/guides/StepClip'
 import GuidePdfForm from '@/components/guides/GuidePdfForm'
 import ChecklistGuidePage from '@/components/guides/ChecklistGuidePage'
 import { GUIDES, builtWith, getGuide, splitInput } from '@/lib/guides'
@@ -210,6 +211,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                     <h3 className={styles.h3}>{s.title}</h3>
                   </div>
                 </div>
+                {s.clip && <StepClip src={s.clip} poster={s.poster} label={`${s.title} preview`} />}
                 <CopyPrompt text={s.prompt} label={`Prompt ${Number(s.number)}`} />
                 <p className={styles.check}>
                   <strong>✓</strong> {s.check}

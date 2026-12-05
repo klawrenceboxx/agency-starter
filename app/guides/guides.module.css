@@ -295,6 +295,17 @@
   flex-shrink: 0;
 }
 .phase { display: block; font: 600 11px/1 var(--g-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--g-lav); margin-bottom: 6px; }
+.clip {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin: 0 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--g-line);
+  background: var(--g-bg);
+}
 .promptBox { border: 1px solid var(--g-line); border-radius: 12px; overflow: hidden; background: var(--g-bg); }
 .promptBar {
   display: flex;

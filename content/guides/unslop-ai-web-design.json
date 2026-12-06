@@ -1,0 +1,104 @@
+{
+  "slug": "unslop-ai-web-design",
+  "guide_number": "008",
+  "keyword": "DESIGN",
+  "title": "Unslop Your AI Web Design in 5 Prompts",
+  "promise": "Get a website hero out of ChatGPT that looks designed, not generated: start from a reference, then test palettes, layouts and motion one change at a time, and check it against a conversion checklist before the final render.",
+  "video_url": "",
+  "pdf_url": "/guides/pdf/unslop-ai-web-design.pdf",
+  "cover": "/guides/unslop-ai-web-design-cover.jpg",
+  "published": "",
+  "seo": {
+    "meta_title": "Unslop Your AI Web Design: 5 ChatGPT Prompts | BOXX",
+    "meta_description": "Five copy-paste ChatGPT prompts that turn a reference image into a website hero: mockups, colour palettes, layouts, motion and a conversion review.",
+    "primary_search_phrase": "AI website design prompts"
+  },
+  "downloads": [
+    {
+      "label": "BOXX Website Conversion Framework (PDF, for Prompt 5)",
+      "href": "https://boxxautomations.space/guides/pdf/landing-page-checklist.pdf"
+    }
+  ],
+  "instructions": {
+    "intro": "Open one ChatGPT chat, attach a reference image you like and paste Prompt 1. Run the rest in the same chat.",
+    "inputs": "Replace the [BRACKETS] with your own brand and your picks from the previous answer. Prompt 4 is optional.",
+    "steps": "One change per prompt: reference, then colour, then layout, then motion, then a conversion review. Pick one option each time before you paste the next prompt, so every choice is yours, not the AI's."
+  },
+  "tools": [
+    {
+      "job": "Designer",
+      "name": "ChatGPT",
+      "role": "Analyses your reference and draws every option as a mockup right in the chat.",
+      "used_in_video": true,
+      "required": true,
+      "alternatives": [
+        "Claude"
+      ],
+      "link": "https://chatgpt.com"
+    },
+    {
+      "job": "Checklist",
+      "name": "BOXX Website Conversion Framework",
+      "role": "The 11-phase, 77-item checklist ChatGPT reviews your design against in Prompt 5. Free PDF.",
+      "used_in_video": true,
+      "required": true,
+      "alternatives": [],
+      "link": "https://boxxautomations.space/guides/pdf/landing-page-checklist.pdf"
+    },
+    {
+      "job": "Motion",
+      "name": "React Bits",
+      "role": "Animated components to borrow motion ideas from. I used Vapor Type (React Bits Pro) by David Haz. Only for Prompt 4.",
+      "used_in_video": true,
+      "required": false,
+      "alternatives": [
+        "Any animation you like, described in words"
+      ],
+      "link": "https://pro.reactbits.dev/docs/components/vapor-type"
+    }
+  ],
+  "inputs_needed": [
+    "A reference image whose style you like (attach it to Prompt 1)",
+    "[WHAT YOU SELL] and [YOUR BRAND] (e.g. coffee, First Pour)",
+    "[CONCEPT NUMBER], [PALETTE NUMBER] and [LAYOUT NAME]: your picks from the previous answer",
+    "[YOUR ANIMATION IDEA] and [COMPONENT LINK] (Prompt 4, optional)"
+  ],
+  "steps": [
+    {
+      "number": "01",
+      "phase": "Reference",
+      "title": "Start with a reference",
+      "prompt": "I'm designing a website for a [WHAT YOU SELL] brand called [YOUR BRAND]. I've attached a visual reference that captures the style I'm interested in.\n\nAnalyze the reference for its colour palette, typography, composition, lighting, textures and artistic direction.\n\nCreate 3–5 original hero concepts inspired by these visual characteristics without directly copying the reference.\n\nFor each concept, include the brand and creative direction, colour palette and typography, headline and supporting text, CTA, image direction and composition, and which elements you adapted from the reference.\n\nPreview each concept using a full-width, natively rendered inline SVG mockup directly within the chat. Do not generate downloadable files, thumbnails or full-resolution images.",
+      "check": "You'll know it worked when ChatGPT shows 3–5 numbered hero mockups in the chat. Pick the one you like best."
+    },
+    {
+      "number": "02",
+      "phase": "Colour",
+      "title": "Test 5 palettes",
+      "prompt": "Use concept [CONCEPT NUMBER] from the previous response as the starting point. Give me 5–7 visually distinct colour palettes for [YOUR BRAND].\n\nFor each palette, include a primary background colour, a secondary colour for typography and supporting elements, and an accent colour that communicates something meaningful about the product or brand. Include colour names, HEX codes, the reasoning behind each choice, the mood it creates, and where each colour should be applied.\n\nUse the same hero composition, typography, imagery and copy across every variation so I can isolate and compare the effect of colour.\n\nPreview each variation using a full-width, natively rendered inline SVG mockup directly within the chat, with three colour swatches underneath. Do not generate downloadable files, thumbnails or full-resolution images.",
+      "check": "You'll know it worked when every mockup has the same layout and only the colours change. Pick a palette."
+    },
+    {
+      "number": "03",
+      "phase": "Layout",
+      "title": "Try 5 hero layouts",
+      "prompt": "Use palette [PALETTE NUMBER] from the previous response. Give me 5–7 visually distinct hero compositions for [YOUR BRAND].\n\nKeep the brand identity, colour palette, typography, subject and copy consistent across every variation. Experiment specifically with the arrangement of elements.\n\nExplore left-aligned text with imagery on the right, right-side text with imagery on the left, a centred composition, an asymmetrical editorial layout, oversized typography with overlapping imagery, and an unexpected arrangement.\n\nFor each concept, explain the alignment, spacing, proportions, navigation, CTA placement and visual hierarchy. Explain where the visitor's attention is intended to go first and why.\n\nPreview each concept using a full-width, natively rendered inline SVG mockup directly within the chat. Do not generate downloadable files, thumbnails or full-resolution images.",
+      "check": "You'll know it worked when the colours and copy stay the same and only the arrangement changes. Pick a layout."
+    },
+    {
+      "number": "04",
+      "phase": "Motion (optional)",
+      "title": "Add motion",
+      "prompt": "Use layout [LAYOUT NAME] and the selected [YOUR BRAND] palette as the starting point. I want to explore an animation where [YOUR ANIMATION IDEA, e.g. steam rises from the coffee cup]. [COMPONENT LINK, e.g. https://pro.reactbits.dev/docs/components/vapor-type]\n\nGive me 5–7 ways to use this animation in the [YOUR BRAND] hero so it feels intentional. For each, show the headline and any changes to the composition, what triggers the animation, what happens before, during and after, and what feeling, message or product characteristic the motion communicates.\n\nPreview each concept using a full-width, natively rendered inline SVG mockup directly within the chat. Include before-and-after states where helpful. Do not generate downloadable files, thumbnails or full-resolution images.",
+      "check": "You'll know it worked when each idea shows a before and after state and says what the motion means. Skip this step if your hero doesn't need motion."
+    },
+    {
+      "number": "05",
+      "phase": "Conversion",
+      "title": "Run the BOXX design checklist",
+      "prompt": "Act as a conversion-focused web designer. Review my attached [YOUR BRAND] website mockup using the attached BOXX Website Conversion Framework, which contains 11 phases and 77 checklist items.\n\nEvaluate the design against every applicable principle, paying particular attention to value proposition clarity, one prominent primary CTA, simple sixth-grade-level messaging, differentiation, visual hierarchy, typography, colour consistency, spacing, trust signals, objection handling, conversion friction and accessibility.\n\nIdentify what works, what needs improvement and why. Prioritize the three changes most likely to improve conversions. Distinguish observable problems from hypotheses, and flag anything you can't assess from a static mockup.\n\nShow a before-and-after comparison with your recommended version, using full-width, natively rendered inline SVG mockups directly within the chat. Demonstrate your recommended improvements while preserving the original brand identity. Do not generate downloadable files, thumbnails or full-resolution images.",
+      "check": "Attach the framework PDF (download above) and a screenshot of your chosen mockup. You'll know it worked when you get scores, three priority changes and a before-and-after."
+    }
+  ],
+  "build_notes": "One change per prompt. If ChatGPT changes more than you asked (new copy, a new layout), tell it to keep everything else from the version you picked.\nIf the mockups come back as images or files instead of drawn in the chat, paste the last line of the prompt again.\nFirst Pour is a fictional brand made for the video."
+}

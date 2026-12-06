@@ -40,6 +40,8 @@ type Screen = 'pick' | 'brief' | 'call' | 'grading' | 'debrief'
 const KEY_STORE = 'spin-access-key'
 const HISTORY_STORE = 'spin-history'
 const PREFS_STORE = 'spin-prefs'
+/** Must match MAX_TURNS in lib/spin/server.ts. */
+const MAX_TURNS = 160
 
 const Q_LABEL: Record<QType, string> = { S: 'Situation', P: 'Problem', I: 'Implication', N: 'Need-payoff', other: 'Other' }
 
@@ -109,13 +111,18 @@ export default function SpinTrainer({ personas }: { personas: PublicPersona[] })
   const [startedAt, setStartedAt] = useState(0)
   const [now, setNow] = useState(0)
   const recRef = useRef<Recognition | null>(null)
+  const suppressSendRef = useRef(false)
   const heardRef = useRef('')
   const endRef = useRef<HTMLDivElement | null>(null)
   const turnsRef = useRef<Turn[]>([])
   turnsRef.current = turns
 
   useEffect(() => {
-    setAccessKey(load(KEY_STORE, ''))
+    try {
+      setAccessKey(localStorage.getItem(KEY_STORE) || '')
+    } catch {
+      /* storage unavailable */
+    }
     setHistory(load<Attempt[]>(HISTORY_STORE, []))
     const prefs = load(PREFS_STORE, { speakReplies: true, autoSend: true })
     setSpeakReplies(prefs.speakReplies)
@@ -156,6 +163,8 @@ export default function SpinTrainer({ personas }: { personas: PublicPersona[] })
     } catch {
       /* ignore */
     }
+    // Stopping the mic fires onend; never auto-send a half-spoken line after the call ends.
+    suppressSendRef.current = true
     recRef.current?.stop()
   }
 
@@ -194,7 +203,7 @@ export default function SpinTrainer({ personas }: { personas: PublicPersona[] })
 
   async function send(textArg?: string) {
     const text = (textArg ?? draft).trim()
-    if (!text || waiting || !persona) return
+    if (!text || waiting || !persona || turnsRef.current.length >= MAX_TURNS - 1) return
     window.speechSynthesis?.cancel()
     const next = [...turnsRef.current, { role: 'rep' as const, text }]
     setTurns(next)
@@ -227,6 +236,7 @@ export default function SpinTrainer({ personas }: { personas: PublicPersona[] })
     rec.interimResults = true
     rec.continuous = true
     heardRef.current = ''
+    suppressSendRef.current = false
     const base = draft ? draft.trim() + ' ' : ''
     rec.onresult = (e) => {
       let finalText = ''
@@ -245,7 +255,7 @@ export default function SpinTrainer({ personas }: { personas: PublicPersona[] })
     rec.onend = () => {
       setListening(false)
       recRef.current = null
-      if (autoSend && heardRef.current) send(heardRef.current)
+      if (autoSend && heardRef.current && !suppressSendRef.current) send(heardRef.current)
     }
     recRef.current = rec
     setListening(true)
@@ -449,6 +459,7 @@ export default function SpinTrainer({ personas }: { personas: PublicPersona[] })
             <div ref={endRef} />
           </div>
           {error && <p className={s.error}>{error}</p>}
+          {screen === 'call' && turns.length >= MAX_TURNS - 1 && <p className={s.error}>Call limit reached. Hang up to get your feedback.</p>}
           {screen === 'grading' ? (
             <p className={s.grading}>Grading your call… this takes about 20 to 40 seconds.</p>
           ) : (
@@ -477,7 +488,7 @@ export default function SpinTrainer({ personas }: { personas: PublicPersona[] })
                 rows={2}
                 disabled={waiting}
               />
-              <button type="button" className={s.send} onClick={() => send()} disabled={waiting || !draft.trim()}>
+              <button type="button" className={s.send} onClick={() => send()} disabled={waiting || !draft.trim() || turns.length >= MAX_TURNS - 1}>
                 Send
               </button>
             </div>

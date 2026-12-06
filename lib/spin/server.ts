@@ -4,7 +4,8 @@ import type { Persona } from './personas'
 export type Turn = { role: 'rep' | 'prospect'; text: string }
 
 export const SPIN_MODEL = process.env.SPIN_MODEL || 'claude-opus-5-5'
-const MAX_TURNS = 80
+/** Max turns in a call, counting the prospect's opener. Shared with the page. */
+export const MAX_TURNS = 160
 const MAX_CHARS = 2000
 
 let client: Anthropic | null = null

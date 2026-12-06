@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 import { getPersona } from '@/lib/spin/personas'
-import { SPIN_MODEL, anthropic, checkAccess, cleanTranscript, prospectSystemPrompt } from '@/lib/spin/server'
+import { MAX_TURNS, SPIN_MODEL, anthropic, checkAccess, cleanTranscript, prospectSystemPrompt } from '@/lib/spin/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -16,6 +16,8 @@ export async function POST(req: Request) {
   const persona = getPersona(String(body?.personaId || ''))
   const turns = cleanTranscript(body?.transcript)
   if (!persona || !turns) return NextResponse.json({ error: 'Bad request' }, { status: 400 })
+  // The reply adds one more turn, so leave room for it: every call the chat can produce stays gradable.
+  if (turns.length >= MAX_TURNS) return NextResponse.json({ error: 'Call limit reached. Hang up to get your feedback.' }, { status: 400 })
   if (turns[turns.length - 1].role !== 'rep') return NextResponse.json({ error: 'Last turn must be yours' }, { status: 400 })
 
   const messages: Anthropic.Beta.BetaMessageParam[] = [

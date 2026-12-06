@@ -11,6 +11,7 @@
     "test": "node tests/audit-form.cjs && node tests/missed-lead-math.cjs && node n8n/test-logic.js && node n8n/test-calculator-logic.js && node n8n/test-consent-twilio.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@portabletext/react": "^3.1.0",
     "@sanity/client": "^6.21.0",
     "@sanity/image-url": "^1.1.0",

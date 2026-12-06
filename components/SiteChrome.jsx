@@ -10,8 +10,11 @@ import Nudge from './audit/Nudge'
 import AttributionCapture from './AttributionCapture'
 
 export default function SiteChrome({ children, webhookUrl }) {
-  const networking = usePathname() === "/audit"
-  const mood = usePathname() === '/mood'
+  const pathname = usePathname() || ''
+  const networking = pathname === "/audit"
+  const mood = pathname === '/mood'
+  // Private practice tools are full-screen: no site header, footer or audit nudges.
+  if (pathname.startsWith('/practice')) return <main>{children}</main>
   return (
     <AuditModalProvider>
       <AttributionCapture />

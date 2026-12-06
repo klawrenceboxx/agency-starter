@@ -21,7 +21,7 @@
   ],
   "instructions": {
     "intro": "Open one ChatGPT chat, attach a reference image you like and paste Prompt 1. Run the rest in the same chat.",
-    "inputs": "Replace the [BRACKETS] with your own brand and your picks from the previous answer. Prompt 4 is optional.",
+    "inputs": "Replace the [BRACKETS] with your own brand and your picks from the previous answer. Prompt 4 is optional; Prompt 6 is a bonus that turns your picks into one finished image.",
     "steps": "One change per prompt: reference, then colour, then layout, then motion, then a conversion review. Pick one option each time before you paste the next prompt, so every choice is yours, not the AI's."
   },
   "tools": [
@@ -61,7 +61,8 @@
     "A reference image whose style you like (attach it to Prompt 1)",
     "[WHAT YOU SELL] and [YOUR BRAND] (e.g. coffee, First Pour)",
     "[CONCEPT NUMBER], [PALETTE NUMBER] and [LAYOUT NAME]: your picks from the previous answer",
-    "[YOUR ANIMATION IDEA] and [COMPONENT LINK] (Prompt 4, optional)"
+    "[YOUR ANIMATION IDEA] and [COMPONENT LINK] (Prompt 4, optional)",
+    "[CHOSEN LAYOUT], [CHOSEN PALETTE], [CHOSEN ANIMATION DIRECTION], [LIST OF CHANGES], [YOUR MAIN VISUAL] and [YOUR MOTION]: your picks for the bonus Prompt 6"
   ],
   "steps": [
     {
@@ -98,6 +99,13 @@
       "title": "Run the BOXX design checklist",
       "prompt": "Act as a conversion-focused web designer. Review my attached [YOUR BRAND] website mockup using the attached BOXX Website Conversion Framework, which contains 11 phases and 77 checklist items.\n\nEvaluate the design against every applicable principle, paying particular attention to value proposition clarity, one prominent primary CTA, simple sixth-grade-level messaging, differentiation, visual hierarchy, typography, colour consistency, spacing, trust signals, objection handling, conversion friction and accessibility.\n\nIdentify what works, what needs improvement and why. Prioritize the three changes most likely to improve conversions. Distinguish observable problems from hypotheses, and flag anything you can't assess from a static mockup.\n\nShow a before-and-after comparison with your recommended version, using full-width, natively rendered inline SVG mockups directly within the chat. Demonstrate your recommended improvements while preserving the original brand identity. Do not generate downloadable files, thumbnails or full-resolution images.",
       "check": "Attach the framework PDF (download above) and a screenshot of your chosen mockup. You'll know it worked when you get scores, three priority changes and a before-and-after."
+    },
+    {
+      "number": "06",
+      "phase": "Bonus",
+      "title": "Render the final mockup",
+      "prompt": "Create one polished, high-fidelity desktop hero mockup for [YOUR BRAND]. Use [CHOSEN LAYOUT], [CHOSEN PALETTE] and [CHOSEN ANIMATION DIRECTION]. Apply these approved changes from the conversion critique: [LIST OF CHANGES].\n\nPreserve the selected brand identity and show the complete hero with navigation, headline, supporting copy, one prominent primary CTA and [YOUR MAIN VISUAL, e.g. the coffee cup] as the main visual. Show [YOUR MOTION, e.g. the steam] at the point where it best communicates the motion. Render one cohesive website mockup with crisp, legible text.",
+      "check": "Run it in the same chat. You'll know it worked when ChatGPT returns one finished image of the whole hero. If any text comes out garbled, ask it to fix only that text."
     }
   ],
   "build_notes": "One change per prompt. If ChatGPT changes more than you asked (new copy, a new layout), tell it to keep everything else from the version you picked.\nIf the mockups come back as images or files instead of drawn in the chat, paste the last line of the prompt again.\nFirst Pour is a fictional brand made for the video."

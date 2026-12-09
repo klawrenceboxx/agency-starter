@@ -13,8 +13,8 @@ export default function SiteChrome({ children, webhookUrl }) {
   const pathname = usePathname() || ''
   const networking = pathname === "/audit"
   const mood = pathname === '/mood'
-  // Private practice tools are full-screen: no site header, footer or audit nudges.
-  if (pathname.startsWith('/practice')) return <main>{children}</main>
+  // Private tools (/hub, /practice/*) are full-screen: no site header, footer or audit nudges.
+  if (pathname.startsWith('/practice') || pathname === '/hub') return <main>{children}</main>
   return (
     <AuditModalProvider>
       <AttributionCapture />

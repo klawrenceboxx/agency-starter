@@ -53,6 +53,11 @@ export function HubLock() {
       className={s.lock}
       onClick={async () => {
         await fetch('/api/hub/unlock', { method: 'DELETE' }).catch(() => null)
+        try {
+          localStorage.removeItem('spin-access-key') // locking signs out of SPIN practice too
+        } catch {
+          /* storage unavailable */
+        }
         window.location.reload()
       }}
     >

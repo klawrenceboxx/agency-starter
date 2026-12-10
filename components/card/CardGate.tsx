@@ -68,16 +68,22 @@ export default function CardGate() {
       company: hp,
       submittedAt: new Date().toISOString(),
     }
+    // Weak signal at an event: give up after 8s (request + body) so the retry and fallback can run.
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 8000)
     try {
       const res = await fetch(CARD_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
+        signal: ctrl.signal,
       })
       const json = await res.json().catch(() => null)
       if (!res.ok || json?.ok !== true) throw new Error('rejected')
+      clearTimeout(timer)
       unlock('email')
     } catch {
+      clearTimeout(timer)
       const n = fails + 1
       setFails(n)
       // Bad signal at an event shouldn't leave them with nothing. Second failure: show the card anyway.

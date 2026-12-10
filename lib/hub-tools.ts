@@ -50,6 +50,12 @@ export const HUB_TOOLS: HubTool[] = [
     group: 'Website',
   },
   {
+    name: 'Business card',
+    description: 'Your tap-to-share card for networking events.',
+    href: '/card',
+    group: 'Website',
+  },
+  {
     name: 'Free guides',
     description: 'The public guide pages from your reels.',
     href: '/guides',

@@ -14,7 +14,8 @@ export default function SiteChrome({ children, webhookUrl }) {
   const networking = pathname === "/audit"
   const mood = pathname === '/mood'
   // Private practice tools are full-screen: no site header, footer or audit nudges.
-  if (pathname.startsWith('/practice')) return <main>{children}</main>
+  // The tap-to-share business card (/card) is full-screen too.
+  if (pathname.startsWith('/practice') || pathname.startsWith('/card')) return <main>{children}</main>
   return (
     <AuditModalProvider>
       <AttributionCapture />

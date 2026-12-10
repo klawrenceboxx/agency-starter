@@ -7,9 +7,9 @@ import { INSTAGRAM_URL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_E164 } from './site-c
 export const CARD_WEBHOOK_URL =
   process.env.NEXT_PUBLIC_CARD_WEBHOOK_URL || 'https://n8n.boxxautomations.space/webhook/boxx-card'
 
-// 'hard': email required before the card shows (what Kaleel asked for).
-// 'soft': same form, plus a small "Skip" link so nobody walks away with nothing.
-export const CARD_GATE: 'hard' | 'soft' = 'hard'
+// 'hard': email required before the card shows.
+// 'soft' (Kaleel's pick, Dec 10 2026): same form, plus a small "Skip for now" link so nobody walks away with nothing.
+export const CARD_GATE: 'hard' | 'soft' = 'soft'
 
 export const CARD = {
   firstName: 'Kaleel',

@@ -95,10 +95,25 @@ const clean = s => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g
 const errors = []
 const email = clean(b.email).toLowerCase()
 if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.push('invalid_email')
-const slug = clean(b.slug).toLowerCase()
+// Relaybox "Email gate" posts its standard lead payload ({ source: 'relaybox', email, username, ... })
+// to /webhook/boxx-guide?guide=<slug>. The guide comes from the URL; no marketing consent is implied.
+const q = $('Guide form webhook').first().json.query || {}
+const dm = b.source === 'relaybox'
+const slug = clean(dm ? q.guide : b.slug).toLowerCase()
 if (!cfg.guides[slug]) errors.push('unknown_guide')
 if (clean(b.company)) errors.push('honeypot') // bots fill the hidden field
-const lead = {
+const lead = dm ? {
+  email, slug,
+  email_marketing_consent: false,
+  consent_text: '',
+  source: 'instagram-dm',
+  page: '',
+  utm_source: 'instagram', utm_medium: 'dm', utm_campaign: slug, utm_content: 'email-gate',
+  resource: '',
+  channel: 'dm',
+  dlv: '',
+  first_touch: ('relaybox @' + clean(b.username)).slice(0, 600),
+} : {
   email, slug,
   email_marketing_consent: b.email_marketing_consent === true,
   consent_text: clean(b.consent_text).slice(0, 300),

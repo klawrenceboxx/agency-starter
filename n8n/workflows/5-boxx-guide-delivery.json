@@ -2,7 +2,7 @@
   "name": "BOXX - Guide Delivery",
   "nodes": [
     {
-      "id": "1dc8fbe6-03cf-4a11-a6dc-ba0dc3479867",
+      "id": "86880d88-df48-4882-bba7-07b2629294e8",
       "position": [
         0,
         200
@@ -10,7 +10,7 @@
       "name": "Guide form webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "webhookId": "1c1635d3-4e30-45f4-9f21-66feb0a8aa3d",
+      "webhookId": "1ca9957a-1c59-4538-b835-2eefa9fdf01d",
       "parameters": {
         "httpMethod": "POST",
         "path": "boxx-guide",
@@ -21,7 +21,7 @@
       }
     },
     {
-      "id": "e91facb0-03e2-42f1-9420-f8d1f1fb4494",
+      "id": "72cb0e60-b123-4a9c-84dc-8ebea4b56eb7",
       "position": [
         260,
         200
@@ -35,7 +35,7 @@
       }
     },
     {
-      "id": "76ad11ea-e5fa-4669-bae6-b20ca60a67ec",
+      "id": "68a995d3-810b-4e79-b363-a4a152e38327",
       "position": [
         520,
         200
@@ -45,11 +45,11 @@
       "typeVersion": 2,
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const cfg = $('Config').first().json\nconst b = $('Guide form webhook').first().json.body || {}\nconst clean = s => String(s == null ? '' : s).replace(/[\\u0000-\\u001f\\u007f<>]/g, '').trim()\nconst errors = []\nconst email = clean(b.email).toLowerCase()\nif (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) errors.push('invalid_email')\nconst slug = clean(b.slug).toLowerCase()\nif (!cfg.guides[slug]) errors.push('unknown_guide')\nif (clean(b.company)) errors.push('honeypot') // bots fill the hidden field\nconst lead = {\n  email, slug,\n  email_marketing_consent: b.email_marketing_consent === true,\n  consent_text: clean(b.consent_text).slice(0, 300),\n  source: clean(b.source).slice(0, 60) || 'guide-page',\n  page: clean(b.page).slice(0, 300),\n  utm_source: clean(b.utm_source).slice(0, 60),\n  utm_medium: clean(b.utm_medium).slice(0, 60),\n  utm_campaign: clean(b.utm_campaign).slice(0, 80),\n  utm_content: clean(b.utm_content).slice(0, 80),\n  resource: clean(b.resource).slice(0, 10),\n  channel: clean(b.channel).slice(0, 40),\n  dlv: clean(b.dlv).slice(0, 60), // set when they arrived from one of our emails\n  first_touch: clean(b.first_touch).slice(0, 600),\n}\nreturn [{ json: { ok: errors.length === 0, errors, lead, raw: JSON.stringify(b).slice(0, 1500) } }]"
+        "jsCode": "const cfg = $('Config').first().json\nconst b = $('Guide form webhook').first().json.body || {}\nconst clean = s => String(s == null ? '' : s).replace(/[\\u0000-\\u001f\\u007f<>]/g, '').trim()\nconst errors = []\nconst email = clean(b.email).toLowerCase()\nif (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) errors.push('invalid_email')\n// Relaybox \"Email gate\" posts its standard lead payload ({ source: 'relaybox', email, username, ... })\n// to /webhook/boxx-guide?guide=<slug>. The guide comes from the URL; no marketing consent is implied.\nconst q = $('Guide form webhook').first().json.query || {}\nconst dm = b.source === 'relaybox'\nconst slug = clean(dm ? q.guide : b.slug).toLowerCase()\nif (!cfg.guides[slug]) errors.push('unknown_guide')\nif (clean(b.company)) errors.push('honeypot') // bots fill the hidden field\nconst lead = dm ? {\n  email, slug,\n  email_marketing_consent: false,\n  consent_text: '',\n  source: 'instagram-dm',\n  page: '',\n  utm_source: 'instagram', utm_medium: 'dm', utm_campaign: slug, utm_content: 'email-gate',\n  resource: '',\n  channel: 'dm',\n  dlv: '',\n  first_touch: ('relaybox @' + clean(b.username)).slice(0, 600),\n} : {\n  email, slug,\n  email_marketing_consent: b.email_marketing_consent === true,\n  consent_text: clean(b.consent_text).slice(0, 300),\n  source: clean(b.source).slice(0, 60) || 'guide-page',\n  page: clean(b.page).slice(0, 300),\n  utm_source: clean(b.utm_source).slice(0, 60),\n  utm_medium: clean(b.utm_medium).slice(0, 60),\n  utm_campaign: clean(b.utm_campaign).slice(0, 80),\n  utm_content: clean(b.utm_content).slice(0, 80),\n  resource: clean(b.resource).slice(0, 10),\n  channel: clean(b.channel).slice(0, 40),\n  dlv: clean(b.dlv).slice(0, 60), // set when they arrived from one of our emails\n  first_touch: clean(b.first_touch).slice(0, 600),\n}\nreturn [{ json: { ok: errors.length === 0, errors, lead, raw: JSON.stringify(b).slice(0, 1500) } }]"
       }
     },
     {
-      "id": "2c6857f8-701c-4082-b33c-d8b0ced50df3",
+      "id": "d997a8d3-c783-4ac9-8526-01e6e72b7b22",
       "position": [
         780,
         200
@@ -67,7 +67,7 @@
           },
           "conditions": [
             {
-              "id": "bd841ce4-95cb-459a-9092-0aa7ba7da395",
+              "id": "6da2411f-ea20-4a0a-8253-bf271e722f66",
               "leftValue": "={{ $json.ok }}",
               "rightValue": true,
               "operator": {
@@ -82,7 +82,7 @@
       }
     },
     {
-      "id": "161980e8-b2fa-4231-8d01-87c56f3bf65d",
+      "id": "76250950-87ef-45f9-9041-1487e46a7bfa",
       "position": [
         1040,
         400
@@ -96,7 +96,7 @@
       }
     },
     {
-      "id": "ff3f7500-fbdb-40be-b7f5-bda82795aab1",
+      "id": "314abf1a-a795-4eb0-a5b1-5b98a4842b37",
       "position": [
         1300,
         400
@@ -138,7 +138,7 @@
       }
     },
     {
-      "id": "4084cac9-09e6-4acc-b1a9-7fc360fc4f53",
+      "id": "2bf9306e-0eeb-49d2-8c1a-d22551125f31",
       "position": [
         1560,
         400
@@ -163,7 +163,7 @@
       }
     },
     {
-      "id": "25591bc3-97ca-4f39-9aea-4aa81b2bfa73",
+      "id": "168935fc-8371-4412-8827-a1e06a435843",
       "position": [
         1040,
         200
@@ -203,7 +203,7 @@
       }
     },
     {
-      "id": "0c460448-16ca-461f-bdbe-11943252bcb3",
+      "id": "746d9431-9a26-4da6-9e2b-f38e60b40b18",
       "position": [
         1300,
         200
@@ -217,7 +217,7 @@
       }
     },
     {
-      "id": "3c780963-1672-4e6d-bab2-1cef08b5ceda",
+      "id": "027894cf-d8b3-422b-b1b3-543dacba4c73",
       "position": [
         1560,
         200
@@ -231,7 +231,7 @@
       }
     },
     {
-      "id": "541d6393-a4f0-4818-a0b1-f91de351a0b4",
+      "id": "bfa1b1de-656e-40c8-8c90-0cb245e9b546",
       "position": [
         1820,
         200
@@ -275,7 +275,7 @@
       }
     },
     {
-      "id": "5b6f553a-f016-4ae3-b606-e4128474a44a",
+      "id": "463329e9-c5ee-4086-b71b-de7456f09c35",
       "position": [
         2080,
         200
@@ -300,7 +300,7 @@
       }
     },
     {
-      "id": "6c79304c-cc8b-4077-9b90-208b0dbbe3fe",
+      "id": "06693673-132c-4168-94a5-d0588b40fa2c",
       "position": [
         2340,
         200
@@ -318,7 +318,7 @@
           },
           "conditions": [
             {
-              "id": "132ea44e-0d9d-42cd-8f55-0497c9633a7c",
+              "id": "77118891-984f-414a-970e-8afe7ea96de3",
               "leftValue": "={{ $('Decide').first().json.send }}",
               "rightValue": true,
               "operator": {
@@ -333,7 +333,7 @@
       }
     },
     {
-      "id": "4f6b2683-7403-4be2-96bc-77798d81f725",
+      "id": "7968fc16-237b-47db-ac88-c4f1ef6e5e29",
       "position": [
         2600,
         200
@@ -347,7 +347,7 @@
       }
     },
     {
-      "id": "03d05c70-f22c-466b-9c3b-f5cbb083154f",
+      "id": "899d1c4d-e7b0-464a-b1c9-89391892f83c",
       "position": [
         2860,
         200
@@ -383,7 +383,7 @@
       }
     },
     {
-      "id": "239b2497-7408-4ce1-81e4-6f87e46bcd61",
+      "id": "a0d6af37-f484-4294-be8e-57d83663c274",
       "position": [
         3120,
         0
@@ -397,7 +397,7 @@
       }
     },
     {
-      "id": "7bd3dad4-7fcd-4ae8-9fc6-af8ff53d6d70",
+      "id": "9c45c408-12bd-4fcd-a2b9-6cc4eae053ed",
       "position": [
         3380,
         0
@@ -439,7 +439,7 @@
       }
     },
     {
-      "id": "426df0e9-e1fc-40b1-aa7b-f3dea44deb8f",
+      "id": "62e53c49-5c51-4224-9653-52c6a82c8193",
       "position": [
         3120,
         400
@@ -453,7 +453,7 @@
       }
     },
     {
-      "id": "910b1149-9928-4b1a-b79b-ea512b949048",
+      "id": "801737ae-3175-412b-9f42-8fa16e773893",
       "position": [
         3380,
         400
@@ -495,7 +495,7 @@
       }
     },
     {
-      "id": "896323fa-7c33-4985-adc6-812a35a3584d",
+      "id": "65e0bb19-e043-4bbd-aac2-9b29737f1b25",
       "position": [
         0,
         0

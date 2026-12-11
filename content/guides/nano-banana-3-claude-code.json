@@ -1,6 +1,6 @@
 {
   "slug": "nano-banana-3-claude-code",
-  "guide_number": "010",
+  "guide_number": "011",
   "keyword": "NANO",
   "title": "Set Up Nano Banana 3 in Claude Code",
   "promise": "Give Claude Code Google's newest image model in 3 steps: one API key, one environment variable and one skill folder. Then just ask it for product shots, transparent PNGs or edits.",

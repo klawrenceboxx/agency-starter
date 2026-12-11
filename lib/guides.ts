@@ -9,6 +9,7 @@ import tenReactBitsBackgrounds from '@/content/guides/ten-react-bits-backgrounds
 import unslopAiWebDesign from '@/content/guides/unslop-ai-web-design.json'
 import nanoBanana3ClaudeCode from '@/content/guides/nano-banana-3-claude-code.json'
 import nanoBanana3PhotoEdits from '@/content/guides/nano-banana-3-photo-edits.json'
+import claudeDuetClientRequests from '@/content/guides/claude-duet-client-requests.json'
 
 export type GuideTool = {
   job: string
@@ -63,7 +64,7 @@ export type Guide = {
 }
 
 // Newest first.
-export const GUIDES: Guide[] = [nanoBanana3ClaudeCode as Guide, nanoBanana3PhotoEdits as Guide, unslopAiWebDesign as Guide, tenReactBitsBackgrounds as Guide, claudeVideoEditingLevels as Guide, landingPageChecklist as Guide, classifiedFile, addOneColour, networkingFollowUp]
+export const GUIDES: Guide[] = [nanoBanana3ClaudeCode as Guide, claudeDuetClientRequests as Guide, nanoBanana3PhotoEdits as Guide, unslopAiWebDesign as Guide, tenReactBitsBackgrounds as Guide, claudeVideoEditingLevels as Guide, landingPageChecklist as Guide, classifiedFile, addOneColour, networkingFollowUp]
 
 export function getGuide(slug: string) {
   return GUIDES.find((g) => g.slug === slug)

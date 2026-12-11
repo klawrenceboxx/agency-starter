@@ -1,0 +1,73 @@
+{
+  "slug": "claude-duet-client-requests",
+  "guide_number": "010",
+  "keyword": "DUET",
+  "title": "Let Claude Duet Handle Client Requests While You're Away",
+  "promise": "When a client emails asking for a deck, doc or report, Claude Duet drafts the reply and starts the first draft for you. You just approve it.",
+  "video_url": "",
+  "pdf_url": "/guides/pdf/claude-duet-client-requests.pdf",
+  "cover": "",
+  "published": "",
+  "seo": {
+    "meta_title": "How to Use Claude Duet for Client Requests | BOXX",
+    "meta_description": "Get Claude Duet and paste one prompt so it drafts client replies and starts decks, docs and reports while you're away. Nothing sends until you approve.",
+    "primary_search_phrase": "how to use Claude Duet"
+  },
+  "instructions": {
+    "intro": "Claude Duet is Anthropic's proactive AI agent. It messages you first, keeps work moving while you're away, and asks before it sends anything. It comes with the Claude Pro, Max, Ultra and Team plans (not the free plan).",
+    "inputs": "Get Duet from claude.com/download on your phone, or use it on the web at claude.ai/duet. Sign in with your Claude account. Then connect the apps it needs to read.",
+    "steps": "Open Duet and paste Prompt 1 to connect your apps. Once it confirms, paste Prompt 2. That's the whole setup."
+  },
+  "tools": [
+    {
+      "job": "Assistant",
+      "name": "Claude Duet",
+      "role": "Watches your inbox, drafts the reply and starts the deck, doc or report. Included with Claude Pro, Max, Ultra and Team. On iPhone, Android, Mac and the web.",
+      "used_in_video": true,
+      "required": true,
+      "alternatives": [],
+      "link": "https://claude.com/download"
+    },
+    {
+      "job": "Email",
+      "name": "Your email (Gmail or Outlook)",
+      "role": "Where client requests come in and where Duet saves its draft replies.",
+      "used_in_video": false,
+      "required": true,
+      "alternatives": [],
+      "link": ""
+    },
+    {
+      "job": "Calendar and files",
+      "name": "Your calendar and Drive",
+      "role": "Lets Duet find the meeting the client is asking about and your notes from it.",
+      "used_in_video": false,
+      "required": false,
+      "alternatives": [],
+      "link": ""
+    }
+  ],
+  "inputs_needed": [
+    "A Claude Pro, Max, Ultra or Team plan",
+    "The Claude Duet app on your phone (or claude.ai/duet on the web)",
+    "Your work email connected in Duet",
+    "Your calendar and files connected (optional, but the drafts come out better)"
+  ],
+  "steps": [
+    {
+      "number": "01",
+      "phase": "Connect",
+      "title": "Connect your email, calendar and files",
+      "prompt": "Check that you can read my email, my calendar and my files. If any of them isn't connected yet, tell me how to connect it in simple steps, then wait for me.",
+      "check": "You'll know it worked when Duet says it can see your email, calendar and files."
+    },
+    {
+      "number": "02",
+      "phase": "Turn on",
+      "title": "Have Duet handle client requests",
+      "prompt": "When a client emails asking for a deck, doc or report, draft a reply confirming it and start a first draft from my recent emails, meeting notes and files. Don't send anything until I approve it.",
+      "check": "You'll know it worked when the next client request shows up in Duet with a reply ready and a first draft started, waiting for your approval."
+    }
+  ],
+  "build_notes": ""
+}

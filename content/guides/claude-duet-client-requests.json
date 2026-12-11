@@ -1,6 +1,6 @@
 {
   "slug": "claude-duet-client-requests",
-  "guide_number": "010",
+  "guide_number": "011",
   "keyword": "DUET",
   "title": "Let Claude Duet Handle Client Requests While You're Away",
   "promise": "When a client emails asking for a deck, doc or report, Claude Duet drafts the reply and starts the first draft for you. You just approve it.",

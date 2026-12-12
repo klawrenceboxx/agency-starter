@@ -309,6 +309,9 @@ export default function SpinTrainer({ personas }: { personas: PublicPersona[] })
           <span className={s.dot} /> SPIN Call Practice
         </button>
         <div className={s.toggles}>
+          <a href="/hub" className={s.toggle}>
+            ← All tools
+          </a>
           <label className={s.toggle}>
             <input type="checkbox" checked={speakReplies} onChange={(e) => setSpeakReplies(e.target.checked)} /> Prospect talks out loud
           </label>

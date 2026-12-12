@@ -52,6 +52,7 @@ export default function Footer() {
         <nav aria-label="Legal">
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
+          <a href="/hub" rel="nofollow">Login</a>
         </nav>
         <nav aria-label="Profiles" className="foot-badges">
           <a href={CHAMBER_LISTING_URL} target="_blank" rel="noopener noreferrer">Vaughan Chamber of Commerce member</a>

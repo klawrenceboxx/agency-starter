@@ -16,7 +16,7 @@
   "instructions": {
     "intro": "Claude Motion is Anthropic's animation tool inside Claude. It writes the animation as code, so there's no AI-generated footage, and you can change one word or timing without redoing the rest. Right now it's in beta on Claude Team and Enterprise plans.",
     "inputs": "Open Claude and pick Motion: either choose Output, then Motion, in the message box, or go to Artifacts and pick a Motion template.",
-    "steps": "Paste the prompt below, swap the parts in [brackets] for your own topic, then export the animation as an MP4."
+    "steps": "Paste the prompt below. It's the one I used for my app, EarnIt, so swap in your own app's name, story and screenshot folder."
   },
   "tools": [
     {
@@ -45,15 +45,15 @@
       "number": "02",
       "phase": "Animate",
       "title": "Paste the prompt from the video",
-      "prompt": "[PROMPT FROM THE VIDEO GOES HERE]",
-      "check": "You'll know it worked when the animation plays in the preview. Ask for one change at a time (a word, a colour, a timing) and Claude edits just that part."
+      "prompt": "Read this codebase to understand what EarnIt does and who it's for. Then make a dynamic 30-second motion graphics launch video for EarnIt.\n\nUse the real app screenshots in promo/screenshots, shown inside an iPhone frame. Don't invent UI.\n\nFormat: 1080x1920 vertical, 60fps, MP4.\nStory: the problem (doomscrolling), the turn (EarnIt blocks distracting apps until you've earned the time), the proof (screens in action), and the close (EarnIt wordmark plus \"Download on the App Store\").\n\nShow off your motion and sound design and hold nothing back. Build it in HTML, render it frame by frame to MP4 in promo/out, and send me a few still frames to approve before the final render.",
+      "check": "You'll know it worked when Claude sends you a few still frames to approve before it renders the full video. Swap EarnIt, the story beats and the folder names for your own app."
     },
     {
       "number": "03",
       "phase": "Export",
-      "title": "Export it as an MP4",
-      "prompt": "Tighten the timing so the whole animation runs under 30 seconds, then tell me it's ready to export.",
-      "check": "You'll know it worked when you click Export, choose MP4, and the video downloads."
+      "title": "Approve the frames, then render",
+      "prompt": "These frames look good. Render the full video to MP4.",
+      "check": "You'll know it worked when the finished MP4 is in promo/out."
     }
   ],
   "build_notes": "Motion counts toward your Claude plan's usage limits, and longer animations use more of it.\nAnimations start private. Use Share when you want someone else to see one."

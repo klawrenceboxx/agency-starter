@@ -2,44 +2,54 @@
   "slug": "claude-motion-prompt",
   "guide_number": "012",
   "keyword": "MOTION",
-  "title": "The Claude Motion Prompt From My \"Solid or Sus?\" Test",
-  "promise": "The exact prompt I gave Claude Motion in the video. Paste it in, swap in your own topic, and export the animation as an MP4.",
+  "title": "The App Launch Video Prompt From My \"Solid or Sus?\" Claude Motion Test",
+  "promise": "The exact prompt I ran in Claude Code to turn my app into a 30-second launch video, plus the link to Claude Motion.",
   "video_url": "",
   "pdf_url": "/guides/pdf/claude-motion-prompt.pdf",
   "cover": "",
   "published": "",
   "seo": {
-    "meta_title": "Claude Motion Prompt: Make Animated Explainers | BOXX",
-    "meta_description": "The exact Claude Motion prompt from my test video. Open Motion in Claude, paste the prompt, change the topic and export your animation as an MP4.",
+    "meta_title": "Claude App Launch Video Prompt (Claude Motion Test) | BOXX",
+    "meta_description": "The exact Claude Code prompt I used to make a 30-second app launch video from real screenshots, plus the link to Anthropic's Claude Motion.",
     "primary_search_phrase": "Claude Motion prompt"
   },
   "instructions": {
-    "intro": "Claude Motion is Anthropic's animation tool inside Claude. It writes the animation as code, so there's no AI-generated footage, and you can change one word or timing without redoing the rest. Right now it's in beta on Claude Team and Enterprise plans.",
-    "inputs": "Open Claude and pick Motion: either choose Output, then Motion, in the message box, or go to Artifacts and pick a Motion template.",
-    "steps": "Paste the prompt below. It's the one I used for my app, EarnIt, so swap in your own app's name, story and screenshot folder."
+    "intro": "I asked Claude for an app launch video prompt, then ran that prompt in Claude Code on my app, EarnIt. Claude Code reads your app's code, builds the animation in HTML and renders it to an MP4. Claude Motion, Anthropic's animation tool inside Claude, is linked below too.",
+    "inputs": "Open your app's project folder in Claude Code and put a few real screenshots of your app in a folder called promo/screenshots.",
+    "steps": "Paste the prompt below. It's the one I used for EarnIt, so swap in your own app's name, story and screenshots."
   },
   "tools": [
     {
-      "job": "Animation",
-      "name": "Claude Motion",
-      "role": "Turns your text, numbers and images into a short animated explainer and exports it as an MP4. In beta on Claude Team and Enterprise.",
+      "job": "Video",
+      "name": "Claude Code",
+      "role": "Reads your app's code, builds the launch video in HTML and renders it to MP4. Comes with Claude Pro, Max and Ultra.",
       "used_in_video": true,
       "required": true,
+      "alternatives": [],
+      "link": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+    },
+    {
+      "job": "Animation",
+      "name": "Claude Motion",
+      "role": "Anthropic's animation tool inside Claude. Makes short animated explainers you can export as MP4. In beta on Claude Team and Enterprise.",
+      "used_in_video": true,
+      "required": false,
       "alternatives": [],
       "link": "https://support.claude.com/en/articles/17454997-get-started-with-claude-motion"
     }
   ],
   "inputs_needed": [
-    "A Claude Team or Enterprise plan (Motion is in beta there)",
-    "The topic, script or numbers you want animated"
+    "Claude Code on a Claude Pro, Max or Ultra plan",
+    "Your app's project folder",
+    "A few real screenshots of your app in promo/screenshots"
   ],
   "steps": [
     {
       "number": "01",
-      "phase": "Open",
-      "title": "Open Claude Motion",
-      "prompt": "Make this an animation with Claude Motion.",
-      "check": "You'll know it worked when Claude opens a Motion artifact instead of a normal chat reply. You can also pick Output, then Motion, in the message box first."
+      "phase": "Set up",
+      "title": "Open your app in Claude Code and add screenshots",
+      "prompt": "Create the folders promo/screenshots and promo/out in this project, then wait while I add screenshots of my app to promo/screenshots.",
+      "check": "You'll know it worked when both folders exist and your screenshots are in promo/screenshots."
     },
     {
       "number": "02",
@@ -50,11 +60,11 @@
     },
     {
       "number": "03",
-      "phase": "Export",
+      "phase": "Render",
       "title": "Approve the frames, then render",
       "prompt": "These frames look good. Render the full video to MP4.",
       "check": "You'll know it worked when the finished MP4 is in promo/out."
     }
   ],
-  "build_notes": "Motion counts toward your Claude plan's usage limits, and longer animations use more of it.\nAnimations start private. Use Share when you want someone else to see one."
+  "build_notes": "Claude sends a few still frames first. Ask for changes on those before the full render, because the render takes the longest.\nClaude Motion counts toward your Claude plan's usage limits, and animations start private until you share them."
 }

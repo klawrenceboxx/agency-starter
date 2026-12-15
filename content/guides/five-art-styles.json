@@ -14,6 +14,12 @@
     "meta_description": "Five Midjourney prompts for retro claymation, vintage cutout collage, painterly urban, punk zine and continuous line art styles, plus how to turn each into an animated website hero with ChatGPT, Gemini and Claude.",
     "primary_search_phrase": "website art styles"
   },
+  "downloads": [
+    {
+      "label": "Open all 5 designs in Accent Studio (hit Animate)",
+      "href": "https://studio.boxxautomations.space"
+    }
+  ],
   "instructions": {
     "intro": "I found these styles on Midjourney, turned each one into a website in ChatGPT, split the website into layers in Gemini, then gave the layers to Claude to animate. Steps 1 to 5 are the styles. Steps 6 to 8 are the workflow.",
     "inputs": "Pick a style and run its prompt in Midjourney. Swap the subject for your own business if you want; keep the style words.",
@@ -26,7 +32,10 @@
       "role": "Where I found the five styles. Run the style prompts here to get your reference image.",
       "used_in_video": true,
       "required": true,
-      "alternatives": ["ChatGPT images", "Nano Banana"],
+      "alternatives": [
+        "ChatGPT images",
+        "Nano Banana"
+      ],
       "link": "https://www.midjourney.com"
     },
     {
@@ -35,7 +44,9 @@
       "role": "Turns the reference image into a website hero mockup in the same style.",
       "used_in_video": true,
       "required": true,
-      "alternatives": ["Nano Banana"],
+      "alternatives": [
+        "Nano Banana"
+      ],
       "link": "https://chatgpt.com"
     },
     {
@@ -53,7 +64,9 @@
       "role": "Stacks the layers back into the design and animates each one into a page you can open in any browser.",
       "used_in_video": true,
       "required": true,
-      "alternatives": ["Claude Code"],
+      "alternatives": [
+        "Claude Code"
+      ],
       "link": "https://claude.ai"
     }
   ],

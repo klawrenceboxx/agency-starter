@@ -139,7 +139,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           {!!g.downloads?.length && (
             <div className={styles.downloads}>
               {g.downloads.map((d) => (
-                <a key={d.href} href={d.href} download className={styles.btnSecondary}>{d.label}</a>
+                <a key={d.href} href={d.href} {...(/^https?:/.test(d.href) ? { target: '_blank', rel: 'noopener noreferrer' } : { download: true })} className={styles.btnSecondary}>{d.label}</a>
               ))}
             </div>
           )}

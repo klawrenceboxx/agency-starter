@@ -43,9 +43,9 @@ const BASE_POSTS: Post[] = [
     // "shopify website cost" (70, KD 48), "how long does it take to build a website" (30), "small business website cost" (20),
     // "website redesign cost" (20)
     slug: 'how-much-does-a-website-cost-in-canada',
-    metaTitle: 'How Much Does a Website Cost in Canada? (2026 Prices)',
+    metaTitle: 'How Much Does a Website Cost in Canada? 2026 Price Guide',
     metaDescription:
-      'How much a website costs in Canada in 2026: build prices for builders, freelancers and agencies, monthly costs, and how to avoid a site that does not sell.',
+      'Most small business websites in Canada cost $1,000 to $10,000 to build and $10 to $150 a month to run. 2026 prices for builders, freelancers and agencies.',
     h1: 'How much does a website cost in Canada?',
     quickAnswer:
       'Most small business websites in Canada cost $1,000 to $10,000 to build with a freelancer or small agency. Running one costs about $10 to $150 a month for hosting, a domain and upkeep. A do-it-yourself builder can cost under $500 a year. Online stores usually start around $2,000 and can pass $30,000.',
@@ -206,9 +206,9 @@ const BASE_POSTS: Post[] = [
     // "local seo cost" (90, KD 26), "local seo pricing" (90, KD 26), "seo packages canada" (70, KD 18),
     // "how long does seo take" (30), "is seo worth it for small business" (30)
     slug: 'how-much-does-seo-cost-in-canada',
-    metaTitle: 'SEO Cost in Canada: 2026 Prices for Small Businesses',
+    metaTitle: 'How Much Does SEO Cost? SEO Pricing in Canada (2026)',
     metaDescription:
-      'SEO cost in Canada for 2026: monthly retainers, hourly rates, project fees and local SEO pricing, plus what you should get for the money and the red flags.',
+      'SEO pricing in Canada for 2026: $500 to $5,000 a month on a retainer, $70 to $180 an hour, or a project fee. What each gets you and the red flags.',
     h1: 'How much does SEO cost in Canada?',
     quickAnswer:
       "SEO in Canada usually costs $500 to $5,000 a month on a retainer, $70 to $180 an hour, or $175 to $5,000 or more per project. In Ahrefs' survey of SEO providers, 79% of those in the U.S. and Canada charged at least US$1,001 a month. Local SEO for one small business is usually at the lower end.",

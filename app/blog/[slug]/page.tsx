@@ -7,7 +7,8 @@ import JsonLd from '@/components/JsonLd'
 import Rich, { plain } from '@/components/Rich'
 import { POSTS, getPost, type Block, type Post, type Table } from '@/lib/blog-posts'
 import { getPage } from '@/lib/local-seo-content'
-import { POST_TO_SERVICES } from '@/lib/internal-links'
+import { POST_TO_SERVICES, relatedPosts } from '@/lib/internal-links'
+import BlogCards from '@/components/BlogCards'
 
 // Locked blog template: quick answer → proof line → main table → question H2s → field section
 // → FAQ → bridge CTA → read next → author box. Content lives in lib/blog-posts.ts.
@@ -192,6 +193,11 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
               })}
             </p>
           )}
+
+          <div className="local-block post-more">
+            <h2 className="h2">More guides</h2>
+            <BlogCards slugs={relatedPosts(post.slug, next ? [next.slug] : [])} />
+          </div>
 
           <aside className="post-author">
             <Image src="/founder.jpg" alt="Kaleel Lawrence-Boxx" width={72} height={72} />

@@ -46,3 +46,30 @@ export const POST_TO_SERVICES: Record<string, string[]> = {
   'klaviyo-vs-mailchimp': ['email-marketing-automation'],
   'klaviyo-vs-omnisend': ['email-marketing-automation'],
 }
+
+// Posts shown in the home page "Free guides" block. Includes posts Search Console lists as not yet indexed
+// (Dec 19 2026: how-to-choose-a-web-designer, wix-vs-..., klaviyo-vs-mailchimp) so Google finds them from the home page.
+export const HOME_GUIDE_POSTS: string[] = [
+  'how-much-does-a-website-cost-in-canada',
+  'how-much-does-seo-cost-in-canada',
+  'how-to-choose-a-web-designer',
+  'wix-vs-squarespace-vs-shopify-vs-wordpress',
+  'klaviyo-pricing',
+  'klaviyo-vs-mailchimp',
+]
+
+// Posts shown on /services under "Guides before you hire".
+export const SERVICES_GUIDE_POSTS: string[] = [
+  'how-much-does-a-website-cost-in-canada',
+  'how-to-choose-a-web-designer',
+  'abandoned-cart-emails',
+  'klaviyo-vs-omnisend',
+]
+
+// Up to 3 other posts that share a related service with this one ("More guides" at the end of a post).
+export function relatedPosts(slug: string, exclude: string[] = [], max = 3): string[] {
+  const mine = new Set(POST_TO_SERVICES[slug] || [])
+  const all = Object.keys(POST_TO_SERVICES).filter((s) => s !== slug && !exclude.includes(s))
+  const shared = all.filter((s) => (POST_TO_SERVICES[s] || []).some((x) => mine.has(x)))
+  return [...shared, ...all.filter((s) => !shared.includes(s))].slice(0, max)
+}

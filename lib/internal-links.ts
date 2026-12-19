@@ -66,8 +66,8 @@ export const SERVICES_GUIDE_POSTS: string[] = [
   'klaviyo-vs-omnisend',
 ]
 
-// Up to 3 other posts that share a related service with this one ("More guides" at the end of a post).
-export function relatedPosts(slug: string, exclude: string[] = [], max = 3): string[] {
+// Up to 2 other posts that share a related service with this one ("More guides" at the end of a post).
+export function relatedPosts(slug: string, exclude: string[] = [], max = 2): string[] {
   const mine = new Set(POST_TO_SERVICES[slug] || [])
   const all = Object.keys(POST_TO_SERVICES).filter((s) => s !== slug && !exclude.includes(s))
   const shared = all.filter((s) => (POST_TO_SERVICES[s] || []).some((x) => mine.has(x)))

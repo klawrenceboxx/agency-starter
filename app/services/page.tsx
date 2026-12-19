@@ -4,6 +4,9 @@ import { CALENDLY_URL } from '@/lib/site-config'
 import ServicePackages from './ServicePackages'
 import { clientExperience } from './service-data'
 import styles from './services.module.css'
+import Link from 'next/link'
+import BlogCards from '@/components/BlogCards'
+import { FOOTER_SERVICE_LINKS, SERVICES_GUIDE_POSTS } from '@/lib/internal-links'
 
 export const metadata = {
   title: 'Website Conversion and Email Automation',
@@ -44,6 +47,24 @@ export default function ServicesPage() {
               <AnimatedDetails className={styles.experienceDetails}><summary>Explore all seven inclusions<span className={styles.expand} aria-hidden="true">+</span></summary><ol>{clientExperience.map(([title, description], index) => <li key={title} className={index === 3 ? styles.guarantee : undefined}><AnimatedDetails><summary>{title}<span className={styles.expand} aria-hidden="true">+</span></summary><p>{description}</p></AnimatedDetails></li>)}</ol></AnimatedDetails>
             </article>
           </div>
+        </div>
+      </section>
+      <section className="services-guides" aria-labelledby="services-guides-title">
+        <div className="wrap">
+          <div className="svc-head">
+            <h2 className="h2" id="services-guides-title">Guides before you hire</h2>
+            <Link className="textlink" href="/blog">All guides</Link>
+          </div>
+          <BlogCards slugs={SERVICES_GUIDE_POSTS} />
+          <p className="post-next home-local-links">
+            Local services:{' '}
+            {FOOTER_SERVICE_LINKS.filter((l) => l.href.startsWith('/services/')).map((l, i) => (
+              <span key={l.href}>
+                {i > 0 && ' · '}
+                <Link href={l.href}>{l.label}</Link>
+              </span>
+            ))}
+          </p>
         </div>
       </section>
     </div>

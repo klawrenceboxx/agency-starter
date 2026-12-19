@@ -156,9 +156,9 @@ export const MORE_POSTS: Post[] = [
     // cluster: "cart abandonment" (50, KD 0), "abandoned cart email examples" (30, KD 0), "abandoned cart emails" (30, KD 0),
     // "shopify abandoned cart email" (20), "abandoned cart recovery" (20)
     slug: 'abandoned-cart-emails',
-    metaTitle: 'Abandoned Cart Emails: How They Work, With 3 Examples',
+    metaTitle: 'Abandoned Cart Email Examples: 3 Emails and Subject Lines',
     metaDescription:
-      'How abandoned cart emails work, when to send them, and 3 example emails you can copy. Plus why about 70% of carts are abandoned and what to fix first.',
+      '3 abandoned cart email examples with subject lines to copy, when to send each, and what to fix in your checkout first. About 70% of carts are abandoned.',
     h1: 'Abandoned cart emails: how they work, with examples',
     quickAnswer:
       "An abandoned cart email is an automatic reminder sent to a shopper who added items to their cart but didn't buy. A simple series is three emails: one within a few hours, one the next day, and a last one two or three days later. About 70% of online carts are abandoned, according to Baymard Institute.",

@@ -2700,3 +2700,22 @@ main:has(.networking-audit) { min-height: 100vh; background: #15091f; }
   height: 1px;
   opacity: 0;
 }
+
+/* Home "Free guides" block: local service links under the cards */
+.home-local-links {
+  margin: 28px 0 0;
+  line-height: 1.8;
+}
+.home-local-links a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+.post-more {
+  margin: 8px 0 32px;
+}
+.post-more h2 {
+  margin-bottom: 20px;
+}
+.services-guides .svc-head {
+  margin-bottom: 32px;
+}

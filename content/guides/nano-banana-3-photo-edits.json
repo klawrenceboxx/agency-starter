@@ -1,0 +1,97 @@
+{
+  "slug": "nano-banana-3-photo-edits",
+  "guide_number": "009",
+  "keyword": "BANANA",
+  "title": "Edit Your Own Photos with Nano Banana 3",
+  "promise": "Try Google's new image model on your own photos for free: change one thing and leave the rest alone, use your exact brand colour, rewrite text, and split a photo into layers.",
+  "video_url": "",
+  "pdf_url": "/guides/pdf/nano-banana-3-photo-edits.pdf",
+  "cover": "/guides/nano-banana-3-photo-edits-cover.jpg",
+  "published": "",
+  "seo": {
+    "meta_title": "How to Use Nano Banana 3 on Your Own Photos (Free) | BOXX",
+    "meta_description": "Copy-paste prompts to try Google's Nano Banana 3 free in the Gemini app: edit one object, exact hex colours, rewrite text, split into layers, then animate it.",
+    "primary_search_phrase": "how to use Nano Banana 3"
+  },
+  "instructions": {
+    "intro": "Go to gemini.google.com, sign in, and click Images in the left sidebar. Upload your own photo, then paste the prompts below one at a time.",
+    "inputs": "Replace the [BRACKETS] with your own stuff. Every prompt works on a product shot, a photo of your shop, or a selfie.",
+    "steps": "One change per prompt. If it changes more than you asked, click Edit on the image and use the Select tool to pick just the part you want, then paste the prompt again."
+  },
+  "tools": [
+    {
+      "job": "Image editor",
+      "name": "Gemini app",
+      "role": "Where Nano Banana 3 lives. Free to try (18+), with a usage limit that resets every few hours. Click Images in the sidebar, then Edit on any picture to get the Select tool.",
+      "used_in_video": true,
+      "required": true,
+      "alternatives": [
+        "Google AI Studio (needs a paid API key or Google AI Pro)",
+        "Higgsfield"
+      ],
+      "link": "https://gemini.google.com"
+    },
+    {
+      "job": "Animation",
+      "name": "Higgsfield",
+      "role": "Turns your finished picture into a short video. Only for Prompt 6.",
+      "used_in_video": true,
+      "required": false,
+      "alternatives": [
+        "Any image-to-video tool"
+      ],
+      "link": "https://higgsfield.ai"
+    }
+  ],
+  "inputs_needed": [
+    "A photo of your own (product, shop front, room or selfie)",
+    "[THE ONE THING] you want to change (e.g. the mug, the awning, my jacket)",
+    "[YOUR HEX CODE] (e.g. #FF5A1F)",
+    "[NEW TEXT] and [FONT STYLE] (e.g. OPEN LATE, a bold condensed sans serif)"
+  ],
+  "steps": [
+    {
+      "number": "01",
+      "phase": "Start",
+      "title": "Clean up your photo first",
+      "prompt": "Here is my photo. Make it look like a professional shot: better light, sharper focus, cleaner background. Keep every object, the framing and the people exactly the same. Do not add or remove anything.",
+      "check": "You'll know it worked when it looks like the same photo taken by a pro. If it invents new stuff, paste the prompt again."
+    },
+    {
+      "number": "02",
+      "phase": "One edit",
+      "title": "Change one thing, nothing else",
+      "prompt": "Change only [THE ONE THING] in this photo: [WHAT TO DO, e.g. make the mug matte black ceramic]. Keep everything else exactly the same: same background, same light, same angle, same people.",
+      "check": "You'll know it worked when only that one thing changed. Tip: click Edit, use Select to tap the object first, then paste this."
+    },
+    {
+      "number": "03",
+      "phase": "Brand colour",
+      "title": "Use your exact brand colour",
+      "prompt": "Recolour [THE ONE THING] to exactly [YOUR HEX CODE]. Keep its texture, shadows and lighting the same. Change nothing else in the photo.",
+      "check": "You'll know it worked when the colour matches your hex and the material still looks real. Flat surfaces land closest."
+    },
+    {
+      "number": "04",
+      "phase": "Text",
+      "title": "Rewrite text on a sign or product",
+      "prompt": "Change the text on [WHERE THE TEXT IS, e.g. the sign above the door] to say \"[NEW TEXT]\" in [FONT STYLE]. Keep it on the same surface, following its shape, with the same material and lighting. Change nothing else.",
+      "check": "You'll know it worked when the new words sit on the surface like they were printed there, even on a curve."
+    },
+    {
+      "number": "05",
+      "phase": "Layers",
+      "title": "Split the photo into layers",
+      "prompt": "Split this photo into separate layers: background, [MAIN SUBJECT], [OTHER OBJECTS], and any text. Fill in what was hidden behind each object so every layer is complete. Give each layer a transparent background.",
+      "check": "You'll know it worked when you get each piece on its own. Layers don't always line up perfectly yet, so check before you restack them."
+    },
+    {
+      "number": "06",
+      "phase": "Motion (optional)",
+      "title": "Make it move in Higgsfield",
+      "prompt": "Start frame: my original photo. End frame: my edited photo. The photo separates into floating layers in 3D space, each piece drifting apart with gentle parallax, then they snap back together as the edit appears. Slow cinematic push-in, 5 seconds.",
+      "check": "Upload both images to a Higgsfield video model that takes a start and end frame. You'll know it worked when the layers float apart and come back changed."
+    }
+  ],
+  "build_notes": "Nano Banana 3 is Google's model, released Dec 8 2026. It's free to try in the Gemini app with a limit; the API is paid only.\nIf the result redraws your whole photo, start a new chat, upload the photo again and use the Select tool before the prompt.\nDemos in the video: Google DeepMind."
+}

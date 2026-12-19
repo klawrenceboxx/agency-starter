@@ -359,7 +359,7 @@ const BASE_POSTS: Post[] = [
     slug: 'how-to-choose-a-web-designer',
     metaTitle: 'How to Choose a Web Designer: 10 Questions to Ask First',
     metaDescription:
-      'How to choose a web designer for your small business: 10 questions to ask, red flags to avoid, and how to compare quotes. Plain answers from a Vaughan designer.',
+      'How to choose a web designer for your small business: 10 questions to ask, red flags to avoid, and how to compare quotes. From a Vaughan designer.',
     h1: 'How to choose a web designer',
     quickAnswer:
       "To choose a web designer, look past the portfolio and ask what the site will do for your business. Test that their live sites work, ask who writes the words, get the full cost in writing including hosting and updates, and ask what happens if you're not happy. Pick the one with clear answers.",

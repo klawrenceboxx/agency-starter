@@ -18,10 +18,10 @@ export const KLAVIYO_POSTS: Post[] = [
     // primary: "klaviyo pricing" (480, KD 26)
     // cluster: "klaviyo vs mailchimp" (50, KD 32), "klaviyo vs omnisend" (20)
     slug: 'klaviyo-pricing',
-    metaTitle: 'Klaviyo Pricing in Canada (2026): What You Really Pay',
+    metaTitle: 'Klaviyo Pricing in Canada (2026): Plans & Real Cost',
     metaDescription:
-      'Klaviyo pricing, explained simply: the free plan, what 500 to 50,000 profiles cost, how active profiles are counted, and how to keep your bill down.',
-    h1: 'Klaviyo pricing: what you really pay in 2026',
+      'Klaviyo cost per month in Canada: the free plan, US-dollar prices from 500 to 50,000 profiles, the SMS add-on, CASL basics and how to keep your bill down.',
+    h1: 'Klaviyo pricing in Canada: what you really pay in 2026',
     quickAnswer:
       "Klaviyo is free for up to 250 active profiles and 500 email sends a month. Paid email plans start around US$20 a month for 500 profiles, US$30 for 1,000, US$60 for 2,500 and US$100 for 5,000. Your price depends on how many active profiles you have, not how many emails you send.",
     proofLine:
@@ -96,6 +96,16 @@ export const KLAVIYO_POSTS: Post[] = [
         ],
       },
       {
+        h: 'Klaviyo pricing in Canada: US dollars, SMS credits and CASL',
+        answer:
+          "Klaviyo works for Canadian businesses, but the published prices are in US dollars, texts to Canadian numbers use more credits than US ones, and CASL decides who you can email.",
+        p: [
+          `Klaviyo's public pricing and the price trackers above all quote US dollars, so your Canadian-dollar cost moves with the exchange rate. Check the currency and any taxes on your own billing page before you budget.`,
+          `On SMS, [Omnisend's breakdown of Klaviyo credit use](https://www.omnisend.com/blog/klaviyo-pricing/) lists a text to Canada at 3 credits, against 1 credit for the US. The same message costs more to a Canadian number. Confirm the current rate in your account.`,
+          `For consent, [Klaviyo's CASL guide](https://help.klaviyo.com/hc/en-us/articles/4402385511579) says it requires explicit consent for SMS, and its policy prohibits sending to publicly available contacts. Read my [CASL basics](/blog/email-marketing-for-small-business) before you import any list.`,
+        ],
+      },
+      {
         h: 'Is Klaviyo worth the money?',
         answer:
           "It can be, if you run an online store and turn on the automations that make money: welcome, abandoned cart and post-purchase emails. If you only send one newsletter a month, a cheaper tool may do the job.",
@@ -120,7 +130,7 @@ export const KLAVIYO_POSTS: Post[] = [
       },
       {
         q: 'Does Klaviyo charge by emails sent or by contacts?',
-        a: `By active profiles, which means contacts who can receive your marketing emails, [per Klaviyo](${KLAVIYO_PRICING}). Each paid tier also comes with a monthly send limit.`,
+        a: `By active profiles, which means contacts who can receive your marketing emails, [per Klaviyo](${KLAVIYO_PRICING}). Each paid tier also comes with a monthly send limit. [Retainful](https://www.retainful.com/blog/klaviyo-pricing) puts it at roughly ten times your profile count, and [Omnisend](https://www.omnisend.com/blog/klaviyo-pricing/) lists 5,000 emails on the 500-contact plan. Confirm yours in your account.`,
       },
       {
         q: 'Is Klaviyo cheaper than Mailchimp?',
@@ -133,6 +143,18 @@ export const KLAVIYO_POSTS: Post[] = [
       {
         q: 'Do I pay in Canadian dollars?',
         a: 'The published prices are in US dollars. Your actual charge depends on how your account is set up and the exchange rate, so check your billing page.',
+      },
+      {
+        q: 'Did Klaviyo change how it counts profiles?',
+        a: `Yes. [Retainful](https://www.retainful.com/blog/klaviyo-pricing) says billing changed on 18 February 2025, and [Omnisend](https://www.omnisend.com/blog/klaviyo-pricing/) explains that before then Klaviyo counted the profiles you emailed rather than all active profiles. Older price guides may not reflect that, so check your own count.`,
+      },
+      {
+        q: 'Is Klaviyo available in Canada?',
+        a: `Yes. [Capterra Canada](https://www.capterra.ca/software/156699/klaviyo) lists Canada as an available country, with a starting price of US$20. Prices are in US dollars, and CASL consent rules apply when you email Canadians.`,
+      },
+      {
+        q: 'Can you help set up Klaviyo for a small business in Vaughan or the GTA?',
+        a: `Yes. I am based in Vaughan and work with small businesses in York Region, Toronto and the rest of the GTA. I can set up your signup forms with clear consent and your welcome and abandoned cart emails. Start with a [free website audit](${AUDIT}).`,
       },
     ],
     bridge: `Already paying for Klaviyo and not sure it is earning its keep? Get a [free website audit](${AUDIT}). I'll check your signup, your forms and your follow-up, and tell you what I'd fix first.`,
@@ -242,12 +264,12 @@ export const KLAVIYO_POSTS: Post[] = [
   {
     // primary: "klaviyo vs omnisend" (20)
     slug: 'klaviyo-vs-omnisend',
-    metaTitle: 'Klaviyo vs Omnisend (2026): Prices and Differences',
+    metaTitle: 'Omnisend vs Klaviyo (2026): Pricing, Features, Which to Pick',
     metaDescription:
-      'Klaviyo vs Omnisend for online stores: free plans, how each one prices your list, and what to compare before you pay for either.',
-    h1: 'Klaviyo vs Omnisend: how to compare them fairly',
+      'Omnisend vs Klaviyo for Shopify stores in Canada: free plans, pricing at the same list size, what to compare, CASL consent and a fair test.',
+    h1: 'Klaviyo vs Omnisend: pricing, features and how to compare them fairly',
     quickAnswer:
-      "Both are email tools built for online stores, and both have a free plan for 250 contacts. Omnisend lists paid plans from US$11.20 a month on its pricing page. Klaviyo's paid plans start around US$20 a month for 500 profiles, per price trackers. The list sizes behind those prices differ, so compare the same list size on both.",
+      "Short answer: it depends on your list size and what you need. Both are email tools built for online stores, and both have a free plan for 250 contacts. Omnisend lists paid plans from US$11.20 a month on its pricing page. Klaviyo's paid plans start around US$20 a month for 500 profiles, per price trackers. The list sizes behind those prices differ, so compare the same list size on both. I set up Klaviyo most often, but with a small list and a tight budget, Omnisend deserves a real trial.",
     proofLine:
       "I build in Klaviyo most often, so I'm not neutral. I've stuck to the numbers each company shows and linked them. One of them doesn't show every number, and I've said so where that happens.",
     published: '2026-10-30',
@@ -291,6 +313,8 @@ export const KLAVIYO_POSTS: Post[] = [
           'Does it record consent so you stay CASL compliant?',
           'Can you see revenue from each email?',
           'What does the plan cost at double your current list?',
+          'Are the prices in US dollars, and what is that in Canadian dollars at your list size?',
+          'Which features do you need: segmentation, SMS, integrations with your other tools?',
         ],
         after: [
           "Test both free plans with one welcome email before you decide. It takes an afternoon and saves you from paying for the wrong tool for a year.",
@@ -329,6 +353,14 @@ export const KLAVIYO_POSTS: Post[] = [
       {
         q: 'Can I move from one to the other?',
         a: 'Yes. You can export contacts and import them into the new tool. Rebuilding your automations takes longer than moving the list.',
+      },
+      {
+        q: 'How does Klaviyo cost compare with Omnisend at the same list size?',
+        a: `On the figures quoted on this page, Omnisend's Standard plan is $11.20 a month ([pricing page](${OMNISEND_PRICING})) and Klaviyo is about $20 a month at 500 profiles (tracker figure). Omnisend doesn't say which list size each price matches, so set its slider to your own list size and compare. Prices are in US dollars, so convert to Canadian dollars before you budget.`,
+      },
+      {
+        q: 'What about Mailchimp?',
+        a: 'This post only compares Klaviyo and Omnisend. For Mailchimp, read [Klaviyo vs Mailchimp](/blog/klaviyo-vs-mailchimp), then run the same list-size price check on all three tools.',
       },
     ],
     bridge: `Want a second opinion on your store's follow-up emails? Get a [free website audit](${AUDIT}). I'll show you where shoppers drop off and what I'd fix first.`,

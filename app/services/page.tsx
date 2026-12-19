@@ -6,7 +6,7 @@ import { clientExperience } from './service-data'
 import styles from './services.module.css'
 
 export const metadata = {
-  title: 'Services',
+  title: 'Website Conversion and Email Automation',
   alternates: { canonical: '/services' },
   description: 'Compare BOXX website conversion and email & SMS lead-nurturing packages. Explore the Complete Growth System and book a free strategy call.',
 }

@@ -8,15 +8,17 @@
     "start": "next start",
     "lint": "next lint",
     "seed": "node scripts/seed.js",
-    "test": "node tests/audit-form.cjs && node tests/missed-lead-math.cjs && node n8n/test-logic.js && node n8n/test-calculator-logic.js && node n8n/test-consent-twilio.js"
+    "test": "node tests/audit-form.cjs && node tests/missed-lead-math.cjs && node n8n/test-logic.js && node n8n/test-calculator-logic.js && node n8n/test-consent-twilio.js && node n8n/test-card-logic.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@portabletext/react": "^3.1.0",
     "@sanity/client": "^6.21.0",
     "@sanity/image-url": "^1.1.0",
     "@sanity/vision": "^3.57.0",
     "next": "14.2.15",
     "next-sanity": "^9.4.4",
+    "posthog-js": "^1.467.2",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

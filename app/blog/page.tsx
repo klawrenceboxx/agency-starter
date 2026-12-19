@@ -3,7 +3,7 @@ import { POSTS } from '@/lib/blog-posts'
 import { fmtDate, postKind, readMinutes } from '@/lib/blog-meta'
 
 export const metadata = {
-  title: 'Blog',
+  title: 'Blog: Website and Email Marketing Guides',
   description: 'Plain-language guides on website costs, SEO, email and turning more visitors into customers, for small business owners in Canada.',
   alternates: { canonical: '/blog' },
 }

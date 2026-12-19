@@ -10,7 +10,13 @@ import Nudge from './audit/Nudge'
 import AttributionCapture from './AttributionCapture'
 
 export default function SiteChrome({ children, webhookUrl }) {
-  const networking = usePathname() === "/audit"
+  const pathname = usePathname() || ''
+  const networking = pathname === "/audit"
+  const mood = pathname === '/mood'
+  // Private practice tools are full-screen: no site header, footer or audit nudges.
+  if (pathname.startsWith('/practice')) return <main>{children}</main>
+  // The tap-to-share business card (/card) is full-screen too, but keeps attribution capture.
+  if (pathname.startsWith('/card')) return <main><AttributionCapture />{children}</main>
   return (
     <AuditModalProvider>
       <AttributionCapture />
@@ -21,8 +27,8 @@ export default function SiteChrome({ children, webhookUrl }) {
       </div> : children}</main>
       {!networking && <>
         <Footer />
-        <StickyMobileCta />
-        <Nudge />
+        {!mood && <StickyMobileCta />}
+        {!mood && <Nudge />}
         <AuditModal webhookUrl={webhookUrl} />
       </>}
     </AuditModalProvider>

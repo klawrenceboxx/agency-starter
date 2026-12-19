@@ -4,6 +4,7 @@ import Script from 'next/script'
 import { client } from '@/sanity/client'
 import JsonLd from '@/components/JsonLd'
 import SiteChrome from '@/components/SiteChrome'
+import PostHogInit from '@/components/PostHogInit'
 import { CHAMBER_LISTING_URL, COMPANY_LINKEDIN_URL, GOOGLE_PROFILE_URL, INSTAGRAM_URL, PHONE_E164 } from '@/lib/site-config'
 import './globals.css'
 
@@ -46,7 +47,6 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: 'website',
       siteName: settings?.companyName || 'Boxx Automations',
-      url: settings?.siteUrl,
     },
     // Preview deployments must never be indexed; only the production deployment is.
     robots: process.env.VERCEL_ENV === 'preview' ? { index: false, follow: false } : { index: true, follow: true },
@@ -73,6 +73,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           })(window, document, "clarity", "script", "z2azkbxwrn");`}
         </Script>
+        <PostHogInit />
         <JsonLd
           type="Organization"
           data={{

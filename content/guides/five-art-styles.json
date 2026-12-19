@@ -1,0 +1,146 @@
+{
+  "slug": "five-art-styles",
+  "guide_number": "013",
+  "keyword": "TEXTURE",
+  "title": "5 Art Styles That Are Impossible to Scroll Past",
+  "promise": "The 5 Midjourney prompts behind the styles in my reel, and the exact workflow I used to turn each one into an animated website hero: ChatGPT makes the site, Gemini splits it into layers, Claude animates it.",
+  "video_url": "https://www.instagram.com/reel/Dg-_sKpj_aC/",
+  "pdf_url": "/guides/pdf/five-art-styles.pdf",
+  "cover": "/guides/five-art-styles-cover.jpg",
+  "published": "2026-12-15",
+  "meta_label": "5 STYLES + WORKFLOW",
+  "seo": {
+    "meta_title": "5 Art Styles for Scroll-Stopping Websites (Midjourney Prompts) | BOXX",
+    "meta_description": "Five Midjourney prompts for retro claymation, vintage cutout collage, painterly urban, punk zine and continuous line art styles, plus how to turn each into an animated website hero with ChatGPT, Gemini and Claude.",
+    "primary_search_phrase": "website art styles"
+  },
+  "downloads": [
+    {
+      "label": "Open all 5 designs in Accent Studio (hit Animate)",
+      "href": "https://studio.boxxautomations.space"
+    }
+  ],
+  "instructions": {
+    "intro": "I found these styles on Midjourney, turned each one into a website in ChatGPT, split the website into layers in Gemini, then gave the layers to Claude to animate. Steps 1 to 5 are the styles. Steps 6 to 8 are the workflow.",
+    "inputs": "Pick a style and run its prompt in Midjourney. Swap the subject for your own business if you want; keep the style words.",
+    "steps": "Take the image you like into step 6 and work down. Each step takes the file from the one before it."
+  },
+  "tools": [
+    {
+      "job": "Inspiration",
+      "name": "Midjourney",
+      "role": "Where I found the five styles. Run the style prompts here to get your reference image.",
+      "used_in_video": true,
+      "required": true,
+      "alternatives": [
+        "ChatGPT images",
+        "Nano Banana"
+      ],
+      "link": "https://www.midjourney.com"
+    },
+    {
+      "job": "Website",
+      "name": "ChatGPT",
+      "role": "Turns the reference image into a website hero mockup in the same style.",
+      "used_in_video": true,
+      "required": true,
+      "alternatives": [
+        "Nano Banana"
+      ],
+      "link": "https://chatgpt.com"
+    },
+    {
+      "job": "Layers",
+      "name": "Gemini",
+      "role": "Splits the website hero into separate layers: background, nav, text and each illustrated piece.",
+      "used_in_video": true,
+      "required": true,
+      "alternatives": [],
+      "link": "https://gemini.google.com"
+    },
+    {
+      "job": "Animation",
+      "name": "Claude",
+      "role": "Stacks the layers back into the design and animates each one into a page you can open in any browser.",
+      "used_in_video": true,
+      "required": true,
+      "alternatives": [
+        "Claude Code"
+      ],
+      "link": "https://claude.ai"
+    }
+  ],
+  "inputs_needed": [
+    "A Midjourney account (or another image tool) for the reference image",
+    "ChatGPT, Gemini and Claude (free plans work to try it)"
+  ],
+  "steps": [
+    {
+      "number": "01",
+      "phase": "Style 1",
+      "title": "Retro claymation",
+      "prompt": "the most amazing artistic artwork ever, modern, clean, weird, fun, cute, dumb, people, illustrated in a strange shape language, mass appeal, grainy, fun quote --ar 4:5 --v 9",
+      "check": "You'll know it worked when you get chunky, handmade-looking characters with clay textures, saturated colours and film grain. Prompt by @coso.giallo on Midjourney.",
+      "clip": "/guides/clips/five-art-styles/01.mp4",
+      "poster": "/guides/clips/five-art-styles/01.jpg"
+    },
+    {
+      "number": "02",
+      "phase": "Style 2",
+      "title": "Vintage cutout collage",
+      "prompt": "A newsboy of 1890 in a flat cap holding up a folded newspaper in one hand and shouting, full body. Black-and-white halftone newspaper photograph cut out with scissors, thick white paper border around the outline, whole subject visible with space around it, isolated on a flat solid bright green background, no shadow, no text --ar 9:16 --v 9",
+      "check": "You'll know it worked when the subject looks like an old newspaper photo cut out with scissors, with a rough white paper border on a flat bold background. Swap the newsboy for anything that fits your business.",
+      "clip": "/guides/clips/five-art-styles/02.mp4",
+      "poster": "/guides/clips/five-art-styles/02.jpg"
+    },
+    {
+      "number": "03",
+      "phase": "Style 3",
+      "title": "Painterly urban",
+      "prompt": "A man in an oversized green jacket, baggy cargo pants and headphones sitting on a curb in a graffiti-covered alley next to a cat, low-angle shot, painterly digital illustration with expressive brushwork, hand-painted graffiti-style red text sprayed onto the wall (not in speech bubbles), distressed poster texture, muted urban colours with vibrant red-orange accents, dramatic lighting --ar 2:3 --v 9",
+      "check": "You'll know it worked when it looks like a painted poster: visible brushstrokes, a low camera angle, muted city colours and bright graffiti lettering. Based on a Midjourney V9 text showcase.",
+      "clip": "/guides/clips/five-art-styles/03.mp4",
+      "poster": "/guides/clips/five-art-styles/03.jpg"
+    },
+    {
+      "number": "04",
+      "phase": "Style 4",
+      "title": "Punk zine collage",
+      "prompt": "floating isolated cool rapper portrait design with headphones, halftone elements, photographic mixed with cartoon style artwork for a streetwear brand, torn fluorescent tape strips across the face, photocopied paper texture, use colors that look good under black light --ar 3:4 --stylize 50 --raw --v 9",
+      "check": "You'll know it worked when you get a high-contrast black-and-white halftone portrait with neon tape slapped over it, like a photocopied gig poster. Based on a prompt by @kimani3067 on Midjourney.",
+      "clip": "/guides/clips/five-art-styles/04.mp4",
+      "poster": "/guides/clips/five-art-styles/04.jpg"
+    },
+    {
+      "number": "05",
+      "phase": "Style 5",
+      "title": "Continuous line art",
+      "prompt": "minimalist continuous single line art portrait of a woman, abstract organic color blocking in hot pink, bright orange, olive green, and soft peach, thin multicolored outlines in black, magenta, and amber, full lips with magenta fill, solid pale blush pink background, modern editorial vector illustration, clean flat aesthetic, no text, no watermark --v 9",
+      "check": "You'll know it worked when one flowing outline draws the face and soft blobs of colour sit loosely inside it on a pale pink background.",
+      "clip": "/guides/clips/five-art-styles/05.mp4",
+      "poster": "/guides/clips/five-art-styles/05.jpg"
+    },
+    {
+      "number": "06",
+      "phase": "Workflow",
+      "title": "Turn the style into a website (ChatGPT)",
+      "prompt": "Create a website in this style.",
+      "check": "Attach your Midjourney image with this prompt. You'll know it worked when you get a wide homepage hero (nav, headline, button) in the same style. Ask for a 16:9 hero mockup if it gives you something else, and keep the art and text as separate pieces so they're easy to pull apart in the next step."
+    },
+    {
+      "number": "07",
+      "phase": "Workflow",
+      "title": "Split it into layers (Gemini)",
+      "prompt": "Separate this hero into layers.",
+      "check": "Attach the website image from step 6. You'll know it worked when you get one image per piece: the plain background, the nav, the text and each illustrated element. Each layer should be the same size as the original, on a transparent background, in its final position, so they stack back together perfectly."
+    },
+    {
+      "number": "08",
+      "phase": "Workflow",
+      "title": "Animate the layers (Claude)",
+      "prompt": "Animate this website hero from its layers. I've attached the finished design as the reference and every layer as its own image: background, nav, text and each illustrated piece.\n\nBuild one self-contained HTML page that stacks the layers in the same order as the reference, so the last frame matches it exactly.\n\nGive each layer an entrance that fits the art style, one after another over about 3 seconds:\n- Clay or 3D cartoon: squash-and-stretch drops and bouncy pops.\n- Paper collage: choppy stop-motion, pieces slapped down at a slight tilt.\n- Painterly: a slow cinematic push-in, the main character flying into frame.\n- Punk zine: a photocopier flash, the photo scanned in top to bottom, tape slapped on piece by piece.\n- Line art: the lines draw first, then each colour fills in one piece at a time.\n\nSplit text layers so each line of the headline comes in on its own, then the subtitle, then the button.\nAfter the intro, keep everything gently moving (a bob, a sway or a breathe), add a little film grain, and make the layers drift slightly with the mouse for depth.\nAdd a Replay button. Show me the preview.",
+      "check": "You'll know it worked when the page plays the layers in one by one and lands on a frame that matches your design. If a layer comes in the wrong size or spot, tell Claude which one and where it should sit."
+    }
+  ],
+  "build_notes": "Export layers full size and in place: if a layer comes back cropped or resized, Claude has to guess where it goes.\nPick the motion from the style, not the other way round: bouncy for clay, choppy for paper, slow for painted, punchy for zine.\nTo record it for a reel, hide the buttons and screen-record the page at full screen."
+}

@@ -2,7 +2,7 @@ import AuditTrigger from '@/components/audit/AuditTrigger'
 import { PARTNERS } from '@/lib/partners'
 
 export const metadata = {
-  title: 'Partners',
+  title: 'Partners and Referrals',
   description:
     'Businesses Boxx Automations works alongside: people I send clients to when the job is not website conversion or automated email follow-up.',
   alternates: { canonical: '/partners' },

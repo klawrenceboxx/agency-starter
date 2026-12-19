@@ -1,0 +1,70 @@
+{
+  "slug": "claude-motion-prompt",
+  "guide_number": "012",
+  "keyword": "MOTION",
+  "title": "The App Launch Video Prompt From My \"Solid or Sus?\" Claude Motion Test",
+  "promise": "The exact prompt I ran in Claude Code to turn my app into a 30-second launch video, plus the link to Claude Motion.",
+  "video_url": "https://www.instagram.com/reel/Dg2wIlHNx7s/",
+  "pdf_url": "/guides/pdf/claude-motion-prompt.pdf",
+  "cover": "",
+  "published": "2026-12-12",
+  "seo": {
+    "meta_title": "Claude App Launch Video Prompt (Claude Motion Test) | BOXX",
+    "meta_description": "The exact Claude Code prompt I used to make a 30-second app launch video from real screenshots, plus the link to Anthropic's Claude Motion.",
+    "primary_search_phrase": "Claude Motion prompt"
+  },
+  "instructions": {
+    "intro": "I asked Claude for an app launch video prompt, then ran that prompt in Claude Code on my app, EarnIt. Claude Code reads your app's code, builds the animation in HTML and renders it to an MP4. Claude Motion, Anthropic's animation tool inside Claude, is linked below too.",
+    "inputs": "Open your app's project folder in Claude Code and put a few real screenshots of your app in a folder called promo/screenshots.",
+    "steps": "Paste the prompt below. It's the one I used for EarnIt, so swap in your own app's name, story and screenshots."
+  },
+  "tools": [
+    {
+      "job": "Video",
+      "name": "Claude Code",
+      "role": "Reads your app's code, builds the launch video in HTML and renders it to MP4. Comes with Claude Pro, Max and Ultra.",
+      "used_in_video": true,
+      "required": true,
+      "alternatives": [],
+      "link": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+    },
+    {
+      "job": "Animation",
+      "name": "Claude Motion",
+      "role": "Anthropic's animation tool inside Claude. Makes short animated explainers you can export as MP4. In beta on Claude Team and Enterprise.",
+      "used_in_video": true,
+      "required": false,
+      "alternatives": [],
+      "link": "https://support.claude.com/en/articles/17454997-get-started-with-claude-motion"
+    }
+  ],
+  "inputs_needed": [
+    "Claude Code on a Claude Pro, Max or Ultra plan",
+    "Your app's project folder",
+    "A few real screenshots of your app in promo/screenshots"
+  ],
+  "steps": [
+    {
+      "number": "01",
+      "phase": "Set up",
+      "title": "Open your app in Claude Code and add screenshots",
+      "prompt": "Create the folders promo/screenshots and promo/out in this project, then wait while I add screenshots of my app to promo/screenshots.",
+      "check": "You'll know it worked when both folders exist and your screenshots are in promo/screenshots."
+    },
+    {
+      "number": "02",
+      "phase": "Animate",
+      "title": "Paste the prompt from the video",
+      "prompt": "Read this codebase to understand what EarnIt does and who it's for. Then make a dynamic 30-second motion graphics launch video for EarnIt.\n\nUse the real app screenshots in promo/screenshots, shown inside an iPhone frame. Don't invent UI.\n\nFormat: 1080x1920 vertical, 60fps, MP4.\nStory: the problem (doomscrolling), the turn (EarnIt blocks distracting apps until you've earned the time), the proof (screens in action), and the close (EarnIt wordmark plus \"Download on the App Store\").\n\nShow off your motion and sound design and hold nothing back. Build it in HTML, render it frame by frame to MP4 in promo/out, and send me a few still frames to approve before the final render.",
+      "check": "You'll know it worked when Claude sends you a few still frames to approve before it renders the full video. Swap EarnIt, the story beats and the folder names for your own app."
+    },
+    {
+      "number": "03",
+      "phase": "Render",
+      "title": "Approve the frames, then render",
+      "prompt": "These frames look good. Render the full video to MP4.",
+      "check": "You'll know it worked when the finished MP4 is in promo/out."
+    }
+  ],
+  "build_notes": "Claude sends a few still frames first. Ask for changes on those before the full render, because the render takes the longest.\nClaude Motion counts toward your Claude plan's usage limits, and animations start private until you share them."
+}

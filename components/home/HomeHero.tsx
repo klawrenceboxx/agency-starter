@@ -426,13 +426,13 @@ export default function HomeHero() {
           <video
             ref={videoRef}
             className="founder-video"
-            src="/cleaned_v7-upscaled.mp4"
+            src="/cleaned_v7-web.mp4"
             poster="/founder-video-poster.jpg"
             autoPlay
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             aria-label="Kaleel introducing Boxx Automations"
           />
 

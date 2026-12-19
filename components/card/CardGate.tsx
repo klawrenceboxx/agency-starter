@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import styles from './card.module.css'
 import { CARD, CARD_GATE, CARD_OPTIN_TEXT, CARD_PURPOSE_TEXT, CARD_WEBHOOK_URL } from '@/lib/card'
 import { attributionPayload } from '@/lib/attribution'
+import { capturePostHog } from '@/lib/analytics'
 
 const UNLOCK_KEY = 'boxx_card_unlocked'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -12,6 +13,7 @@ type Stage = 'gate' | 'sending' | 'card'
 
 function track(event: string, params: Record<string, unknown> = {}) {
   window.gtag?.('event', event, params)
+  capturePostHog(event, params)
 }
 
 export default function CardGate() {

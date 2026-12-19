@@ -4,6 +4,7 @@ import { useState } from 'react'
 import styles from '@/app/guides/guides.module.css'
 import { GUIDE_WEBHOOK_URL } from '@/lib/site-config'
 import { attributionPayload } from '@/lib/attribution'
+import { capturePostHog } from '@/lib/analytics'
 
 // The PDF comes with the weekly email (like Angus's "I send resources like this every week").
 // The box is required and never pre-ticked. The prompts on the page stay free either way.
@@ -60,6 +61,7 @@ export default function GuidePdfForm({ slug, resource, pdfUrl }: Props) {
       if (!res.ok || json?.ok !== true) throw new Error('rejected')
       setState('done')
       window.gtag?.('event', 'guide_pdf_request', { guide: slug, weekly_opt_in: consent })
+      capturePostHog('guide_pdf_request', { guide: slug, weekly_opt_in: consent })
     } catch {
       setError('That didn’t send. Check your connection and try again.')
       setState('error')

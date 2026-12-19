@@ -13,6 +13,6 @@ export const PRESS: PressItem[] = [
     title: 'Which Part of Your Internal AI Tool Should You Still Own?',
     url: 'https://pseedr.com/enterprise/which-part-of-your-internal-ai-tool-should-you-still-own',
     date: '2026-10-30',
-    summary: 'Kaleel Lawrence-Boxx shares his view on which parts of an internal AI tool a business should keep in-house.',
+    summary: 'How Boxx Automations runs its lead follow-up on its own n8n server, and why Kaleel kept that build instead of switching to a simpler setup.',
   },
 ]

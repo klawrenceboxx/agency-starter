@@ -1,12 +1,13 @@
 'use client'
 import { useState } from 'react'
 import { attributionPayload } from '@/lib/attribution'
+import { capturePostHog } from '@/lib/analytics'
 import styles from './mood.module.css'
 
 export default function MoodDownloads({ emailEnabled }: { emailEnabled: boolean }) {
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
-  function track(asset: string) { window.gtag?.('event', 'mood_download', { asset, resource: 'mood' }) }
+  function track(asset: string) { window.gtag?.('event', 'mood_download', { asset, resource: 'mood' }); capturePostHog('mood_download', { asset, resource: 'mood' }) }
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (busy) return
     const form = event.currentTarget, data = new FormData(form)
@@ -16,6 +17,7 @@ export default function MoodDownloads({ emailEnabled }: { emailEnabled: boolean 
       if (!response.ok) throw new Error()
       setStatus('Your email request was accepted. You can also download both files below.'); form.reset()
       window.gtag?.('event', 'mood_email_request', { resource: 'mood' })
+      capturePostHog('mood_email_request', { resource: 'mood' })
     } catch { setStatus('Your email request could not be completed. Use the downloads below. No signup is required.') }
     finally { setBusy(false) }
   }

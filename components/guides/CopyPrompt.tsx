@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import styles from '@/app/guides/guides.module.css'
+import { capturePostHog } from '@/lib/analytics'
 
 // Shows a prompt with its [BRACKETS] highlighted. Copies the raw text, brackets intact.
 export default function CopyPrompt({ text, label }: { text: string; label: string }) {
@@ -24,6 +25,7 @@ export default function CopyPrompt({ text, label }: { text: string; label: strin
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
     window.gtag?.('event', 'guide_prompt_copy', { prompt: label })
+    capturePostHog('guide_prompt_copy', { prompt: label })
   }
 
   const parts = text.split(/(\[[^\]]+\])/g)

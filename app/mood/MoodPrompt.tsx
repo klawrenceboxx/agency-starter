@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import styles from './mood.module.css'
+import { capturePostHog } from '@/lib/analytics'
 
 export default function MoodPrompt({ text }: { text: string }) {
   const [status, setStatus] = useState('')
@@ -13,6 +14,7 @@ export default function MoodPrompt({ text }: { text: string }) {
       ])
       setStatus('Copied to clipboard.')
       window.gtag?.('event', 'mood_prompt_copy', { resource: 'mood' })
+      capturePostHog('mood_prompt_copy', { resource: 'mood' })
     } catch { setStatus('Clipboard access is unavailable. Expand the prompt to select it, or download the AI prompt above.') }
     finally { if (timer) clearTimeout(timer) }
   }

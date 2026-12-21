@@ -4,6 +4,8 @@ import type { Persona } from './personas'
 export type Turn = { role: 'rep' | 'prospect'; text: string }
 
 export const SPIN_MODEL = process.env.SPIN_MODEL || 'claude-opus-5-5'
+/** Plays the prospect, one request per rep turn. Sonnet 5.5 costs half of Opus 5.5 per token (was SPIN_MODEL, Dec 21 2026). */
+export const SPIN_CHAT_MODEL = process.env.SPIN_CHAT_MODEL || 'claude-sonnet-5-5'
 /** Max turns in a call, counting the prospect's opener. Shared with the page. */
 export const MAX_TURNS = 160
 const MAX_CHARS = 2000

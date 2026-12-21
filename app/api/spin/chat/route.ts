@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 import { getPersona } from '@/lib/spin/personas'
-import { MAX_TURNS, SPIN_MODEL, anthropic, checkAccess, cleanTranscript, prospectSystemPrompt } from '@/lib/spin/server'
+import { MAX_TURNS, SPIN_CHAT_MODEL, anthropic, checkAccess, cleanTranscript, prospectSystemPrompt } from '@/lib/spin/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
 
   try {
     const res = await anthropic().beta.messages.create({
-      model: SPIN_MODEL,
+      model: SPIN_CHAT_MODEL,
       max_tokens: 4000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',

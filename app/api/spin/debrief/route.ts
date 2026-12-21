@@ -55,7 +55,8 @@ Grade this call. ${turns.filter((t) => t.role === 'rep').length < 3 ? 'The call 
       max_tokens: 16000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
-      output_config: { effort: 'high', format: { type: 'json_schema', schema: DEBRIEF_SCHEMA as unknown as Record<string, unknown> } },
+      // effort was 'high' until Dec 21 2026 (cost); medium is the Opus 5.5 default.
+      output_config: { effort: 'medium', format: { type: 'json_schema', schema: DEBRIEF_SCHEMA as unknown as Record<string, unknown> } },
       system: debriefSystemPrompt(),
       messages: [{ role: 'user', content: prompt }],
     })

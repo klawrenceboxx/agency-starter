@@ -178,6 +178,19 @@ a {
 .btn-primary:active {
   transform: translateY(1px);
 }
+/* keep button text readable inside blog/local content blocks, where the generic link colour would otherwise win */
+.local-block a.btn-primary,
+.post-answer a.btn-primary,
+.post-author a.btn-primary,
+.post-bridge a.btn-primary,
+.post-next a.btn-primary,
+.post-proof a.btn-primary {
+  color: #fff;
+}
+/* eyebrow links on dark page heroes need a lighter purple than the light-page eyebrow */
+.page-hero .eyebrow {
+  color: #d9a8ff;
+}
 .btn-dark {
   background: var(--black);
   color: #fff;

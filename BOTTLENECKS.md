@@ -1,38 +1,61 @@
 # Bottlenecks: boxxautomations.space
 
-Measured 2026-12-27 on a production build of `fix/bug-pass-2026-12-27`, served locally on one Windows laptop.
-Lighthouse 13 mobile, median of 5 runs (3 for the wider survey). Google and Clarity scripts were loaded, but their reporting was
-blocked so tests don't show up in the real stats. Live numbers are plain page requests to the live site.
+Measured 2026-12-27 on production builds, served locally on one Windows laptop. "Before" is the bug-fix branch, so the two pull
+requests don't blur together. Lighthouse 13 mobile, median of 7 runs (5 for `/guides`), switching between the two versions each run.
+Google and Clarity scripts were loaded, but their reporting was blocked so tests don't show up in the real stats.
 
-## Before
+## Before and after
 
-| Page | Score | LCP | Blocking time | CLS | JavaScript | Page weight |
-|---|---|---|---|---|---|---|
-| Home | 99 | 0.98 s | 139 ms | 0.003 | 505 KB | 2,576 KB |
-| `/services/web-design-vaughan` | 99 | 0.91 s | 95 ms | 0 | 507 KB | 589 KB |
-| `/guides/five-art-styles` | 100 | 0.91 s | 62 ms | 0 | 516 KB | 1,087 KB |
-| **`/card`** | **86** | **4.14 s** | 73 ms | 0.001 | 496 KB | 586 KB |
+| Page | Score | LCP | Blocking time | JavaScript | Page weight |
+|---|---|---|---|---|---|
+| Home | 96 → 98 | 0.99 → 1.00 s | 243 → 152 ms | 505 → 332 KB | 2,576 → 2,403 KB |
+| `/services/web-design-vaughan` | 96 → 99 | 0.92 → 0.91 s | 238 → 112 ms | 507 → 333 KB | 589 → 415 KB |
+| `/guides/five-art-styles` | 98 → 100 | 0.91 → 0.91 s | 170 → 84 ms | 516 → 343 KB | 1,087 → 884 KB |
+| **`/card`** | **85 → 99** | **4.20 → 0.91 s** | 137 → 121 ms | 496 → 323 KB | 586 → 413 KB |
+| `/guides` | 99 → 100 | 0.91 → 0.91 s | 112 → 84 ms | 516 → 343 KB | **1,559 → 524 KB** |
 
-- **Slowest page:** `/card`. The other 13 pages measured score 91 to 100.
-- **Server response, live:** about 0.07 s for cached pages, 0.13 to 0.31 s when a page is being refreshed.
-- **Build time:** 83.1 s (clean, median of 3).
-- **Flame graph of `/card`:** [docs/perf/flame-card-before.svg](docs/perf/flame-card-before.svg)
+| Also | Before | After |
+|---|---|---|
+| "Save contact" file, first tap after a quiet spell | 0.90 s live (0.70 to 1.04, 3 tries) | 0.23 s (1 try), then 0.07 s, on a Vercel preview |
+| Size of `public/` | 80.3 MB | 14.7 MB |
+| Layout shift (CLS) | 0 to 0.003 | same |
+| Cached page response, live | about 0.07 s | not changed |
+
+**Flame graphs of the slowest page, `/card`:** [before](docs/perf/flame-card-before.svg), [after](docs/perf/flame-card-after.svg). Open them in a browser and hover for details.
+
+## Is there a 10x?
+
+Not across the site. Pages already scored 85 to 100 and most showed their main content in under a second. The 10x-sized wins were in two spots:
+images on `/guides` (942 to 80 KB, 12x) and the "Save contact" file (0.90 to 0.07 s once stored, 13x). The `/card` page itself is 4.6x faster.
 
 ## Ranked
 
-| # | Bottleneck | Measured | Status |
+| # | Bottleneck | Measured | Result |
 |---|---|---|---|
-| 1 | The `/card` form only appears after all the JavaScript has run | Form shows at 3.8 s on a slow phone; the name above it shows at 1.2 s | Open |
-| 2 | "Save contact" is rebuilt instead of stored | Live: 0.70 to 1.04 s when not cached, 0.07 s when cached. The cache lasts an hour, so most taps are uncached | Open |
-| 3 | Every page sends code that never runs | 173 KB of 278 KB: PostHog 116 KB (no key set) and Sanity's editing tools 57 KB | Open |
-| 4 | Guide images are sent far larger than shown | `/guides` 942 KB of images, `/guides/ten-react-bits-backgrounds` 563 KB, `/guides/five-art-styles` 472 KB | Open |
-| 5 | Unused files in `public/` | 65.6 MB of 77 MB, including the 47.6 MB video. Slows clones and deploys, not visitors | Open |
-| 6 | Google tag and Clarity | 922 of 1,658 ms of script time on `/card` | Listed |
-| 7 | Home page video | 1,885 KB, 73% of the page | Listed |
-| 8 | Home page background animation | Keeps the main thread 21 to 27% busy when idle, against 9 to 10% elsewhere (4x slowdown) | Listed |
+| 1 | The `/card` form only appeared after all the JavaScript had run | 3.0 s in a throttled browser; the name above it showed at 0.9 s | **Fixed.** 0.98 s |
+| 2 | "Save contact" was rebuilt instead of stored | 0.90 s when not cached. The cache lasted an hour, so most taps were uncached | **Fixed.** Built at deploy time, same bytes |
+| 3 | Every page sent code that never runs | 173 KB of 278 KB: PostHog 116 KB (no key set), Sanity's editing tools 57 KB | **Fixed.** PostHog still loads if a key is added |
+| 4 | Guide covers sent far larger than shown | 942 KB of images on `/guides` | **Fixed.** 80 KB |
+| 5 | Unused files in `public/` | 65.6 MB in 6 files, including the 47.6 MB video. Nothing links to them | **Removed.** Doesn't speed up visitors or deploys; it's tidying |
+| 6 | Google tag and Clarity | More than half of the script time on `/card` | **Not changed.** Loading them later would miss people who leave quickly |
+| 7 | Home page video | 1,885 KB, 78% of the page | **Not changed.** Smaller means lower quality, so it needs your eye |
+| 8 | Opening the audit form | 250 to 480 ms on a slow phone; Google's "good" is under 200 | **No safe fix found.** The time goes on laying out the form |
+| 9 | Home page background animation | 2 to 3x the idle work of other pages, still light | **Not changed.** Same look needs the same drawing |
+
+## Tried and dropped
+
+- **Smaller video posters on guides:** saved 8 to 10%, under the 10% bar.
+- **Removing the scroll lock or the blur behind the audit form:** no gain with enough runs (256 against 240 ms).
+
+## Checked and fine
+
+- **Fonts:** one 48 KB file, loaded early. Five weights cost nothing extra.
+- **Sanity:** pages are stored and refreshed every 60 seconds, so visitors never wait for it.
+- **Static pages:** everything that can be stored is. Only `/studio` and the API routes run per request.
+- **Images elsewhere:** already resized. Live, 0.07 s when stored and 0.2 to 0.4 s the first time.
+- **Scrolling:** about 4% of a phone's main thread on inner pages.
 
 ## Could not measure
 
-- **Real INP.** It needs real visitors. Lab stand-in, tap to response at 4x slowdown: open audit form 216 ms, open menu 168 ms, `/card` button 40 ms, guide PDF checkbox 360 ms.
-- **Smoothness on a real phone.** Tests ran without a graphics card, which makes scrolling look worse than it is.
-- **Build time on Vercel.** Only the local build was timed.
+- **Real INP.** It needs real visitors. In the lab, taps took the same time before and after (menu 184 and 192 ms, audit form 472 and 480 ms, 15 runs each).
+- **Local build time.** The laptop got slower through the day (83 s, later 220 s for the same code), so those numbers are not usable.

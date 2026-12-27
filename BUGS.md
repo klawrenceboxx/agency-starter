@@ -9,17 +9,23 @@ n8n node, read on 2026-12-27 and run locally.
 
 | # | Severity | Bug | Status |
 |---|---|---|---|
-| 1 | Critical | PDF signup fails on 5 of 11 guides | Open |
-| 2 | High | `/card` loses the email after two failed sends and says "You're in" | Open |
-| 3 | High | Audit form hangs forever if n8n doesn't answer | Open |
-| 4 | High | Audit form accepts websites n8n rejects, then blames the connection | Open |
-| 5 | High | One failed Sanity read turns off the audit form site-wide | Open |
-| 6 | High | "Book a Free Call" goes to a dead Calendly link on 5 pages | Open |
-| 7 | High | White text on a white page on 6 pages | Open |
-| 8 | High | "Get Your Free Audit" is purple on purple on 12 pages | Open |
-| 9 | High | Private review feedback is thrown away | Open |
+| 1 | Critical | PDF signup fails on 5 of 11 guides | Half fixed: visitors now get the PDF on the page. **Live n8n still needs the five guides added** |
+| 2 | High | `/card` loses the email after two failed sends and says "You're in" | Fixed |
+| 3 | High | Audit form hangs forever if n8n doesn't answer | Fixed |
+| 4 | High | Audit form accepts websites n8n rejects, then blames the connection | Fixed |
+| 5 | High | One failed Sanity read turns off the audit form site-wide | Fixed |
+| 6 | High | "Book a Free Call" goes to a dead Calendly link on 5 pages | Fixed |
+| 7 | High | White text on a white page on 6 pages | Fixed |
+| 8 | High | "Get Your Free Audit" is purple on purple on 12 pages | Fixed |
+| 9 | High | Private review feedback is thrown away | Fixed. Delivery still needs `RESEND_API_KEY` in Vercel |
 | 10-24 | Medium | See below | Listed |
 | 25-41 | Low | See below | Listed |
+
+**Still to do by hand for bug 1:** in n8n, open "BOXX - Guide Delivery", open the **Config** node, and replace its code with the Config code
+from `n8n/workflows/5-boxx-guide-delivery.json` on this branch. Until then those five forms offer the PDF on the page but can't email it.
+Emails refused so far should be in the CRM sheet's **Error Log** tab, marked `unknown_guide`.
+
+**Tests:** `npm test` covers every fix. Each new test was also run against the old code to confirm it fails there.
 
 ---
 
@@ -85,11 +91,11 @@ Guides 008, 009, 011, 012 and 013.
 
 ---
 
-## Medium (listed, not fixed)
+## Medium (listed, not fixed unless it says so)
 
 | # | Bug | How to see it | Where |
 |---|---|---|---|
-| 10 | "Skip for now" during a slow send throws the visitor back to the form | `/card`, submit with a hanging webhook, tap Skip, wait 8 s | `components/card/CardGate.tsx` |
+| 10 | **Fixed with bug 2.** "Skip for now" during a slow send throws the visitor back to the form | `/card`, submit with a hanging webhook, tap Skip, wait 8 s | `components/card/CardGate.tsx` |
 | 11 | Enter does nothing on step 2 of the audit form | Fill in the fields and press Enter | `components/audit/BoxxAuditForm.jsx` |
 | 12 | No audit button between 721 and 860 px wide on many pages | `/services` at 768 px | `app/globals.css` (header hides at 860, sticky button starts at 720) |
 | 13 | Typed details vanish if the audit popup is closed by accident | Fill in, press Escape, reopen | `components/audit/AuditModal.jsx` |

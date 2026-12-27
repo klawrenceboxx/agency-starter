@@ -2,7 +2,7 @@
 // An NFC sticker (NTAG215) or QR code opens https://boxxautomations.space/card?via=nfc|qr.
 // Emails go to n8n workflow "BOXX - Card Lead" (n8n/workflows/7-boxx-card-lead.json),
 // which saves them to the "Card Leads" tab of the BOXX CRM sheet.
-import { INSTAGRAM_URL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_E164 } from './site-config'
+import { CONTACT_EMAIL, INSTAGRAM_URL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_E164 } from './site-config'
 
 export const CARD_WEBHOOK_URL =
   process.env.NEXT_PUBLIC_CARD_WEBHOOK_URL || 'https://n8n.boxxautomations.space/webhook/boxx-card'
@@ -18,7 +18,7 @@ export const CARD = {
   title: 'Founder',
   company: 'BOXX Automations',
   pitch: 'I build websites and automated emails that turn the leads you already paid for into customers.',
-  email: 'hello@boxxautomations.space',
+  email: CONTACT_EMAIL,
   phoneDisplay: PHONE_DISPLAY,
   phoneE164: PHONE_E164,
   website: 'https://boxxautomations.space',

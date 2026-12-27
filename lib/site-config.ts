@@ -35,6 +35,8 @@ export const GOOGLE_REVIEW_URL = 'https://g.page/r/CZ_WYO4FEv40EBM/review'
 export const CHAMBER_LISTING_URL =
   'https://web.vaughanchamber.ca/atlas/directory/category/computer-consultants---i.t.,-web-design,-hosting-&-related-services/Boxx-Automation-8283'
 
+export const CONTACT_EMAIL = 'hello@boxxautomations.space'
+
 // Must match the phone number on the Google Business Profile.
 export const PHONE_DISPLAY = '(647) 632-1709'
 export const PHONE_E164 = '+16476321709'

@@ -11,6 +11,7 @@ const { createRoot } = require('react-dom/client')
 const { flushSync } = require('react-dom')
 let modalOpen = true
 const context = { useAuditModal: () => ({ open: modalOpen, closeModal: () => { modalOpen = false } }) }
+const ts = require('typescript')
 const config = { CALENDLY_URL: 'https://calendly.com/kaleellawrenceboxx/discovery-call', LINKEDIN_URL: '#', SPOTS_OPEN: 2, TOTAL_SPOTS: 5 }
 // Bare /audit (the business-card QR code) carries no tags, so source stays "networking".
 const events = []
@@ -19,8 +20,14 @@ const attribution = { tagsFromUrl: () => ({}), attributionPayload: () => ({ reso
 function load(file) {
   const code = babel.transformSync(fs.readFileSync(file, 'utf8'), { presets: ['@babel/preset-react'], plugins: ['@babel/plugin-transform-modules-commonjs'] }).code
   const mod = { exports: {} }
-  vm.runInNewContext(code, { React, module: mod, exports: mod.exports, require: name => name === 'react' ? React : name === './BoxxAuditForm' ? { default: load('components/audit/BoxxAuditForm.jsx'), __esModule: true } : name === 'next/link' ? (({children,...props}) => React.createElement('a', props, children)) : name.includes('AuditModalContext') ? context : name.includes('attribution') ? attribution : name.includes('analytics') ? analytics : config, document, window, fetch: (...args) => global.fetch(...args), setTimeout, clearTimeout, Date })
+  vm.runInNewContext(code, { React, module: mod, exports: mod.exports, require: name => name === 'react' ? React : name === './BoxxAuditForm' ? { default: load('components/audit/BoxxAuditForm.jsx'), __esModule: true } : name === 'next/link' ? (({children,...props}) => React.createElement('a', props, children)) : name.includes('AuditModalContext') ? context : name.includes('attribution') ? attribution : name.includes('analytics') ? analytics : name.includes('send-lead') ? sendLeadModule() : config, document, window, fetch: (...args) => global.fetch(...args), setTimeout, clearTimeout, Date })
   return mod.exports.default
+}
+function sendLeadModule() {
+  const mod = { exports: {} }
+  const code = ts.transpileModule(fs.readFileSync('lib/send-lead.ts', 'utf8'), { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText
+  new Function('module', 'exports', 'require', 'localStorage', code)(mod, mod.exports, () => analytics, window.localStorage)
+  return mod.exports
 }
 const Audit = load('components/audit/AuditModal.jsx')
 const root = createRoot(document.getElementById('root'))

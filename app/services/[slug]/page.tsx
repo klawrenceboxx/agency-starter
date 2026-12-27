@@ -1,4 +1,5 @@
 import { client } from '@/sanity/client'
+import { CALENDLY_URL } from '@/lib/site-config'
 import { PortableText } from '@portabletext/react'
 import JsonLd from '@/components/JsonLd'
 import Link from 'next/link'
@@ -40,7 +41,7 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
       `*[_type == "service" && slug.current == $slug][0]{ title, "slug": slug.current, description, icon, body }`,
       { slug: params.slug }
     ) as Promise<Service | null>,
-    client.fetch(`*[_type == "siteSettings"][0]{ companyName, siteUrl, calendlyUrl }`) as Promise<{ companyName?: string; siteUrl?: string; calendlyUrl?: string }>,
+    client.fetch(`*[_type == "siteSettings"][0]{ companyName, siteUrl }`) as Promise<{ companyName?: string; siteUrl?: string }>,
   ])
 
   if (!service) notFound()
@@ -80,9 +81,9 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
           Let us scope out a {service.title.toLowerCase()} solution for your business.
         </p>
         <a
-          href={settings?.calendlyUrl || '/contact'}
-          target={settings?.calendlyUrl ? '_blank' : undefined}
-          rel={settings?.calendlyUrl ? 'noopener noreferrer' : undefined}
+          href={CALENDLY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-block font-bold px-6 py-3 rounded-lg hover:opacity-90 transition-opacity"
           style={{ background: 'var(--color-primary)', color: 'var(--color-bg)' }}
         >

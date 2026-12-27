@@ -1,4 +1,5 @@
 import { client } from '@/sanity/client'
+import { CALENDLY_URL } from '@/lib/site-config'
 import { PortableText } from '@portabletext/react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -38,16 +39,13 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function CaseStudyDetailPage({ params }: { params: { slug: string } }) {
-  const [cs, settings] = await Promise.all([
-    client.fetch(
-      `*[_type == "caseStudy" && slug.current == $slug][0]{
-        title, "slug": slug.current, client, industry,
-        challenge, solution, results, tags, body
-      }`,
-      { slug: params.slug }
-    ) as Promise<CaseStudy | null>,
-    client.fetch(`*[_type == "siteSettings"][0]{ calendlyUrl }`) as Promise<{ calendlyUrl?: string }>,
-  ])
+  const cs: CaseStudy | null = await client.fetch(
+    `*[_type == "caseStudy" && slug.current == $slug][0]{
+      title, "slug": slug.current, client, industry,
+      challenge, solution, results, tags, body
+    }`,
+    { slug: params.slug }
+  )
 
   if (!cs) notFound()
 
@@ -118,9 +116,9 @@ export default async function CaseStudyDetailPage({ params }: { params: { slug: 
         <h2 className="text-2xl font-bold text-white mb-3">Want results like this?</h2>
         <p className="text-muted mb-6">Let us talk about what we can build for you.</p>
         <a
-          href={settings?.calendlyUrl || '/contact'}
-          target={settings?.calendlyUrl ? '_blank' : undefined}
-          rel={settings?.calendlyUrl ? 'noopener noreferrer' : undefined}
+          href={CALENDLY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-block font-bold px-6 py-3 rounded-lg hover:opacity-90 transition-opacity"
           style={{ background: 'var(--color-primary)', color: 'var(--color-bg)' }}
         >

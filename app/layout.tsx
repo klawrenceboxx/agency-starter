@@ -5,7 +5,7 @@ import { client } from '@/sanity/client'
 import JsonLd from '@/components/JsonLd'
 import SiteChrome from '@/components/SiteChrome'
 import PostHogInit from '@/components/PostHogInit'
-import { CHAMBER_LISTING_URL, COMPANY_LINKEDIN_URL, GOOGLE_PROFILE_URL, INSTAGRAM_URL, PHONE_E164 } from '@/lib/site-config'
+import { AUDIT_WEBHOOK_URL, CHAMBER_LISTING_URL, COMPANY_LINKEDIN_URL, GOOGLE_PROFILE_URL, INSTAGRAM_URL, PHONE_E164 } from '@/lib/site-config'
 import './globals.css'
 
 const inter = Inter({
@@ -84,7 +84,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             sameAs: [settings?.linkedinUrl, COMPANY_LINKEDIN_URL, INSTAGRAM_URL, GOOGLE_PROFILE_URL, CHAMBER_LISTING_URL].filter(Boolean),
           }}
         />
-        <SiteChrome webhookUrl={settings?.n8nLeadWebhookUrl || ''}>{children}</SiteChrome>
+        <SiteChrome webhookUrl={settings?.n8nLeadWebhookUrl || AUDIT_WEBHOOK_URL}>{children}</SiteChrome>
       </body>
     </html>
   )

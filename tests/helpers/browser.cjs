@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..', '..')
 function startBrowser(url) {
   const dom = new JSDOM('<div id="root"></div>', { url })
   Object.assign(global, {
-    window: dom.window, document: dom.window.document, localStorage: dom.window.localStorage,
+    window: dom.window, document: dom.window.document, localStorage: dom.window.localStorage, Event: dom.window.Event,
     IS_REACT_ACT_ENVIRONMENT: true,
   })
   const React = require('react')

@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import styles from './card.module.css'
 import { CARD, CARD_GATE, CARD_OPTIN_TEXT, CARD_PURPOSE_TEXT, CARD_WEBHOOK_URL } from '@/lib/card'
 import { attributionPayload } from '@/lib/attribution'
 import { capturePostHog } from '@/lib/analytics'
+import { hasUnsentLeads, RETRIED_EVENT, sendLead } from '@/lib/send-lead'
 
 const UNLOCK_KEY = 'boxx_card_unlocked'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -25,6 +26,9 @@ export default function CardGate() {
   const [error, setError] = useState('')
   const [fails, setFails] = useState(0)
   const [via, setVia] = useState('link')
+  // Their email hasn't reached me yet. LeadRetry keeps trying; until it works, the card says so.
+  const [undelivered, setUndelivered] = useState(false)
+  const skipped = useRef(false)
 
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get('via') || 'link'
@@ -33,11 +37,17 @@ export default function CardGate() {
     try {
       if (localStorage.getItem(UNLOCK_KEY)) setStage('card')
     } catch {}
+    setUndelivered(hasUnsentLeads('card'))
     setReady(true)
     track('card_view', { via: v })
+
+    const update = () => setUndelivered(hasUnsentLeads('card'))
+    window.addEventListener(RETRIED_EVENT, update)
+    return () => window.removeEventListener(RETRIED_EVENT, update)
   }, [])
 
   function unlock(how: 'email' | 'skip' | 'fallback') {
+    if (how === 'skip') skipped.current = true
     try {
       if (how !== 'skip') localStorage.setItem(UNLOCK_KEY, new Date().toISOString())
     } catch {}
@@ -70,33 +80,32 @@ export default function CardGate() {
       company: hp,
       submittedAt: new Date().toISOString(),
     }
-    // Weak signal at an event: give up after 8s (request + body) so the retry and fallback can run.
-    const ctrl = new AbortController()
-    const timer = setTimeout(() => ctrl.abort(), 8000)
-    try {
-      const res = await fetch(CARD_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: ctrl.signal,
-      })
-      const json = await res.json().catch(() => null)
-      if (!res.ok || json?.ok !== true) throw new Error('rejected')
-      clearTimeout(timer)
+    // Weak signal at an event: give up after 8s so the retry and fallback can run.
+    const result = await sendLead('card', CARD_WEBHOOK_URL, payload, {
+      timeoutMs: 8000,
+      event: { name: 'card_lead_sent_later', params: { via } },
+    })
+    if (result.ok) {
+      setUndelivered(false)
       unlock('email')
-    } catch {
-      clearTimeout(timer)
-      const n = fails + 1
-      setFails(n)
-      // Bad signal at an event shouldn't leave them with nothing. Second failure: show the card anyway.
-      if (n >= 2) {
-        track('card_submit_failed', { via })
-        unlock('fallback')
-        return
-      }
-      setError('That didn’t send. Check your signal and tap the button again.')
-      setStage('gate')
+      return
     }
+    // They tapped Skip while it was sending: leave them on the card.
+    if (skipped.current) {
+      setUndelivered(true)
+      return
+    }
+    const n = fails + 1
+    setFails(n)
+    // Bad signal at an event shouldn't leave them with nothing. Second failure: show the card anyway.
+    if (n >= 2) {
+      track('card_submit_failed', { via })
+      setUndelivered(true)
+      unlock('fallback')
+      return
+    }
+    setError('That didn’t send. Check your signal and tap the button again.')
+    setStage('gate')
   }
 
   const first = name.trim().split(/\s+/)[0]
@@ -186,6 +195,11 @@ export default function CardGate() {
           <section className={styles.panel} aria-live="polite">
             <h2 className={styles.panelTitle}>{first ? `You're in, ${first}.` : "You're in."}</h2>
             <p className={styles.panelText}>{CARD.pitch}</p>
+            {undelivered && (
+              <p className={styles.error} role="status">
+                Your email hasn&rsquo;t reached me yet. I&rsquo;ll keep trying from this page. To be sure, tap Text and say hi.
+              </p>
+            )}
 
             <a
               className={styles.btn}

@@ -7,6 +7,8 @@ import { track } from './analytics'
 //  - it tells the form why it failed: n8n refused the details, or never got them
 
 const KEY = 'boxx_unsent_leads'
+/** Fires on window after each retry, so a page can update what it told the visitor. */
+export const RETRIED_EVENT = 'boxx-leads-retried'
 const KEEP_MS = 7 * 24 * 60 * 60 * 1000
 
 type LeadEvent = { name: string; params: Record<string, string | number | boolean | undefined> }
@@ -102,8 +104,9 @@ export async function sendLead(
   return result
 }
 
-export function hasUnsentLeads() {
-  return Object.keys(readOutbox()).length > 0
+export function hasUnsentLeads(form?: string) {
+  const outbox = readOutbox()
+  return form ? form in outbox : Object.keys(outbox).length > 0
 }
 
 /** Tries every kept lead once. Leads older than 7 days are dropped. */
@@ -120,4 +123,5 @@ export async function retryUnsentLeads() {
     if (result.ok || result.reason === 'refused') forget(form)
     if (result.ok && lead.event) track(lead.event.name, { ...lead.event.params, retried: true })
   }
+  window.dispatchEvent(new Event(RETRIED_EVENT))
 }

@@ -2311,6 +2311,15 @@ main:has(.networking-audit) { min-height: 100vh; background: #15091f; }
   color: var(--link);
   text-underline-offset: 3px;
 }
+/* keep button text readable inside blog/local content blocks, where the generic link colour would otherwise win */
+.local-block a.btn-primary,
+.post-answer a.btn-primary,
+.post-author a.btn-primary,
+.post-bridge a.btn-primary,
+.post-next a.btn-primary,
+.post-proof a.btn-primary {
+  color: #fff;
+}
 .local-block ol {
   margin: 0;
   padding-left: 24px;

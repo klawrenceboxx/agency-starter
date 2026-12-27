@@ -29,6 +29,21 @@ const PAGES = {
     assert.deepEqual(links, ['https://calendly.com/kaleellawrenceboxx/discovery-call'], page)
   }
 
+  // 2. No white text: these pages sit on the site's normal background, which is white in light mode.
+  for (const [page, args] of Object.entries(PAGES)) {
+    await show(args)
+    const classes = [...document.querySelectorAll('#root *')].flatMap((el) => [...el.classList])
+    assert.deepEqual(classes.filter((c) => c === 'text-white' || c === 'prose-invert'), [], page)
+    assert.match(b.text(), /Test title/)
+  }
+
+  // 3. Every colour variable the pages and Tailwind use is really defined.
+  const css = fs.readFileSync(path.join(ROOT, 'app/globals.css'), 'utf8')
+  const files = ['tailwind.config.ts', ...['app', 'components'].flatMap((dir) => fs.readdirSync(path.join(ROOT, dir), { recursive: true }).filter((f) => /\.(tsx|jsx|css)$/.test(f)).map((f) => path.join(dir, f)))]
+  const used = new Set(files.flatMap((f) => [...fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/var\((--color-[a-z-]+)\)/g)].map((m) => m[1])))
+  assert.ok(used.size > 0)
+  for (const name of used) assert.ok(new RegExp(`\\s${name}:`).test(css), `${name} is used but never defined`)
+
   console.log('sanity pages: all checks passed')
   process.exit(0)
 })().catch((e) => { console.error(e); process.exit(1) })

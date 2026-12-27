@@ -10,6 +10,9 @@ import { hasUnsentLeads, RETRIED_EVENT, sendLead } from '@/lib/send-lead'
 const UNLOCK_KEY = 'boxx_card_unlocked'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
+// Runs before the first paint: someone who already gave their email must not see the form flash up.
+const HIDE_FORM_IF_UNLOCKED = `try{if(localStorage.getItem('${UNLOCK_KEY}'))document.currentScript.parentNode.setAttribute('data-unlocked','')}catch(e){}`
+
 type Stage = 'gate' | 'sending' | 'card'
 
 function track(event: string, params: Record<string, unknown> = {}) {
@@ -29,6 +32,7 @@ export default function CardGate() {
   // Their email hasn't reached me yet. LeadRetry keeps trying; until it works, the card says so.
   const [undelivered, setUndelivered] = useState(false)
   const skipped = useRef(false)
+  const formRef = useRef<HTMLFormElement>(null)
 
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get('via') || 'link'
@@ -38,6 +42,13 @@ export default function CardGate() {
       if (localStorage.getItem(UNLOCK_KEY)) setStage('card')
     } catch {}
     setUndelivered(hasUnsentLeads('card'))
+    // The form shows before this code has loaded, so keep anything they already typed.
+    const form = formRef.current
+    if (form) {
+      setName(form.querySelector<HTMLInputElement>('#card-name')?.value || '')
+      setEmail(form.querySelector<HTMLInputElement>('#card-email')?.value || '')
+      setOptIn(!!form.querySelector<HTMLInputElement>('input[type="checkbox"]')?.checked)
+    }
     setReady(true)
     track('card_view', { via: v })
 
@@ -111,9 +122,10 @@ export default function CardGate() {
   const first = name.trim().split(/\s+/)[0]
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} suppressHydrationWarning>
       {/* Paint the whole viewport, so iOS overscroll never shows the site's white body. */}
-      <style>{'html,body{background:#16091f}'}</style>
+      <style>{'html,body{background:#16091f}[data-unlocked] #card-form{display:none}'}</style>
+      <script dangerouslySetInnerHTML={{ __html: HIDE_FORM_IF_UNLOCKED }} />
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.wrap}>
         <header className={styles.head}>
@@ -129,8 +141,8 @@ export default function CardGate() {
           </p>
         </header>
 
-        {!ready ? null : stage !== 'card' ? (
-          <form className={styles.panel} onSubmit={submit} noValidate>
+        {stage !== 'card' ? (
+          <form id="card-form" ref={formRef} className={styles.panel} onSubmit={submit} noValidate>
             <h2 className={styles.panelTitle}>Good meeting you.</h2>
             <p className={styles.panelText}>Drop your email and my contact card is yours. One tap and I&rsquo;m saved in your phone.</p>
 
@@ -179,7 +191,8 @@ export default function CardGate() {
               </p>
             )}
 
-            <button type="submit" className={styles.btn} disabled={stage === 'sending'}>
+            {/* Not a submit button until this code has loaded, or the browser would send the form itself and lose the email. */}
+            <button type={ready ? 'submit' : 'button'} className={styles.btn} disabled={stage === 'sending'}>
               {stage === 'sending' ? 'Unlocking…' : 'Get my card'}
             </button>
             <p id="card-purpose" className={styles.fine}>

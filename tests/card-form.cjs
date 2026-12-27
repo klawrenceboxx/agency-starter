@@ -77,6 +77,47 @@ const { startBrowser, reply, FAILURES } = require('./helpers/browser.cjs')
   assert.equal(saved().card.payload.email, 'sam@example.com')
   mock.timers.reset()
 
+  // The form is in the page before any JavaScript runs, and can't send itself (that would put the email in the URL and lose it).
+  const { renderToString } = require('react-dom/server')
+  const { hydrateRoot } = require('react-dom/client')
+  localStorage.clear()
+  global.fetch = async (_url, init) => { sentEarly = JSON.parse(init.body); return reply(200, { ok: true }) }
+  let sentEarly
+  load = b.loader()
+  const Card = load('components/card/CardGate.tsx').default
+  const html = renderToString(b.React.createElement(Card))
+  assert.match(html, /Get my card/)
+  const early = document.createElement('div')
+  document.body.append(early)
+  early.innerHTML = html
+  assert.equal(early.querySelector('form [type="submit"], form button:not([type])'), null)
+
+  // Typed before the code loads: kept, and sent.
+  early.querySelector('#card-name').value = 'Early'
+  early.querySelector('#card-email').value = 'early@example.com'
+  early.querySelector('input[type="checkbox"]').checked = true
+  await b.act(async () => { hydrateRoot(early, b.React.createElement(Card), { onRecoverableError: (e) => { throw e } }) })
+  assert.equal(early.querySelector('#card-email').value, 'early@example.com')
+  await b.act(async () => early.querySelector('form [type="submit"]').click())
+  await b.settle()
+  assert.equal(sentEarly.email, 'early@example.com')
+  assert.equal(sentEarly.first_name, 'Early')
+  assert.equal(sentEarly.email_marketing_consent, true)
+  assert.match(early.textContent, /You're in, Early/)
+
+  // Already unlocked on this phone: the form is hidden before the first paint.
+  const script = early.ownerDocument.createElement('div')
+  script.innerHTML = html
+  const hide = new Function('localStorage', 'document', script.querySelector('script').textContent)
+  const page = script.firstElementChild
+  localStorage.clear()
+  hide(localStorage, { currentScript: { parentNode: page } })
+  assert.equal(page.hasAttribute('data-unlocked'), false)
+  localStorage.setItem('boxx_card_unlocked', 'yes')
+  hide(localStorage, { currentScript: { parentNode: page } })
+  assert.equal(page.hasAttribute('data-unlocked'), true)
+  assert.ok(html.includes('[data-unlocked] #card-form{display:none}'))
+
   console.log('card form: all checks passed')
   process.exit(0)
 })().catch((e) => { console.error(e); process.exit(1) })

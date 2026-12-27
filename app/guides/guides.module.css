@@ -176,6 +176,7 @@
 }
 .consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--g-p); flex-shrink: 0; }
 .pdfError { color: #ffb4c0; font-size: 14px; margin: 10px 0 0; }
+.pdfError a { text-decoration: underline; text-underline-offset: 3px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* done-for-you band */

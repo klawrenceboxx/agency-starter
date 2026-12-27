@@ -20,12 +20,12 @@ const attribution = { tagsFromUrl: () => ({}), attributionPayload: () => ({ reso
 function load(file) {
   const code = babel.transformSync(fs.readFileSync(file, 'utf8'), { presets: ['@babel/preset-react'], plugins: ['@babel/plugin-transform-modules-commonjs'] }).code
   const mod = { exports: {} }
-  vm.runInNewContext(code, { React, module: mod, exports: mod.exports, require: name => name === 'react' ? React : name === './BoxxAuditForm' ? { default: load('components/audit/BoxxAuditForm.jsx'), __esModule: true } : name === 'next/link' ? (({children,...props}) => React.createElement('a', props, children)) : name.includes('AuditModalContext') ? context : name.includes('attribution') ? attribution : name.includes('analytics') ? analytics : name.includes('send-lead') ? sendLeadModule() : config, document, window, fetch: (...args) => global.fetch(...args), setTimeout, clearTimeout, Date })
+  vm.runInNewContext(code, { React, module: mod, exports: mod.exports, require: name => name === 'react' ? React : name === './BoxxAuditForm' ? { default: load('components/audit/BoxxAuditForm.jsx'), __esModule: true } : name === 'next/link' ? (({children,...props}) => React.createElement('a', props, children)) : name.includes('AuditModalContext') ? context : name.includes('attribution') ? attribution : name.includes('analytics') ? analytics : name.includes('send-lead') ? libModule('lib/send-lead.ts') : name.includes('lead-checks') ? libModule('lib/lead-checks.ts') : config, document, window, fetch: (...args) => global.fetch(...args), setTimeout, clearTimeout, Date })
   return mod.exports.default
 }
-function sendLeadModule() {
+function libModule(file) {
   const mod = { exports: {} }
-  const code = ts.transpileModule(fs.readFileSync('lib/send-lead.ts', 'utf8'), { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText
+  const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText
   new Function('module', 'exports', 'require', 'localStorage', code)(mod, mod.exports, () => analytics, window.localStorage)
   return mod.exports
 }

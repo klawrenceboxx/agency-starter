@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
+import { isEmail, isName, isWebsite } from '@/lib/lead-checks';
 import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_E164 } from '@/lib/site-config';
 
 const PURPLE = '#AE12F4';
@@ -51,9 +52,9 @@ export default function BoxxAuditForm({
 
   function validateContact() {
     const errors = {};
-    if (form.fullName.trim().length < 2) errors.fullName = 'Enter your name so I know who the audit is for.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) errors.email = 'Enter an email like you@business.com.';
-    if ((websiteRequired || form.website.trim()) && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(form.website.trim())) errors.website = 'Enter your website address, like yourbusiness.com.';
+    if (!isName(form.fullName)) errors.fullName = 'Enter your name so I know who the audit is for.';
+    if (!isEmail(form.email)) errors.email = 'Enter an email like you@business.com.';
+    if ((websiteRequired || form.website.trim()) && !isWebsite(form.website)) errors.website = 'Enter one website address, like yourbusiness.com.';
     if ((phoneRequired && !form.phone.trim()) || (form.phone.trim() && form.phone.replace(/\D/g, '').length < 10)) errors.phone = phoneRequired ? 'Enter a valid phone number, including area code.' : 'That number looks too short. Check it or leave it blank.';
     setFieldErrors(errors);
     const first = Object.keys(errors)[0];

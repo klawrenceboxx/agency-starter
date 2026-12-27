@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { CONTACT_EMAIL } from '@/lib/site-config'
 
 export default function ReviewForm({ googleReviewUrl }: { googleReviewUrl: string }) {
   const [rating, setRating] = useState(0)
@@ -9,6 +10,7 @@ export default function ReviewForm({ googleReviewUrl }: { googleReviewUrl: strin
   const [feedback, setFeedback] = useState('')
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
+  const [undelivered, setUndelivered] = useState(false)
 
   const happy = rating >= 4
 
@@ -16,15 +18,24 @@ export default function ReviewForm({ googleReviewUrl }: { googleReviewUrl: strin
     e.preventDefault()
     if (!rating || busy) return
     setBusy(true)
-    // Fire and wait: the API route logs the response and forwards it to the private webhook.
+    // Fire and wait: the API route emails the response to Kaleel and says { ok: true } once it's on its way.
+    let delivered = false
     try {
-      await fetch('/api/review', {
+      const res = await fetch('/api/review', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, rating, feedback }),
+        signal: AbortSignal.timeout(15000),
       })
+      delivered = res.ok && (await res.json())?.ok === true
     } catch {
-      /* never block the visitor on a failed log */
+      /* handled below */
+    }
+    // They wrote something private and it didn't get through: say so and keep their words, don't send them away.
+    if (!delivered && feedback.trim()) {
+      setUndelivered(true)
+      setBusy(false)
+      return
     }
     if (googleReviewUrl) {
       window.location.href = googleReviewUrl
@@ -32,6 +43,24 @@ export default function ReviewForm({ googleReviewUrl }: { googleReviewUrl: strin
     }
     setDone(true)
     setBusy(false)
+  }
+
+  if (undelivered) {
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('My feedback')}&body=${encodeURIComponent(`${feedback}\n\nRating: ${rating} out of 5\n${name}`)}`
+    return (
+      <div className="review-card" role="alert">
+        <h2 className="h3">That didn&rsquo;t reach me.</h2>
+        <p>
+          Your feedback matters, so please <a href={mailto}>send it by email</a>. Your message is already filled in.
+        </p>
+        {googleReviewUrl && (
+          <p>
+            You are always welcome to share your experience publicly too:{' '}
+            <a href={googleReviewUrl} target="_blank" rel="noopener noreferrer">leave a Google review</a>.
+          </p>
+        )}
+      </div>
+    )
   }
 
   if (done) {

@@ -8,7 +8,7 @@ const { startBrowser } = require('./helpers/browser.cjs')
   async function webhookWhenSanity(fetch) {
     const Chrome = () => null
     const layout = b.loader({
-      'next/font/google': { Inter: () => ({ variable: '' }) },
+      'next/font/local': { __esModule: true, default: () => ({ variable: '' }) },
       'next/script': { __esModule: true, default: pass },
       '@/sanity/client': { client: { fetch } },
       '@/components/SiteChrome': { __esModule: true, default: Chrome },

@@ -8,6 +8,7 @@ import AuditModal from './audit/AuditModal'
 import StickyMobileCta from './audit/StickyMobileCta'
 import Nudge from './audit/Nudge'
 import AttributionCapture from './AttributionCapture'
+import LeadRetry from './LeadRetry'
 
 export default function SiteChrome({ children, webhookUrl }) {
   const pathname = usePathname() || ''
@@ -16,10 +17,11 @@ export default function SiteChrome({ children, webhookUrl }) {
   // Private practice tools are full-screen: no site header, footer or audit nudges.
   if (pathname.startsWith('/practice')) return <main>{children}</main>
   // The tap-to-share business card (/card) is full-screen too, but keeps attribution capture.
-  if (pathname.startsWith('/card')) return <main><AttributionCapture />{children}</main>
+  if (pathname.startsWith('/card')) return <main><AttributionCapture /><LeadRetry />{children}</main>
   return (
     <AuditModalProvider>
       <AttributionCapture />
+      <LeadRetry />
       {!networking && <Header />}
       <main>{networking ? <div className="networking-audit">
         {children}

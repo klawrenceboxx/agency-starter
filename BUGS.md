@@ -18,7 +18,7 @@ n8n node, read on 2026-12-27 and run locally.
 | 7 | High | White text on a white page on 6 pages | Fixed |
 | 8 | High | "Get Your Free Audit" is purple on purple on 12 pages | Fixed |
 | 9 | High | Private review feedback is thrown away | Fixed. Delivery still needs `RESEND_API_KEY` in Vercel |
-| 10-24 | Medium | See below | Listed |
+| 10-24, 42 | Medium | See below | Listed |
 | 25-41 | Low | See below | Listed |
 
 **Still to do by hand for bug 1:** in n8n, open "BOXX - Guide Delivery", open the **Config** node, and replace its code with the Config code
@@ -110,6 +110,7 @@ Guides 008, 009, 011, 012 and 013.
 | 22 | Focus is lost after a successful audit request, and the `/review` Submit button does nothing (with no message) until a rating is picked | Keyboard only; `/review` with no rating | `components/audit/AuditModal.jsx`, `components/ReviewForm.tsx` |
 | 23 | `/earnit/privacy` has no styling, and guides 011 and 012 are squashed on `/guides` | Open both on a phone | `app/earnit/privacy/page.tsx`, `app/guides/guides.module.css` |
 | 24 | Broken links given to readers: guide 008's PDF page 2, and guide 007's React Bits link | Click them | `scripts/build-guide-pdf.js:93`, `content/guides/ten-react-bits-backgrounds.json:41` |
+| 42 | A deploy can fail at random, because every build downloads the Inter font from Google. The live site stays on the old version until you redeploy | Happened on the first preview build of this branch; the same code built fine minutes later. Fix: keep the font file in the repo | `app/layout.tsx` (`next/font/google`) |
 
 ## Low (listed, not fixed)
 

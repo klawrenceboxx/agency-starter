@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -31,12 +32,16 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       publishedTime: post.published,
       modifiedTime: post.updated,
       authors: ['Kaleel Lawrence-Boxx'],
+      images: [{ url: '/founder.jpg', alt: 'Kaleel Lawrence-Boxx, founder of Boxx Automations' }],
     },
   }
 }
 
 const fmt = (d: string) =>
   new Date(`${d}T12:00:00`).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })
+
+// Heading ids for the jump links.
+const slugId = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 function words(post: Post) {
   const blocks = [...post.sections, post.field]
@@ -77,7 +82,7 @@ function PostBlock({ b }: { b: Block }) {
   const List = b.ordered ? 'ol' : 'ul'
   return (
     <div className="local-block">
-      <h2 className="h2">{b.h}</h2>
+      <h2 className="h2" id={slugId(b.h)}>{b.h}</h2>
       {b.answer && <p className="post-section-answer"><Rich text={b.answer} /></p>}
       {b.p?.map((t) => <p key={t}><Rich text={t} /></p>)}
       {b.items && (
@@ -152,12 +157,33 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
 
           <DataTable t={post.mainTable} />
 
-          {post.sections.map((b) => <PostBlock key={b.h} b={b} />)}
+          <details className="post-toc">
+            <summary>On this page</summary>
+            <ul>
+              {[...post.sections, post.field].map((b) => (
+                <li key={b.h}><a href={`#${slugId(b.h)}`}>{b.h}</a></li>
+              ))}
+              <li><a href="#common-questions">Common questions</a></li>
+            </ul>
+          </details>
+
+          {post.sections.map((b, i) => (
+            <Fragment key={b.h}>
+              <PostBlock b={b} />
+              {/* One audit box partway down: few readers reach the one at the end. */}
+              {i === 1 && post.midCta && (
+                <aside className="post-bridge" aria-label="Free audit">
+                  <p>{post.midCta}</p>
+                  <AuditTrigger>Get Your Free Audit</AuditTrigger>
+                </aside>
+              )}
+            </Fragment>
+          ))}
 
           <PostBlock b={post.field} />
 
           <div className="local-block">
-            <h2 className="h2">Common questions</h2>
+            <h2 className="h2" id="common-questions">Common questions</h2>
             <div className="local-faq">
               {post.faq.map((f) => (
                 <details key={f.q}>

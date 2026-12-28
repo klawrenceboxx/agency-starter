@@ -1611,7 +1611,12 @@ footer.site .foot-bar .foot-badges {
 
 /* SUB PAGES */
 .page-hero {
-  padding: 72px 0 64px;
+  padding: 168px 0 64px; /* clears the fixed header, also when a script tag comes before the section */
+}
+@media (max-width: 860px) {
+  .page-hero {
+    padding-top: 128px;
+  }
 }
 .page-hero .lead {
   margin-top: 16px;
@@ -1707,11 +1712,11 @@ footer.site .foot-bar .foot-badges {
   }
 }
 
-/* STICKY MOBILE CTA */
+/* STICKY MOBILE CTA (same width as the header, which hides its own button at 860px) */
 .sticky-cta {
   display: none;
 }
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .sticky-cta {
     display: block;
     position: fixed;
@@ -2292,6 +2297,15 @@ main:has(.networking-audit) { min-height: 100vh; background: #15091f; }
   color: var(--link);
   text-underline-offset: 3px;
 }
+/* keep button text readable inside blog/local content blocks, where the generic link colour would otherwise win */
+.local-block a.btn-primary,
+.post-answer a.btn-primary,
+.post-author a.btn-primary,
+.post-bridge a.btn-primary,
+.post-next a.btn-primary,
+.post-proof a.btn-primary {
+  color: #fff;
+}
 .local-block ol {
   margin: 0;
   padding-left: 24px;
@@ -2329,6 +2343,30 @@ main:has(.networking-audit) { min-height: 100vh; background: #15091f; }
   font-size: 17px;
   line-height: 1.65;
   margin: 0 0 28px;
+}
+.post-toc {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 14px 18px;
+  margin: 0 0 40px;
+}
+.post-toc summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink);
+}
+.post-toc ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+.post-toc a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+.local-block h2[id] {
+  scroll-margin-top: 100px;
 }
 .post-section-answer {
   font-weight: 500;
@@ -2428,6 +2466,26 @@ main:has(.networking-audit) { min-height: 100vh; background: #15091f; }
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 4px;
+}
+
+/* Short intro above the form on /audit */
+.audit-intro {
+  max-width: 540px;
+  margin: 0 auto 24px;
+  color: #f8f4fc;
+}
+.audit-intro h1 {
+  font-size: clamp(28px, 7vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+.audit-intro p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #c8b6d2;
 }
 
 /* REVIEW FORM */

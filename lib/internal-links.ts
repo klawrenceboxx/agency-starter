@@ -20,7 +20,9 @@ export const FOOTER_BLOG_LINKS: { href: string; label: string }[] = [
   { href: '/blog/abandoned-cart-emails', label: 'Abandoned cart emails' },
   { href: '/blog/wix-vs-squarespace-vs-shopify-vs-wordpress', label: 'Wix vs Squarespace vs Shopify vs WordPress' },
   { href: '/blog/how-to-get-google-reviews', label: 'How to get Google reviews' },
-  { href: '/blog/klaviyo-pricing', label: 'Klaviyo pricing' },
+  { href: '/blog/klaviyo-pricing', label: 'Klaviyo pricing in Canada' },
+  { href: '/blog/klaviyo-vs-omnisend', label: 'Omnisend vs Klaviyo' },
+  { href: '/blog/klaviyo-vs-mailchimp', label: 'Klaviyo vs Mailchimp' },
 ]
 
 // Service page slug -> blog post slugs shown as "Related reading".

@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import AuditTrigger from '@/components/audit/AuditTrigger'
 
 // Renders a plain string with two inline marks: **bold** and [label](href).
-// Internal links (starting with "/") use next/link; external ones open in a new tab.
+// Links to /audit open the audit pop-up, like the buttons do. Internal links (starting with "/") use next/link; external ones open in a new tab.
 const TOKEN = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g
 
 export default function Rich({ text }: { text: string }) {
@@ -16,6 +17,7 @@ export default function Rich({ text }: { text: string }) {
         const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
         if (link) {
           const [, label, href] = link
+          if (href === '/audit') return <AuditTrigger key={i} className="">{label}</AuditTrigger>
           return href.startsWith('/') ? (
             <Link key={i} href={href}>{label}</Link>
           ) : (

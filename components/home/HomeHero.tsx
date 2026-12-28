@@ -398,8 +398,8 @@ export default function HomeHero() {
           </h1>
 
           <p className="lead">
-            Convert more of the leads you already paid for with a
-            conversion-focused website and an automated lead nurturing system.
+            I build websites and automatic follow-up emails for small
+            businesses, so more of your visitors call, book or buy.
           </p>
 
           <div className="hero-actions">
@@ -417,7 +417,8 @@ export default function HomeHero() {
             </a>
 
             <p className="micro">
-              Free. Takes 30 seconds. Your audit lands in your inbox.
+              Free, and takes about 30 seconds. I&apos;ll email you what to fix
+              first.
             </p>
           </div>
         </div>

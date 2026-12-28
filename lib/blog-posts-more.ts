@@ -8,23 +8,29 @@ const EMAIL = '/services/email-marketing-automation'
 const BAYMARD = 'https://baymard.com/lists/cart-abandonment-rate'
 const CRTC = 'https://crtc.gc.ca/eng/com500/guide.htm'
 const GOOGLE_POLICY = 'https://support.google.com/contributionpolicy/answer/7400114'
+const GOOGLE_LINK = 'https://support.google.com/business/answer/16816815'
+const GOOGLE_MISSING = 'https://support.google.com/business/answer/10313341'
+const SHOPIFY_CA = 'https://www.shopify.com/ca/pricing'
+const SQSP_EXPORT = 'https://support.squarespace.com/hc/en-us/articles/206566687-Exporting-your-site'
 
 export const MORE_POSTS: Post[] = [
   {
     // primary: "email marketing for small business" (90, KD 31)
     // cluster: "casl compliance" (480, KD 32), "email list" (260, KD 42), "email marketing tips" (140, KD 45),
     // "email marketing small business" (70, KD 32), "how to start email marketing" (30), "casl email marketing" (20)
+    // Dec 28 2026 weekly pass: 47 views, position 62.5, 0 clicks. Ranking guides give numbered steps and say what to measure,
+    // so both were added, plus a welcome email to copy (theirs have none).
     slug: 'email-marketing-for-small-business',
-    metaTitle: 'Email Marketing for Small Business: Where to Start (2026)',
+    metaTitle: 'Email Marketing for Small Business: 6 Steps to Start',
     metaDescription:
-      'Email marketing for small business, made simple: how to build a list, the 3 emails to automate first, and how to stay CASL compliant in Canada.',
+      'Start email marketing for your small business in 6 steps. Includes a welcome email to copy, the 3 emails to automate first, and the CASL rules for Canada.',
     h1: 'Email marketing for small business: where to start',
     quickAnswer:
       'Start email marketing by collecting emails with clear permission, then automate three emails: a welcome email for new subscribers, a follow-up for people who asked about your service, and a check-in for past customers. In Canada, every marketing email must follow CASL: get consent, say who you are, and include an unsubscribe link.',
     proofLine:
       "I set up automated email follow-up for small businesses and online stores, mostly in Klaviyo. Below is the starter setup I'd build if you had zero emails today, plus the Canadian rules that trip people up.",
     published: '2026-10-26',
-    updated: '2026-10-26',
+    updated: '2026-12-28',
     mainTable: {
       caption: 'The 3 emails to automate first',
       head: ['Email', 'When it sends', 'Its job'],
@@ -36,6 +42,35 @@ export const MORE_POSTS: Post[] = [
       note: 'These are starting points, not rules. Adjust the timing to how long your customers usually take to decide.',
     },
     sections: [
+      {
+        h: 'How do you start email marketing in 6 steps?',
+        answer:
+          'Pick one goal, choose a tool, add a signup form to your website, write a welcome email, turn on two more automatic emails, then check your numbers once a month. Do them in that order, one at a time. You can stop after any step and pick it up later.',
+        ordered: true,
+        items: [
+          '**Pick one goal.** More bookings, more repeat orders or more quote requests. Just one.',
+          '**Choose a tool.** It needs a signup form, simple automations and an unsubscribe link.',
+          '**Add a signup form.** Put it on your website and say what people get for joining.',
+          '**Write your welcome email.** There is one you can copy below.',
+          '**Automate two more emails.** The inquiry follow-up and the past customer check-in from the table above.',
+          '**Check your numbers monthly.** Look at clicks, replies and unsubscribes, then change one thing.',
+        ],
+      },
+      {
+        h: 'What does a good welcome email look like?',
+        answer:
+          'A good welcome email is short. It says thanks, hands over what you promised, tells people what to expect, and asks for one small thing. Here is one you can copy and change.',
+        items: [
+          "**Subject:** Here's your {guide}, {name}",
+          `**Opening:** "Hi {name}, thanks for joining. Here's the {guide} I promised: {link}."`,
+          '**What to expect:** "I send one or two short emails a month with tips on {topic}. No daily emails, promise."',
+          `**One small ask:** "What's the one thing you're stuck on right now? Hit reply and tell me. I read every one."`,
+          '**Footer:** your business name, your mailing address, a way to contact you and an unsubscribe link',
+        ],
+        after: [
+          'Only promise what you\'ll do. If you write "I read every one", you now read every one. Congratulations on your new hobby.',
+        ],
+      },
       {
         h: 'Is email marketing worth it for a small business?',
         answer:
@@ -102,6 +137,26 @@ export const MORE_POSTS: Post[] = [
           "Prices change often, so check each tool's own pricing page before you choose. The tool matters less than whether you actually turn the automations on. A cheap tool with a working welcome email beats an expensive one with nothing switched on.",
           "Plenty of email accounts end up like gym memberships: paid every month, opened once, deeply motivating in January.",
           'Running an online store? Your first automation should be a cart reminder. Here are [abandoned cart emails with examples](/blog/abandoned-cart-emails) you can copy.',
+        ],
+      },
+      {
+        h: 'How do you know if your emails are working?',
+        answer:
+          'Watch the number closest to your goal: bookings, orders or quote requests that came from an email. Then use the other numbers to find the weak spot. Low clicks usually point to the message or the button. A jump in unsubscribes often means you sent too often or to the wrong people.',
+        table: {
+          caption: 'What each email number tells you',
+          head: ['Number', 'What it tells you', 'If it is getting worse'],
+          rows: [
+            ['Clicks', 'People wanted the next step', 'Use one idea and one clear button'],
+            ['Replies', 'People trust you enough to write back', 'Ask one easy question'],
+            ['Unsubscribes', 'Who no longer wants your emails', 'Send less often, or send something more useful'],
+            ['Bookings or orders', 'Whether email is paying off', 'Check the page your button leads to'],
+            ['Opens', 'A rough sign of interest', "Try a plainer subject line, but don't trust this one alone"],
+          ],
+          note: 'Compare each email with your own past emails. Your list is the average that matters most here.',
+        },
+        after: [
+          `Good clicks but no bookings? Then the email did its job and the page didn't. A [free website audit](${AUDIT}) shows where people get stuck.`,
         ],
       },
       {
@@ -329,17 +384,19 @@ export const MORE_POSTS: Post[] = [
     // primary: "wix vs squarespace" (590, KD 27)
     // cluster: "wix vs wordpress" (260, KD 33), "shopify vs squarespace" (140, KD 26), "shopify vs wix" (90, KD 32),
     // "wordpress vs shopify" (50, KD 19)
+    // Dec 28 2026 weekly pass: 55 views, position 42.1, 0 clicks. Ranking pages give a verdict by type of business and cover
+    // cost and SEO, so both were added. Shopify and Squarespace fees read at the source on Dec 28 2026.
     slug: 'wix-vs-squarespace-vs-shopify-vs-wordpress',
-    metaTitle: 'Wix vs Squarespace vs Shopify vs WordPress (2026 Guide)',
+    metaTitle: 'Wix vs Squarespace vs Shopify vs WordPress: Which to Pick',
     metaDescription:
-      'Wix vs Squarespace vs Shopify vs WordPress: which is best for your small business? A plain comparison of ease, selling, upkeep and switching later.',
+      'Selling products? Shopify. Service business? Squarespace or Wix. Want full control? WordPress. Compare cost, SEO, upkeep and how hard each is to leave.',
     h1: 'Wix vs Squarespace vs Shopify vs WordPress: which should you use?',
     quickAnswer:
       "Choose Shopify if selling products is the main job. Choose Squarespace for a polished service site with little setup, Wix if you want drag-and-drop freedom, and WordPress if you want full control and don't mind more upkeep. For most small service businesses, the platform matters less than what the site asks visitors to do.",
     proofLine:
       "I build online stores on Shopify and custom sites on Next.js, so I'm not selling you any of these four. Here's how they compare for a small business, in plain words.",
     published: '2026-10-26',
-    updated: '2026-10-26',
+    updated: '2026-12-28',
     mainTable: {
       caption: 'Wix vs Squarespace vs Shopify vs WordPress at a glance',
       head: ['Feature', 'Wix', 'Squarespace', 'Shopify', 'WordPress'],
@@ -355,12 +412,29 @@ export const MORE_POSTS: Post[] = [
     },
     sections: [
       {
+        h: 'Which one fits your business?',
+        answer:
+          'Match the platform to the main job of the site. Mostly selling products: Shopify. Mostly getting calls, quotes or bookings: Squarespace or Wix. Publishing a lot of content, or needing something unusual: WordPress. If nobody on your team wants to handle updates, cross WordPress off first.',
+        table: {
+          caption: 'Where to start, by type of business',
+          head: ['Your business', 'Start with', 'Why'],
+          rows: [
+            ['Trades, cleaning, home services', 'Wix or Squarespace', 'You need a clear offer and a quote form, not a store'],
+            ['Salon, clinic, coach or studio', 'Squarespace', 'It looks tidy with little setup'],
+            ['Online store', 'Shopify', 'Products, orders and payments are built in'],
+            ['Service business that sells a few items', 'Squarespace', 'A small shop can sit beside your service pages'],
+            ['Blog or site with hundreds of pages', 'WordPress', 'You get the most control over content'],
+          ],
+          note: 'These are starting points, not rules. A site you already have and can update yourself is often worth fixing before you move it.',
+        },
+      },
+      {
         h: 'Wix vs Squarespace: which is better?',
         answer:
           'Wix is better if you want to drag things anywhere on the page and add lots of apps. Squarespace is better if you want a clean, consistent design without fiddling. Both include hosting and support, both can sell a few products, and both are hard to leave later.',
         p: [
           'Wix is the friend who lets you rearrange all the furniture. Squarespace is the friend whose apartment already looks great and gets a little nervous when you move the lamp. Neither is wrong. It depends on whether you enjoy moving lamps.',
-          "One thing to know before you start: you can't pack up a Wix site and move it to another platform. If you switch later, you rebuild. Squarespace lets you export some content, but not the design.",
+          `One thing to know before you start: you can't pack up a Wix site and move it to another platform. If you switch later, you rebuild. Squarespace can [export some pages and one blog for WordPress](${SQSP_EXPORT}), but not your store pages or your style settings.`,
         ],
       },
       {
@@ -396,6 +470,29 @@ export const MORE_POSTS: Post[] = [
         ],
       },
       {
+        h: 'How much do Wix, Squarespace, Shopify and WordPress cost?',
+        answer:
+          'Wix, Squarespace and Shopify charge a plan fee that includes hosting. In Canada, Shopify Basic is $37 a month paid yearly, or $49 paid monthly. WordPress software is free, but you pay for hosting and a domain. Wix also has a free plan, with Wix branding on your site.',
+        items: [
+          "**Shopify fees:** if you don't use Shopify's own payments, Basic adds a 2% fee on each sale, on top of what your payment company charges.",
+          '**Squarespace fees:** the cheapest plan takes 2% of online store sales. The plans above it take 0%. Digital products and memberships have their own fees.',
+          '**WordPress costs:** hosting is the regular bill. A paid theme, plugins or a person to handle updates can add to it.',
+        ],
+        after: [
+          `Shopify prices are from [Shopify Canada](${SHOPIFY_CA}) and Squarespace fees from [its pricing page](https://www.squarespace.com/pricing), both checked December 2026. For WordPress, see [what website hosting costs in Canada](/blog/website-hosting-cost-canada).`,
+        ],
+      },
+      {
+        h: 'Which platform is best for SEO?',
+        answer:
+          'Any of the four can show up on Google. WordPress gives you the most control over SEO settings. Wix, Squarespace and Shopify cover the basics, like page titles, descriptions and a sitemap. For a small business, clear pages that answer what people search for matter more than the platform.',
+        p: [
+          `Google's John Mueller wrote in December 2020: ["We don't prioritize crawling, indexing, or ranking by platform used."](https://www.seroundtable.com/amp/google-crawling-indexing-or-ranking-by-platform-30623.html)`,
+          "Switching platforms to fix your SEO is like buying new running shoes to fix your alarm clock. If your page doesn't say what you do and where you do it, it won't say it on WordPress either.",
+          'Wondering what help costs? Here is [what SEO costs in Canada](/blog/how-much-does-seo-cost-in-canada).',
+        ],
+      },
+      {
         h: 'Which platform is best for a small service business?',
         answer:
           'For most small service businesses in Canada, any of the four can work. Pick the one you or your designer can update easily, then spend your energy on what the site says and what it asks visitors to do. A clear offer and one main button do more for leads than the platform does.',
@@ -413,6 +510,10 @@ export const MORE_POSTS: Post[] = [
       ],
     },
     faq: [
+      {
+        q: 'Which is easiest for beginners: Wix, Squarespace, Shopify or WordPress?',
+        a: 'Wix and Squarespace are the easiest for a regular website, because you edit the page you see and hosting is included. Shopify is easy for a store. WordPress takes the most learning.',
+      },
       {
         q: 'Which is cheaper, Wix or Squarespace?',
         a: "It depends on the plan, and prices change often. Both have several paid plans, and Wix also has a free plan that shows Wix branding. Compare current prices on each company's pricing page.",
@@ -436,17 +537,19 @@ export const MORE_POSTS: Post[] = [
   {
     // primary: "google review link" (480, KD 49) + "how to get google reviews" (90, KD 53)
     // cluster: "how to get more google reviews" (40, KD 0), "how to ask for reviews" (10), "respond to negative reviews" (10)
+    // Dec 28 2026 weekly pass: 38 views, position 62.4, 0 clicks. Link steps updated to match Google's help page, plus the QR code
+    // and missing-review questions the ranking pages answer, and more messages to copy (they mostly have none).
     slug: 'how-to-get-google-reviews',
-    metaTitle: 'How to Get Google Reviews (and Find Your Review Link)',
+    metaTitle: 'How to Get Google Reviews: Link, QR Code and 5 Messages',
     metaDescription:
-      'How to get more Google reviews the honest way: find your Google review link, when and how to ask, what to say, and which Google rules to never break.',
+      'How do you get Google reviews? Find your review link or QR code, copy one of 5 short messages to send customers, and stay inside the rules Google enforces.',
     h1: 'How to get more Google reviews',
     quickAnswer:
-      "To get more Google reviews, copy your review link from your Google Business Profile (click Ask for reviews), then send it to every customer right after the job with a short, personal message. Make it one tap. Don't pay for reviews, don't offer discounts for them, and don't ask only happy customers. Google bans all three.",
+      "To get more Google reviews, copy your review link from your Google Business Profile (under Read reviews, then Get more reviews), then send it to every customer right after the job with a short, personal message. Make it one tap. Don't pay for reviews, don't offer discounts for them, and don't ask only happy customers. Google bans all three.",
     proofLine:
       "I'm building my own Google reviews from scratch right now, so this is the exact system I'm using, kept inside Google's rules.",
     published: '2026-10-26',
-    updated: '2026-10-26',
+    updated: '2026-12-28',
     mainTable: {
       caption: 'Asking for Google reviews: do this, not that',
       head: ['Do this', 'Not this'],
@@ -463,16 +566,25 @@ export const MORE_POSTS: Post[] = [
       {
         h: 'How do I find my Google review link?',
         answer:
-          'Open your Google Business Profile while signed in, click Ask for reviews, and copy the short link it gives you. That link opens the review box for your business directly. Save it somewhere you can paste it fast: your phone notes, your email signature and your invoices.',
+          'Open your Google Business Profile while signed in, select Read reviews, then Get more reviews, and copy the link. Customers who open it can review your business without searching for you first. Save it somewhere you can paste it fast: your phone notes, your email signature and your invoices.',
         ordered: true,
         items: [
-          'Search your business name on Google while signed in, or open Business Profile Manager',
-          'Click Ask for reviews',
-          'Copy the link',
+          'Search "my business" on Google while signed in to the account that manages your profile',
+          'Select Read reviews, then Get more reviews (it has a share icon)',
+          'Select Copy to copy the link',
           'Open it on your phone to test it',
         ],
         after: [
+          `Steps from [Google's help page](${GOOGLE_LINK}), checked December 2026. Google moves its buttons around, so the wording on your screen may differ a little.`,
           "Testing your own link and watching the stars pop up is weirdly emotional. Resist the urge to leave yourself five stars. It breaks Google's conflict-of-interest rule, and also, come on.",
+        ],
+      },
+      {
+        h: 'How do you make a QR code for Google reviews?',
+        answer:
+          'Google makes one for you. On a computer, open your Business Profile, select Read reviews, then Get more reviews. Right-click the QR code and save the image. Google says review QR codes can only be made in a computer browser right now, not on a phone.',
+        p: [
+          'Print it where people already pause: the counter, the receipt, the back of your business card, the invoice. Then scan it yourself before you print 500 of them. Finding the mistake after the printer is done is a special kind of quiet.',
         ],
       },
       {
@@ -490,6 +602,9 @@ export const MORE_POSTS: Post[] = [
         items: [
           '**Text message:** "Hi {name}, thanks again for trusting me with {job}. If you have a minute, a quick Google review would really help a small business like mine: {link}. Either way, I appreciate you!"',
           '**Email subject:** "Quick favour, {name}?" Then the same short message, with the link as a button.',
+          `**In person:** "Thanks again for choosing us. Would you mind leaving a quick Google review? I'll text you the link so you don't have to look for it."`,
+          '**On an invoice or receipt:** "How did we do? Leave a Google review: {link}"',
+          `**One reminder, a few days later:** "Hi {name}, just bumping this in case it got buried. Here's the review link: {link}. No worries if you're busy!"`,
         ],
         after: [
           "That's it. No four-paragraph essay, no begging, no ALL CAPS. You're asking a favour, not sending a ransom note.",
@@ -540,8 +655,16 @@ export const MORE_POSTS: Post[] = [
     },
     faq: [
       {
+        q: 'Why is my Google review not showing up?',
+        a: `Google checks reviews before they appear, and says this can take a few days in some cases. Reviews removed for breaking its rules don't come back. See [Google's page on missing reviews](${GOOGLE_MISSING}).`,
+      },
+      {
+        q: 'Do customers need a Gmail address to leave a Google review?',
+        a: 'No. They need a Google Account, but they can create one with an email address from another provider.',
+      },
+      {
         q: 'How do I get a link for Google reviews?',
-        a: 'In your Google Business Profile, click Ask for reviews and copy the link. Anyone who opens it goes straight to your review box.',
+        a: 'In your Google Business Profile, select Read reviews, then Get more reviews, and copy the link. Send it to customers so they can review you without searching for your business.',
       },
       {
         q: 'Can I pay for Google reviews?',

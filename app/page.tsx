@@ -11,6 +11,9 @@ import FinalCta from '@/components/home/FinalCta'
 import HomeGuides from '@/components/home/HomeGuides'
 
 export const metadata: Metadata = {
+  title: { absolute: 'Web Design & Email Follow-Up in Vaughan | Boxx Automations' },
+  description:
+    'I build websites and automatic follow-up emails for small businesses in Vaughan and the GTA, so more visitors call, book or buy. Start with a free audit.',
   alternates: { canonical: '/' },
 }
 

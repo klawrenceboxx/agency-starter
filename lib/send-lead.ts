@@ -21,24 +21,27 @@ export type SendResult =
   // unreachable: offline, timed out, or n8n broke. Worth trying again.
   | { ok: false; reason: 'refused' | 'unreachable'; errors: string[] }
 
-let memory: Outbox = {} // stands in when the browser blocks storage
-const sending = new Set<string>()
+// Holds the outbox when the browser won't save it (storage blocked or full). It lasts as long as the page is open.
+let memory: Outbox | null = null
+const inFlight = new Set<string>()
+const id = (lead: Unsent) => JSON.stringify(lead)
 
 function readOutbox(): Outbox {
+  if (memory) return memory
   try {
     return JSON.parse(localStorage.getItem(KEY) || '{}') || {}
   } catch {
-    return memory
+    return {}
   }
 }
 
 function writeOutbox(outbox: Outbox) {
-  memory = outbox
   try {
     if (Object.keys(outbox).length) localStorage.setItem(KEY, JSON.stringify(outbox))
     else localStorage.removeItem(KEY)
+    memory = null
   } catch {
-    // Storage blocked: the copy lasts as long as the page is open.
+    memory = outbox
   }
 }
 
@@ -46,8 +49,10 @@ function keep(form: string, lead: Unsent) {
   writeOutbox({ ...readOutbox(), [form]: lead })
 }
 
-function forget(form: string) {
+/** Drops this exact lead. If the visitor has sent a newer one from the same form since, that one stays. */
+function forget(form: string, lead: Unsent) {
   const outbox = { ...readOutbox() }
+  if (!outbox[form] || id(outbox[form]) !== id(lead)) return
   delete outbox[form]
   writeOutbox(outbox)
 }
@@ -93,13 +98,14 @@ export async function sendLead(
   payload: Record<string, unknown>,
   { timeoutMs = 20000, event }: { timeoutMs?: number; event?: LeadEvent } = {},
 ): Promise<SendResult> {
-  sending.add(form)
+  const lead: Unsent = { url, payload, event, savedAt: Date.now() }
+  inFlight.add(id(lead))
   // Bots fill the hidden "company" field. n8n refuses those, so don't keep them.
   // Saved before sending, so a closed tab halfway through doesn't lose the lead either.
-  if (!payload.company) keep(form, { url, payload, event, savedAt: Date.now() })
+  if (!payload.company) keep(form, lead)
   const result = await post(url, payload, timeoutMs)
-  sending.delete(form)
-  if (result.ok || result.reason === 'refused') forget(form)
+  inFlight.delete(id(lead))
+  if (result.ok || result.reason === 'refused') forget(form, lead)
   if (!result.ok) track('lead_send_failed', { form, reason: result.reason, errors: result.errors.join(',') })
   return result
 }
@@ -111,16 +117,17 @@ export function hasUnsentLeads(form?: string) {
 
 /** Tries every kept lead once. Leads older than 7 days are dropped. */
 export async function retryUnsentLeads() {
-  for (const [form, lead] of Object.entries(readOutbox())) {
-    if (sending.has(form)) continue
+  for (const form of Object.keys(readOutbox())) {
+    const lead = readOutbox()[form] // read again: it may have changed while the one before was sending
+    if (!lead || inFlight.has(id(lead))) continue
     if (Date.now() - lead.savedAt > KEEP_MS) {
-      forget(form)
+      forget(form, lead)
       continue
     }
-    sending.add(form)
+    inFlight.add(id(lead))
     const result = await post(lead.url, lead.payload, 20000)
-    sending.delete(form)
-    if (result.ok || result.reason === 'refused') forget(form)
+    inFlight.delete(id(lead))
+    if (result.ok || result.reason === 'refused') forget(form, lead)
     if (result.ok && lead.event) track(lead.event.name, { ...lead.event.params, retried: true })
   }
   window.dispatchEvent(new Event(RETRIED_EVENT))

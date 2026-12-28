@@ -82,7 +82,7 @@ export const KLAVIYO_POSTS: Post[] = [
         answer:
           'An active profile is a contact you can market to. Klaviyo prices by how many of these you have, not by how many emails you send.',
         p: [
-          `Klaviyo defines it as [any contact in your database that you can market to](${KLAVIYO_PRICING}). That means your price follows the size of your list, not how busy you are. Each plan also has a cap of 10 emails per profile each month.`,
+          `Klaviyo defines it as [any contact in your database that you can market to](${KLAVIYO_PRICING}). That means your price follows the size of your list, not how busy you are. Each paid plan also has a cap of 10 emails per profile each month.`,
           "Here's the part people miss: a bigger list raises your price even if you never email those people. A list full of people who never open, and a signup form that grabs everyone, can quietly push you up a tier. Store customers who never said yes to marketing can count too, so suppress the ones you will not email. Keep your list clean and you keep your bill lower.",
         ],
       },
@@ -157,7 +157,7 @@ export const KLAVIYO_POSTS: Post[] = [
       },
       {
         q: 'Does Klaviyo charge by emails sent or by contacts?',
-        a: `By active profiles, which means contacts you can market to, [per Klaviyo](${KLAVIYO_PRICING}). Each plan also caps your sends at 10 emails per profile each month, so 500 profiles comes with 5,000 emails.`,
+        a: `By active profiles, which means contacts you can market to, [per Klaviyo](${KLAVIYO_PRICING}). Each paid plan also caps your sends at 10 emails per profile each month, so 500 profiles comes with 5,000 emails.`,
       },
       {
         q: 'Is Klaviyo cheaper than Mailchimp?',

@@ -47,7 +47,7 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
   if (!service) notFound()
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-16">
+    <div className="max-w-3xl mx-auto px-4 pt-32 pb-16 md:pt-40">
       <JsonLd
         type="Service"
         data={{

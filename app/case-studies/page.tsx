@@ -31,7 +31,7 @@ export default async function CaseStudiesPage() {
   `)
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-16">
+    <div className="max-w-5xl mx-auto px-4 pt-32 pb-16 md:pt-40">
       <h1 className="text-4xl font-bold mb-4">Results</h1>
       <p className="text-muted text-lg mb-12">
         Real outcomes from real builds. Here is what we have delivered for clients.

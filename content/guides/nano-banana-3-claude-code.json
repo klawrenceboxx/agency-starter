@@ -1,0 +1,83 @@
+{
+  "slug": "nano-banana-3-claude-code",
+  "guide_number": "010",
+  "keyword": "NANO",
+  "title": "Set Up Nano Banana 3 in Claude Code",
+  "promise": "Give Claude Code Google's newest image model in 3 steps: one API key, one environment variable and one skill folder. Then just ask it for product shots, transparent PNGs or edits.",
+  "video_url": "",
+  "pdf_url": "/guides/pdf/nano-banana-3-claude-code.pdf",
+  "cover": "/guides/nano-banana-3-claude-code-cover.jpg",
+  "published": "",
+  "seo": {
+    "meta_title": "Nano Banana 3 in Claude Code: 3-Step Setup + Free Skill | BOXX",
+    "meta_description": "Make Claude Code generate and edit images with Google's Nano Banana 3. Get a Gemini API key, save it, drop in the free skill folder. About 3 to 5 cents an image.",
+    "primary_search_phrase": "Nano Banana 3 Claude Code"
+  },
+  "downloads": [
+    {
+      "label": "Download the Claude Code skill (.zip)",
+      "href": "/guides/files/nano-banana-3-skill.zip"
+    }
+  ],
+  "instructions": {
+    "intro": "Download the skill above, then do steps 1 to 3 once. After that, step 4 is all you ever do.",
+    "inputs": "You need Claude Code, Node 18 or newer, and a Google account with billing turned on. Nano Banana 3 has no free API tier.",
+    "steps": "Copy each block into the place it says. Steps 1 to 3 are setup, step 4 is the prompt you give Claude."
+  },
+  "tools": [
+    {
+      "job": "Image model",
+      "name": "Gemini API key",
+      "role": "Lets Claude call Nano Banana 3. Paid tier only: about $0.03 an image at 1K, $0.05 at 2K, $0.11 at 4K.",
+      "used_in_video": true,
+      "required": true,
+      "alternatives": [],
+      "link": "https://aistudio.google.com/apikey"
+    },
+    {
+      "job": "Agent",
+      "name": "Claude Code",
+      "role": "Runs the skill. You ask in plain English and it writes the prompt, calls the model and saves the image.",
+      "used_in_video": true,
+      "required": true,
+      "alternatives": [],
+      "link": "https://claude.com/claude-code"
+    }
+  ],
+  "inputs_needed": [
+    "[YOUR API KEY] from Google AI Studio",
+    "[YOUR PRODUCT] (e.g. a glass perfume bottle)",
+    "[FILE NAME] for the result (e.g. bottle.png)"
+  ],
+  "steps": [
+    {
+      "number": "01",
+      "phase": "Key",
+      "title": "Get a Gemini API key",
+      "prompt": "1. Go to aistudio.google.com/apikey and sign in.\n2. Click Create API key.\n3. Turn on billing for that project (Nano Banana 3 has no free API tier).\n4. Copy the key. Treat it like a password.",
+      "check": "You'll know it worked when you have a long key copied. Never paste it into a chat or a file you share."
+    },
+    {
+      "number": "02",
+      "phase": "Save it",
+      "title": "Save the key on your computer",
+      "prompt": "Windows (PowerShell):\nsetx GEMINI_API_KEY \"[YOUR API KEY]\"\n\nMac (Terminal):\necho 'export GEMINI_API_KEY=\"[YOUR API KEY]\"' >> ~/.zshrc",
+      "check": "Close and reopen your terminal, then start Claude Code again so it can see the key."
+    },
+    {
+      "number": "03",
+      "phase": "Skill",
+      "title": "Drop the skill into Claude",
+      "prompt": "Unzip the download. Move the nano-banana-3 folder to:\n\nWindows: %USERPROFILE%\\.claude\\skills\\nano-banana-3\nMac: ~/.claude/skills/nano-banana-3",
+      "check": "You'll know it worked when you ask Claude Code \"what skills do you have?\" and nano-banana-3 is on the list."
+    },
+    {
+      "number": "04",
+      "phase": "Use it",
+      "title": "Just ask",
+      "prompt": "Use the nano-banana-3 skill to make a transparent product shot of [YOUR PRODUCT], studio lighting, 2K. Save it as [FILE NAME] and show me the result.",
+      "check": "You'll know it worked when a PNG with no background lands in your folder. To edit a photo, attach it and describe only the change."
+    }
+  ],
+  "build_notes": "If Claude says GEMINI_API_KEY is not set, you opened Claude Code before saving the key. Restart it.\nIf you get model-not-found, your key may not have access yet. Ask Claude to try Nano Banana Pro instead.\nStill early: it's fast, not perfect. Check every image before you use it."
+}

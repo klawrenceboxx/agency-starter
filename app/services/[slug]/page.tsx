@@ -1,4 +1,5 @@
 import { client } from '@/sanity/client'
+import { CALENDLY_URL } from '@/lib/site-config'
 import { PortableText } from '@portabletext/react'
 import JsonLd from '@/components/JsonLd'
 import Link from 'next/link'
@@ -40,7 +41,7 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
       `*[_type == "service" && slug.current == $slug][0]{ title, "slug": slug.current, description, icon, body }`,
       { slug: params.slug }
     ) as Promise<Service | null>,
-    client.fetch(`*[_type == "siteSettings"][0]{ companyName, siteUrl, calendlyUrl }`) as Promise<{ companyName?: string; siteUrl?: string; calendlyUrl?: string }>,
+    client.fetch(`*[_type == "siteSettings"][0]{ companyName, siteUrl }`) as Promise<{ companyName?: string; siteUrl?: string }>,
   ])
 
   if (!service) notFound()
@@ -65,26 +66,25 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
       </Link>
 
       <div className="mt-6 mb-2 text-5xl">{service.icon}</div>
-      <h1 className="text-4xl font-bold text-white mb-4">{service.title}</h1>
+      <h1 className="text-4xl font-bold mb-4">{service.title}</h1>
       <p className="text-lg text-muted mb-8">{service.description}</p>
 
       {service.body && (
-        <div className="prose prose-invert prose-lg max-w-none">
+        <div className="sanity-prose prose prose-lg max-w-none">
           <PortableText value={service.body as Parameters<typeof PortableText>[0]['value']} />
         </div>
       )}
 
       <div className="mt-12 pt-8 border-t" style={{ borderColor: 'var(--color-border)' }}>
-        <h2 className="text-2xl font-bold text-white mb-3">Ready to get started?</h2>
+        <h2 className="text-2xl font-bold mb-3">Ready to get started?</h2>
         <p className="text-muted mb-6">
           Let us scope out a {service.title.toLowerCase()} solution for your business.
         </p>
         <a
-          href={settings?.calendlyUrl || '/contact'}
-          target={settings?.calendlyUrl ? '_blank' : undefined}
-          rel={settings?.calendlyUrl ? 'noopener noreferrer' : undefined}
-          className="inline-block font-bold px-6 py-3 rounded-lg hover:opacity-90 transition-opacity"
-          style={{ background: 'var(--color-primary)', color: 'var(--color-bg)' }}
+          href={CALENDLY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-primary"
         >
           Book a Free Call
         </a>

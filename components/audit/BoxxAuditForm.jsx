@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
+import { isEmail, isName, isWebsite } from '@/lib/lead-checks';
+import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_E164 } from '@/lib/site-config';
 
 const PURPLE = '#AE12F4';
 const SERVICES = [
@@ -41,6 +43,7 @@ export default function BoxxAuditForm({
     emailConsent: false, smsConsent: false, budget: '',
   });
   const [error, setError] = useState('');
+  const [sendFailed, setSendFailed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const update = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
 
@@ -49,9 +52,9 @@ export default function BoxxAuditForm({
 
   function validateContact() {
     const errors = {};
-    if (form.fullName.trim().length < 2) errors.fullName = 'Enter your name so I know who the audit is for.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) errors.email = 'Enter an email like you@business.com.';
-    if ((websiteRequired || form.website.trim()) && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(form.website.trim())) errors.website = 'Enter your website address, like yourbusiness.com.';
+    if (!isName(form.fullName)) errors.fullName = 'Enter your name so I know who the audit is for.';
+    if (!isEmail(form.email)) errors.email = 'Enter an email like you@business.com.';
+    if ((websiteRequired || form.website.trim()) && !isWebsite(form.website)) errors.website = 'Enter one website address, like yourbusiness.com.';
     if ((phoneRequired && !form.phone.trim()) || (form.phone.trim() && form.phone.replace(/\D/g, '').length < 10)) errors.phone = phoneRequired ? 'Enter a valid phone number, including area code.' : 'That number looks too short. Check it or leave it blank.';
     setFieldErrors(errors);
     const first = Object.keys(errors)[0];
@@ -82,12 +85,14 @@ export default function BoxxAuditForm({
       return;
     }
     setError('');
+    setSendFailed(false);
     submitLock.current = true;
     setSubmitting(true);
     try {
       await onSubmit({ ...form, smsConsent: smsConsentEnabled ? form.smsConsent : false });
     } catch (err) {
       setError(err?.message || 'Something went wrong. Please try again.');
+      setSendFailed(true);
       submitLock.current = false;
       setSubmitting(false);
     }
@@ -102,6 +107,11 @@ export default function BoxxAuditForm({
     button: { width: '100%', background: 'linear-gradient(145deg, #b54dff, #9c16f4 60%, #8513d1)', color: '#FFFFFF', border: 0, borderRadius: 12, padding: '16px 18px', fontWeight: 700, fontSize: 16, cursor: 'pointer', minHeight: 52 },
     muted: { color: '#C8B6D2', lineHeight: 1.55 },
   };
+
+  // If the form can't send, the visitor can still reach me with everything they typed.
+  const emailInstead = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Free audit request')}&body=${encodeURIComponent(
+    [`Name: ${form.fullName}`, `Email: ${form.email}`, `Website: ${form.website}`, form.phone && `Phone: ${form.phone}`,
+      `I'd like help with: ${SERVICES.find((s) => s.value === form.service)?.title || ''}`, form.budget && `Budget: ${form.budget}`].filter(Boolean).join('\n'))}`;
 
   const heading = ['What would you like to improve?', 'Where should I send your free audit?', 'What budget would you be comfortable with?'][step];
   const subheading = ["I'll personally review your website, email follow-ups, or both. Free.", '', 'Your audit is completely free. This just helps me recommend the right next steps.'][step];
@@ -164,12 +174,12 @@ export default function BoxxAuditForm({
               </div>}
 
               {step === 2 && <p style={{ ...styles.muted, fontSize: 12, marginBottom: 0 }}>Free. No sales call required.</p>}
-              {error && <p role="alert" style={{ color: '#FFB8C0', fontSize: 13, marginTop: 16 }}>{error}</p>}
+              {error && <p role="alert" style={{ color: '#FFB8C0', fontSize: 13, marginTop: 16 }}>{error}{sendFailed && <> You can also <a href={emailInstead} style={{ textDecoration: 'underline' }}>email it to me</a> or text me at <a href={`sms:${PHONE_E164}`} style={{ textDecoration: 'underline', whiteSpace: 'nowrap' }}>{PHONE_DISPLAY}</a>.</>}</p>}
 
               <div style={{ marginTop: 25 }}>
                 {step < 2 ? <button key={`continue-${step}`} type="button" style={styles.button} onClick={(event) => { event.preventDefault(); next(); }}>Continue →</button> : <button key="final-submit" type="submit" style={{ ...styles.button, opacity: submitting ? .7 : 1 }} disabled={submitting} aria-busy={submitting}>{submitting ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><svg className="audit-submit-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="3" opacity=".25" /><path d="M12 3a9 9 0 0 1 9 9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>Submitting…</span> : 'Send My Free Audit →'}</button>}
               </div>
-              {step > 0 && <button type="button" disabled={submitting} onClick={() => { setError(''); setStep((s) => s - 1); }} style={{ border: 0, background: 'transparent', color: '#D7B7EE', padding: '14px 0 0', cursor: 'pointer', fontSize: 14 }}>← Back</button>}
+              {step > 0 && <button type="button" disabled={submitting} onClick={() => { setError(''); setSendFailed(false); setStep((s) => s - 1); }} style={{ border: 0, background: 'transparent', color: '#D7B7EE', padding: '14px 0 0', cursor: 'pointer', fontSize: 14 }}>← Back</button>}
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginTop: 22, color: '#BDA9C9', fontSize: 12 }}><span>No sales call required</span><span>Free personal audit</span></div>
             </>
         </form>

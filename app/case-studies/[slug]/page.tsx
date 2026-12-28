@@ -1,4 +1,5 @@
 import { client } from '@/sanity/client'
+import { CALENDLY_URL } from '@/lib/site-config'
 import { PortableText } from '@portabletext/react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -38,16 +39,13 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function CaseStudyDetailPage({ params }: { params: { slug: string } }) {
-  const [cs, settings] = await Promise.all([
-    client.fetch(
-      `*[_type == "caseStudy" && slug.current == $slug][0]{
-        title, "slug": slug.current, client, industry,
-        challenge, solution, results, tags, body
-      }`,
-      { slug: params.slug }
-    ) as Promise<CaseStudy | null>,
-    client.fetch(`*[_type == "siteSettings"][0]{ calendlyUrl }`) as Promise<{ calendlyUrl?: string }>,
-  ])
+  const cs: CaseStudy | null = await client.fetch(
+    `*[_type == "caseStudy" && slug.current == $slug][0]{
+      title, "slug": slug.current, client, industry,
+      challenge, solution, results, tags, body
+    }`,
+    { slug: params.slug }
+  )
 
   if (!cs) notFound()
 
@@ -60,7 +58,7 @@ export default async function CaseStudyDetailPage({ params }: { params: { slug: 
       <div className="mt-6 mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
         {cs.industry}
       </div>
-      <h1 className="text-4xl font-bold text-white mb-6 leading-snug">{cs.title}</h1>
+      <h1 className="text-4xl font-bold mb-6 leading-snug">{cs.title}</h1>
 
       {/* Results bar */}
       {cs.results && cs.results.length > 0 && (
@@ -83,19 +81,19 @@ export default async function CaseStudyDetailPage({ params }: { params: { slug: 
       {cs.challenge && (
         <div className="mb-6">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-muted mb-2">The Challenge</h2>
-          <p className="text-white leading-relaxed">{cs.challenge}</p>
+          <p className="leading-relaxed">{cs.challenge}</p>
         </div>
       )}
 
       {cs.solution && (
         <div className="mb-8">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-muted mb-2">The Solution</h2>
-          <p className="text-white leading-relaxed">{cs.solution}</p>
+          <p className="leading-relaxed">{cs.solution}</p>
         </div>
       )}
 
       {cs.body && (
-        <div className="prose prose-invert prose-lg max-w-none mb-10">
+        <div className="sanity-prose prose prose-lg max-w-none mb-10">
           <PortableText value={cs.body as Parameters<typeof PortableText>[0]['value']} />
         </div>
       )}
@@ -115,14 +113,13 @@ export default async function CaseStudyDetailPage({ params }: { params: { slug: 
       )}
 
       <div className="pt-8 border-t" style={{ borderColor: 'var(--color-border)' }}>
-        <h2 className="text-2xl font-bold text-white mb-3">Want results like this?</h2>
+        <h2 className="text-2xl font-bold mb-3">Want results like this?</h2>
         <p className="text-muted mb-6">Let us talk about what we can build for you.</p>
         <a
-          href={settings?.calendlyUrl || '/contact'}
-          target={settings?.calendlyUrl ? '_blank' : undefined}
-          rel={settings?.calendlyUrl ? 'noopener noreferrer' : undefined}
-          className="inline-block font-bold px-6 py-3 rounded-lg hover:opacity-90 transition-opacity"
-          style={{ background: 'var(--color-primary)', color: 'var(--color-bg)' }}
+          href={CALENDLY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-primary"
         >
           Book a Free Call
         </a>

@@ -5,6 +5,7 @@ import styles from '@/app/guides/guides.module.css'
 import { GUIDE_WEBHOOK_URL } from '@/lib/site-config'
 import { attributionPayload } from '@/lib/attribution'
 import { capturePostHog } from '@/lib/analytics'
+import { sendLead } from '@/lib/send-lead'
 
 // The PDF comes with the weekly email (like Angus's "I send resources like this every week").
 // The box is required and never pre-ticked. The prompts on the page stay free either way.
@@ -17,7 +18,8 @@ type Props = { slug: string; resource: string; pdfUrl: string }
 export default function GuidePdfForm({ slug, resource, pdfUrl }: Props) {
   const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
+  // 'error': something to fix in the form. 'failed': the email didn't go out, so offer the PDF here instead.
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error' | 'failed'>('idle')
   const [error, setError] = useState('')
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -51,20 +53,19 @@ export default function GuidePdfForm({ slug, resource, pdfUrl }: Props) {
       company: hp,
       submittedAt: new Date().toISOString(),
     }
-    try {
-      const res = await fetch(GUIDE_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-      const json = await res.json().catch(() => null)
-      if (!res.ok || json?.ok !== true) throw new Error('rejected')
+    const params = { guide: slug, weekly_opt_in: consent }
+    const result = await sendLead(`guide:${slug}`, GUIDE_WEBHOOK_URL, payload, {
+      event: { name: 'guide_pdf_request', params },
+    })
+    if (result.ok) {
       setState('done')
-      window.gtag?.('event', 'guide_pdf_request', { guide: slug, weekly_opt_in: consent })
-      capturePostHog('guide_pdf_request', { guide: slug, weekly_opt_in: consent })
-    } catch {
-      setError('That didn’t send. Check your connection and try again.')
+      window.gtag?.('event', 'guide_pdf_request', params)
+      capturePostHog('guide_pdf_request', params)
+    } else if (result.errors.includes('invalid_email')) {
+      setError('Enter an email like you@business.com.')
       setState('error')
+    } else {
+      setState('failed')
     }
   }
 
@@ -129,6 +130,15 @@ export default function GuidePdfForm({ slug, resource, pdfUrl }: Props) {
       {error && (
         <p id="guide-email-error" className={styles.pdfError} role="alert">
           {error}
+        </p>
+      )}
+      {state === 'failed' && (
+        <p className={styles.pdfError} role="alert">
+          The email didn&rsquo;t send. You can still{' '}
+          <a href={`${pdfUrl}?resource=${resource}&channel=page-fallback`} target="_blank" rel="noopener noreferrer">
+            download the PDF now
+          </a>
+          .
         </p>
       )}
     </form>

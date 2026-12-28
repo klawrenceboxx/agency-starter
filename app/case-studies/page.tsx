@@ -32,7 +32,7 @@ export default async function CaseStudiesPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-16">
-      <h1 className="text-4xl font-bold text-white mb-4">Results</h1>
+      <h1 className="text-4xl font-bold mb-4">Results</h1>
       <p className="text-muted text-lg mb-12">
         Real outcomes from real builds. Here is what we have delivered for clients.
       </p>
@@ -49,7 +49,7 @@ export default async function CaseStudiesPage() {
               <div className="text-xs font-semibold uppercase tracking-wider text-primary mb-3">
                 {cs.industry}
               </div>
-              <h2 className="text-xl font-bold text-white group-hover:text-primary mb-4 transition-colors leading-snug">
+              <h2 className="text-xl font-bold group-hover:text-primary mb-4 transition-colors leading-snug">
                 {cs.title}
               </h2>
 

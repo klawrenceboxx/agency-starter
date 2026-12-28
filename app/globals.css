@@ -32,7 +32,26 @@
   --r-2xl: 20px;
   --max: 1160px;
   --font: var(--font-inter), Inter, Arial, Helvetica, sans-serif;
+  /* The names Tailwind uses (tailwind.config.ts), so bg-surface, text-muted etc. follow light and dark mode. */
+  --color-bg: var(--bg);
+  --color-surface: var(--tint);
+  --color-surface-hover: var(--line);
+  --color-primary: var(--link);
+  --color-accent: var(--link);
+  --color-border: var(--line);
+  --color-text: var(--ink);
+  --color-text-muted: var(--muted);
   color-scheme: light;
+}
+/* Long text written in Sanity */
+.sanity-prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-links: var(--link);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-counters: var(--muted);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

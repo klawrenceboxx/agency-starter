@@ -1,17 +1,25 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import { client } from '@/sanity/client'
 import JsonLd from '@/components/JsonLd'
 import SiteChrome from '@/components/SiteChrome'
 import PostHogInit from '@/components/PostHogInit'
-import { CHAMBER_LISTING_URL, COMPANY_LINKEDIN_URL, GOOGLE_PROFILE_URL, INSTAGRAM_URL, PHONE_E164 } from '@/lib/site-config'
+import { AUDIT_WEBHOOK_URL, CHAMBER_LISTING_URL, COMPANY_LINKEDIN_URL, GOOGLE_PROFILE_URL, INSTAGRAM_URL, PHONE_E164 } from '@/lib/site-config'
 import './globals.css'
 
-const inter = Inter({
-  subsets: ['latin'],
+// Google's own Inter file (Latin letters), kept in the repo. Downloading it during each build made deploys fail at random.
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
   variable: '--font-inter',
-  weight: ['400', '500', '600', '700', '800'],
+  weight: '400 800',
+  declarations: [
+    {
+      prop: 'unicode-range',
+      value:
+        'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
+    },
+  ],
 })
 
 type SiteSettings = {
@@ -84,7 +92,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             sameAs: [settings?.linkedinUrl, COMPANY_LINKEDIN_URL, INSTAGRAM_URL, GOOGLE_PROFILE_URL, CHAMBER_LISTING_URL].filter(Boolean),
           }}
         />
-        <SiteChrome webhookUrl={settings?.n8nLeadWebhookUrl || ''}>{children}</SiteChrome>
+        <SiteChrome webhookUrl={settings?.n8nLeadWebhookUrl || AUDIT_WEBHOOK_URL}>{children}</SiteChrome>
       </body>
     </html>
   )

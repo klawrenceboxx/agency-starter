@@ -7,6 +7,7 @@ import { useAuditModal } from './AuditModalContext'
 import { CALENDLY_URL, LINKEDIN_URL } from '@/lib/site-config'
 import { attributionPayload, tagsFromUrl } from '@/lib/attribution'
 import { track } from '@/lib/analytics'
+import { sendLead } from '@/lib/send-lead'
 
 // Bare /audit is the QR code on printed business cards, so it stays "networking".
 // Any tagged link (email, PDF, guide page) records the real page and tags instead.
@@ -82,21 +83,13 @@ export default function AuditModal({ webhookUrl, inline = false }) {
     const payload = { ...lead, email_marketing_consent: form.emailConsent === true, sms_marketing_consent: form.smsConsent === true, consent: lead.consent === true, consent_text: lead.consent ? CONSENT_TEXT : '', path, submittedAt: new Date().toISOString(), source: auditSource(inline), ...attributionPayload() }
     if (!webhookUrl) {
       setSending(false)
-      throw new Error("The audit form is temporarily unavailable. Please try again shortly.")
+      throw new Error("The audit form is temporarily unavailable.")
     }
-    if (webhookUrl) {
-      try {
-        const response = await fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-        if (!response.ok) throw new Error('Submission rejected')
-        const result = await response.json()
-        if (result?.ok !== true) throw new Error('Submission rejected')
-      } catch {
-        setSending(false)
-        throw new Error("That didn’t send. Check your connection and try again.")
-      }
-    }
+    const event = { name: 'generate_lead', params: { lead_type: 'free_audit', audit_path: path, budget: lead.budget || 'none', form_location: inline ? 'networking' : 'modal' } }
+    const result = await sendLead('audit', webhookUrl, payload, { event })
     setSending(false)
-    track('generate_lead', { lead_type: 'free_audit', audit_path: path, budget: lead.budget || 'none', form_location: inline ? 'networking' : 'modal' })
+    if (!result.ok) throw new Error("That didn’t send. Your answers are still here, so you can try again.")
+    track(event.name, event.params)
     setStep('done')
   }
 

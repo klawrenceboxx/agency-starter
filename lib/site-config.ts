@@ -19,6 +19,10 @@ export const PHASES: [string, string, string][] = [
   ['Phase 10', 'Measurement & optimization', "Analytics plan: what gets tracked after launch and how it's improved."],
 ]
 
+// n8n workflow "BOXX - Lead Intake". Sanity's n8nLeadWebhookUrl wins when it's set. This is the backup, so the
+// audit form keeps working if Sanity can't be reached.
+export const AUDIT_WEBHOOK_URL = 'https://n8n.boxxautomations.space/webhook/boxx-lead'
+
 // n8n workflow "BOXX - Guide Delivery" (n8n/workflows/5-boxx-guide-delivery.json).
 export const GUIDE_WEBHOOK_URL =
   process.env.NEXT_PUBLIC_GUIDE_WEBHOOK_URL || 'https://n8n.boxxautomations.space/webhook/boxx-guide'
@@ -34,6 +38,8 @@ export const GOOGLE_PROFILE_URL = 'https://share.google/GQszDOf1hrtUuLe5y'
 export const GOOGLE_REVIEW_URL = 'https://g.page/r/CZ_WYO4FEv40EBM/review'
 export const CHAMBER_LISTING_URL =
   'https://web.vaughanchamber.ca/atlas/directory/category/computer-consultants---i.t.,-web-design,-hosting-&-related-services/Boxx-Automation-8283'
+
+export const CONTACT_EMAIL = 'hello@boxxautomations.space'
 
 // Must match the phone number on the Google Business Profile.
 export const PHONE_DISPLAY = '(647) 632-1709'

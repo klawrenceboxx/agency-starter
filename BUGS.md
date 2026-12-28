@@ -117,6 +117,9 @@ Guides 008, 009, 011, 012 and 013.
 | 22 | Focus is lost after a successful audit request, and the `/review` Submit button does nothing (with no message) until a rating is picked | Keyboard only; `/review` with no rating | `components/audit/AuditModal.jsx`, `components/ReviewForm.tsx` |
 | 23 | `/earnit/privacy` has no styling, and guides 011 and 012 are squashed on `/guides` | Open both on a phone | `app/earnit/privacy/page.tsx`, `app/guides/guides.module.css` |
 | 24 | Broken links given to readers: guide 008's PDF page 2, and guide 007's React Bits link | Click them | `scripts/build-guide-pdf.js:93`, `content/guides/ten-react-bits-backgrounds.json:41` |
+| 43 | **Fixed 2026-12-28.** A failed lead isn't kept for retry when the browser's storage is full, or when the visitor sends a corrected copy while the old one is being retried. They still saw that it didn't send | `tests/send-lead.cjs` repeats both | `lib/send-lead.ts` |
+| 44 | **Fixed 2026-12-28.** The hosting cost post throws React errors #425, #418 and #423. Cloudflare hides the example email address in the text before React starts, so it only shows on the live site | `/blog/website-hosting-cost-canada`, console. Test: `tests/blog-emails.cjs` | `lib/blog-posts-hosting.ts` |
+| 45 | **Fixed 2026-12-28.** The fixed header covers the top of the case study pages and three service pages, including part of the "All Services" and "All Case Studies" links | `/case-studies` at any width. Test: `tests/sanity-pages.cjs` | `app/case-studies`, `app/services/[slug]` |
 
 ## Low (listed, not fixed)
 

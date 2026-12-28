@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PRESS } from "@/lib/press";
 
+// Links to our own /press page, which links out to each article, so visitors stay on the site.
 export default function FeaturedIn() {
   return (
     <section className="featured-in" aria-labelledby="featured-in-title">
@@ -11,21 +12,13 @@ export default function FeaturedIn() {
         <ul className="featured-in__list">
           {PRESS.map((f) => (
             <li key={f.url}>
-              <a
-                href={f.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${f.outlet}: ${f.title} (opens in a new tab)`}
-              >
+              <Link href="/press">
                 <strong>{f.outlet}</strong>
                 <span>{f.title} &rarr;</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
-        <Link className="textlink" href="/press">
-          All press
-        </Link>
       </div>
     </section>
   );

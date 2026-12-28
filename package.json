@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "seed": "node scripts/seed.js",
-    "test": "node tests/audit-form.cjs && node tests/audit-form-failures.cjs && node tests/audit-form-checks.cjs && node tests/send-lead.cjs && node tests/sanity-outage.cjs && node tests/sanity-pages.cjs && node tests/button-colour.cjs && node tests/font-local.cjs && node tests/guide-form.cjs && node tests/card-form.cjs && node tests/vcard.cjs && node tests/page-weight.cjs && node tests/public-files.cjs && node tests/review-form.cjs && node tests/missed-lead-math.cjs && node n8n/test-logic.js && node n8n/test-calculator-logic.js && node n8n/test-consent-twilio.js && node n8n/test-card-logic.js"
+    "test": "node tests/audit-form.cjs && node tests/audit-form-failures.cjs && node tests/audit-form-checks.cjs && node tests/send-lead.cjs && node tests/sanity-outage.cjs && node tests/sanity-pages.cjs && node tests/blog-emails.cjs && node tests/button-colour.cjs && node tests/font-local.cjs && node tests/guide-form.cjs && node tests/card-form.cjs && node tests/vcard.cjs && node tests/page-weight.cjs && node tests/public-files.cjs && node tests/review-form.cjs && node tests/missed-lead-math.cjs && node n8n/test-logic.js && node n8n/test-calculator-logic.js && node n8n/test-consent-twilio.js && node n8n/test-card-logic.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

@@ -50,7 +50,7 @@ export default async function CaseStudyDetailPage({ params }: { params: { slug: 
   if (!cs) notFound()
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-16">
+    <div className="max-w-3xl mx-auto px-4 pt-32 pb-16 md:pt-40">
       <Link href="/case-studies" className="text-primary text-sm font-semibold hover:underline">
         &larr; All Case Studies
       </Link>

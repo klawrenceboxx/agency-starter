@@ -44,6 +44,13 @@ const PAGES = {
   assert.ok(used.size > 0)
   for (const name of used) assert.ok(new RegExp(`\\s${name}:`).test(css), `${name} is used but never defined`)
 
+  // 4. The header is fixed and ends 76px down. Nothing on these pages may start under it (Tailwind: 1 step = 4px).
+  for (const [page, args] of Object.entries(PAGES)) {
+    await show(args)
+    const top = Number(document.querySelector('#root > div').className.match(/(?:^|\s)p[ty]-(\d+)/)?.[1]) * 4
+    assert.ok(top >= 76 + 24, `${page} starts ${top}px down`)
+  }
+
   console.log('sanity pages: all checks passed')
   process.exit(0)
 })().catch((e) => { console.error(e); process.exit(1) })

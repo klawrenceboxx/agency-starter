@@ -112,7 +112,7 @@ export const HOSTING_POSTS: Post[] = [
           "Some hosting plans include email at your own domain. If yours doesn't, Web Hosting Canada sells up to 10 addresses from $5.49 a month, with a regular price of $7.49.",
         p: [
           `Check what your plan gives you before you pay twice. [Web Hosting Canada's](${WHC}) Go plan includes one email account. [Hostinger's](${HOSTINGER}) plans include mailboxes, but only free for the first year. Web Hosting Canada also sells [email on its own](${WHC_EMAIL}).`,
-          "An address like hello@yourbusiness.ca looks more trustworthy on a quote than a free one. It's one of the cheapest upgrades a small business can make.",
+          "An address that ends in your own website name looks more trustworthy on a quote than a free one. It's one of the cheapest upgrades a small business can make.",
         ],
       },
       {

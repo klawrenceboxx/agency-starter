@@ -11,6 +11,7 @@ const KIND: Record<string, string> = {
   'wix-vs-squarespace-vs-shopify-vs-wordpress': 'Comparison',
   'how-to-get-google-reviews': 'Reviews',
   'klaviyo-pricing': 'Pricing',
+  'website-hosting-cost-canada': 'Pricing',
   'klaviyo-vs-mailchimp': 'Comparison',
   'klaviyo-vs-omnisend': 'Comparison',
 }

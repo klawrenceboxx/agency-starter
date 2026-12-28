@@ -23,6 +23,8 @@ export type Post = {
   published: string
   updated: string
   mainTable: Table
+  /** One line shown in a free-audit box partway down the post. */
+  midCta?: string
   sections: Block[]
   field: Block
   faq: Faq[]
@@ -42,31 +44,60 @@ const BASE_POSTS: Post[] = [
     // cluster: "how much does a website cost" (260, KD 43), "website design cost" (210, KD 23), "web design cost" (110, KD 44),
     // "shopify website cost" (70, KD 48), "how long does it take to build a website" (30), "small business website cost" (20),
     // "website redesign cost" (20)
+    // Dec 28 2026 pass: 377 views, position 23.1, 0 clicks. Idea Marketing updated its figures, so every price here was re-read
+    // at the source on Dec 28 2026. Added a table by site size, yearly cost, tax and city questions.
     slug: 'how-much-does-a-website-cost-in-canada',
-    metaTitle: 'How Much Does a Website Cost in Canada? (2026 Prices)',
+    metaTitle: 'How Much Does a Website Cost in Canada? 2027 Price Guide',
     metaDescription:
-      'How much a website costs in Canada in 2026: build prices for builders, freelancers and agencies, monthly costs, and how to avoid a site that does not sell.',
+      'A 5-page website in Canada costs $1,000 to $2,500 with a freelancer or $3,500 to $7,000 with a small agency. See prices by size, monthly costs and extras.',
     h1: 'How much does a website cost in Canada?',
     quickAnswer:
-      'Most small business websites in Canada cost $1,000 to $10,000 to build with a freelancer or small agency. Running one costs about $10 to $150 a month for hosting, a domain and upkeep. A do-it-yourself builder can cost under $500 a year. Online stores usually start around $2,000 and can pass $30,000.',
+      'A 5-page small business website in Canada costs about $1,000 to $2,500 with a freelancer and $3,500 to $7,000 with a small agency. A do-it-yourself builder costs about $170 to $340 a year. Online stores start around $2,000. Hosting and a domain then run from about $4 to $87 a month.',
     proofLine:
-      "I'm Kaleel Lawrence-Boxx. I build websites and Shopify stores for small businesses from Vaughan, and every project starts with a free audit and a written quote. Below is how pricing really works, using 2026 Canadian price data and what I find when I review local business sites.",
+      "I'm Kaleel Lawrence-Boxx. I build websites and Shopify stores for small businesses from Vaughan, and every project starts with a free audit and a written quote. Every price below was checked at its source in December 2026.",
     published: '2026-10-12',
-    updated: '2026-10-25',
+    updated: '2026-12-28',
     mainTable: {
-      caption: 'What a website costs to build in Canada (2026, CAD)',
+      caption: 'What a website costs to build in Canada (CAD)',
       head: ['Option', 'Build cost', 'Best for'],
       rows: [
         ['Website builder (Wix, Squarespace, GoDaddy)', 'About $170 to $340 a year in plan fees', 'Testing an idea on a small budget'],
-        ['Freelancer, 5-page site', '$500 to $2,500', 'A simple service business'],
-        ['Freelancer, small business site', '$1,000 to $5,000+', 'A service business that needs more pages'],
-        ['Small agency, small business site', '$3,500 to $20,000+', 'More pages and more custom work'],
+        ['Landing page (one page)', '$200 to $1,500', 'One offer or one ad campaign'],
+        ['Freelancer, 5 pages', '$1,000 to $2,500', 'A simple service business'],
+        ['Small agency, 5 pages', '$3,500 to $7,000', 'A business that wants more help with words and design'],
         ['Online store', '$2,000 to $30,000+', 'Selling products online'],
-        ['Large agency or custom build', '$20,000 to $100,000+', 'Big sites with custom features'],
+        ['Large agency', 'From about $20,000', 'Big sites with custom features'],
       ],
-      note: `Ranges from [Idea Marketing's 2026 Canadian web design pricing guide](${IDEA}) and [GoDaddy Canada's 2026 website cost guide](${GODADDY}). All prices in Canadian dollars.`,
+      note: `Ranges from [Idea Marketing's Canadian web design pricing guide](${IDEA}) and [GoDaddy Canada's website cost guide](${GODADDY}), checked December 2026. All prices in Canadian dollars, before tax.`,
     },
+    midCta: "Before you pay for a new website, find out if you need one. I'll check your current site for free and tell you what's costing you customers.",
     sections: [
+      {
+        h: 'How much does a website cost by size?',
+        answer:
+          'Size is the biggest price driver. A 5-page site costs $1,000 to $7,000 with a freelancer or small agency. A 20-page site costs $1,500 to $30,000. The same site costs far more at a large agency.',
+        table: {
+          caption: 'Website cost in Canada by size and who builds it (CAD)',
+          head: ['Site', 'Freelancer', 'Small agency', 'Large agency'],
+          rows: [
+            ['5 pages', '$1,000 to $2,500', '$3,500 to $7,000', 'From about $20,000'],
+            ['20 pages', '$1,500 to $8,000', '$7,000 to $30,000', '$25,000 to $150,000+'],
+            ['Online store', '$2,000 to $8,000+', '$5,000 to $30,000+', '$30,000 to $150,000+'],
+            ['Hourly rate', '$40 to $100', '$75 to $200', '$100 to $300+'],
+            ['Time to build', '1 to 3 months', '1 to 6 months', '3 to 12 months'],
+          ],
+          note: `Source: [Idea Marketing](${IDEA}), checked December 2026.`,
+        },
+      },
+      {
+        h: 'How much does a small business website cost?',
+        answer:
+          'Most small businesses need about five pages, which costs $1,000 to $2,500 with a freelancer and $3,500 to $7,000 with a small agency in Canada.',
+        p: [
+          "Five pages is the usual start: home, services, about, contact, and one more. Most service businesses don't need more than that on day one. What they need is for those five pages to do one job well: get a visitor to call, book or ask for a quote.",
+          "Be careful with quotes far below this range. They usually mean a template with your logo dropped in. That's fine for some businesses, but ask exactly what's included before you compare prices.",
+        ],
+      },
       {
         h: 'What makes a website cost more?',
         answer:
@@ -83,22 +114,35 @@ const BASE_POSTS: Post[] = [
         ],
       },
       {
-        h: 'How much does a small business website cost?',
+        h: 'What does a website cost per month and per year?',
         answer:
-          "A five-page small business website costs about $500 to $2,500 with a freelancer and $2,500 to $7,000 with a small agency in Canada, based on Idea Marketing's 2026 price guide. Bigger service sites with 15 to 20 pages cost more.",
-        p: [
-          "Five pages is the usual start: home, services, about, contact, and one more. Most service businesses don't need more than that on day one. What they need is for those five pages to do one job well: get a visitor to call, book or ask for a quote.",
-          "Be careful with quotes far below this range. They usually mean a template with your logo dropped in. That's fine for some businesses, but ask exactly what's included before you compare prices.",
+          'Hosting and a domain name cost about $46 to $1,040 a year in Canada, which is roughly $4 to $87 a month. Most small sites sit near the low end. Paid maintenance, email tools and apps cost extra if you need them.',
+        table: {
+          caption: 'Ongoing website costs in Canada (CAD)',
+          head: ['Cost', 'Typical price', 'Do you need it?'],
+          rows: [
+            ['Hosting', '$3 to $80 a month', 'Yes, but builders include it'],
+            ['Domain name renewal', '$10 to $80 a year', 'Yes'],
+            ['Security certificate (SSL)', '$10 to $100+ a year, often free with hosting', 'Yes, but look for the free one'],
+            ['Maintenance from a small agency', '$50 to $600 a month', 'Only if nobody else will do updates'],
+            ['Email marketing tool', '$20 to $300 a month', 'Only once you have a list'],
+            ['Plugins and apps', '$100 to $1,000 a year', 'Only what you use'],
+          ],
+          note: `Source: [Idea Marketing](${IDEA}), checked December 2026.`,
+        },
+        after: [
+          "On a builder like Wix or Squarespace, hosting is part of the plan. On Shopify, it's part of the Shopify plan.",
+          'Using Klaviyo for email? I broke down [what Klaviyo costs in Canada](/blog/klaviyo-pricing) at every list size.',
         ],
       },
       {
         h: 'How much does a Shopify website cost?',
         answer:
-          "A Shopify store built by a freelancer usually costs $2,000 to $8,000 in Canada, and $5,000 to $30,000 or more with a small agency, per Idea Marketing's 2026 guide. On top of the build, you pay Shopify a monthly plan fee, card processing fees, and the cost of any paid apps.",
+          "A Shopify store built by a freelancer usually costs $2,000 to $8,000 in Canada, and $5,000 to $30,000 or more with a small agency, going by Idea Marketing's online store prices. On top of the build, you pay Shopify a monthly plan fee, card processing fees, and the cost of any paid apps.",
         p: [
           "Shopify sets its own plan prices, and they change. Check [Shopify's Canadian pricing page](https://www.shopify.com/ca/pricing) for today's numbers instead of trusting any blog post, including this one.",
           'The build price grows with the number of products, product options like size and colour, and custom features. A store with 20 products and simple shipping is a very different job from one with 500 products and several warehouses.',
-          'One cost store owners forget: getting shoppers to come back. An abandoned cart email can win back people who left without buying. I set those up as part of my [email follow-up service](/services/email-marketing-automation).',
+          'One cost store owners forget: getting shoppers to come back. An [abandoned cart email](/blog/abandoned-cart-emails) can win back people who left without buying. I set those up as part of my [email follow-up service](/services/email-marketing-automation).',
         ],
       },
       {
@@ -111,28 +155,9 @@ const BASE_POSTS: Post[] = [
         ],
       },
       {
-        h: 'What does a website cost every month?',
-        answer:
-          'Expect to pay about $10 to $150 a month to run a small business website in Canada. That covers hosting, your domain name and a security certificate. Paid maintenance, email tools and apps cost extra if you need them.',
-        table: {
-          caption: 'Ongoing website costs in Canada (2026, CAD)',
-          head: ['Cost', 'Typical price'],
-          rows: [
-            ['Hosting', '$2 to $150 a month'],
-            ['Domain name renewal', '$10 to $25 a year'],
-            ['Security certificate (SSL)', '$0 to $250 a year, often free with hosting'],
-            ['Maintenance from a small agency', '$50 to $600 a month'],
-            ['Email marketing tool', '$20 to $300 a month'],
-            ['Plugins and apps', '$100 to $1,000 a year'],
-          ],
-          note: `Source: [Idea Marketing, 2026](${IDEA}).`,
-        },
-        after: ["On a builder like Wix or Squarespace, hosting is part of the plan. On Shopify, it's part of the Shopify plan."],
-      },
-      {
         h: 'How long does it take to build a website?',
         answer:
-          "A small business website takes about 1 to 3 months with a freelancer and 1 to 6 months with a small agency, according to Idea Marketing's 2026 guide. My standard build takes five weeks from kickoff to launch.",
+          "A small business website takes about 1 to 3 months with a freelancer and 1 to 6 months with a small agency, according to Idea Marketing's guide. My standard build takes five weeks from kickoff to launch.",
         items: [
           'Week 1: access, measuring where you are now, and kickoff',
           'Weeks 2 and 3: design and build',
@@ -147,7 +172,7 @@ const BASE_POSTS: Post[] = [
           "A cheap website is worth it only if it brings in customers. The real cost of a website isn't the build price. It's the leads you lose every month when visitors land on your site and leave without calling, booking or buying.",
         p: [
           "Here's some simple math with made-up but realistic numbers. Say you spend $500 a month on ads and send 300 people to your site. If 1 in 100 reaches out, that's 3 leads. If a better page gets 3 in 100 to reach out, that's 9 leads from the same $500.",
-          "Same ad spend. Three times the leads. That gap is what a website is really worth, and it's why I plan every site around one goal before any design starts. You can see how that works on my [Vaughan web design page](/services/web-design-vaughan).",
+          "Same ad spend. Three times the leads. That gap is what a website is really worth, and it's why I plan every site around one goal before any design starts. You can see how that works on my [Vaughan web design page](/services/web-design-vaughan), or put your own numbers in the [missed-lead calculator](/tools/missed-lead-calculator).",
         ],
       },
       {
@@ -158,6 +183,7 @@ const BASE_POSTS: Post[] = [
           'What is the one action this site should get visitors to take?',
           'Who writes the words, and who supplies the photos?',
           'What costs extra after launch: hosting, updates, apps?',
+          'Does the price include HST?',
           'How long will it take, and what do you need from me?',
           "What happens if I'm not happy after launch?",
         ],
@@ -178,11 +204,23 @@ const BASE_POSTS: Post[] = [
     faq: [
       {
         q: 'How much does a 5-page website cost in Canada?',
-        a: "A 5-page website costs about $500 to $2,500 with a freelancer, $2,500 to $7,000 with a small agency, and $7,000 to $15,000 with a large agency in Canada, based on Idea Marketing's 2026 pricing guide.",
+        a: `A 5-page website costs about $1,000 to $2,500 with a freelancer, $3,500 to $7,000 with a small agency, and from about $20,000 with a large agency in Canada, per [Idea Marketing's guide](${IDEA}).`,
       },
       {
-        q: 'How much does a website cost per month?',
-        a: 'Most small business websites cost about $10 to $150 a month to run. That covers hosting, the domain name and security. Maintenance plans, email tools and paid apps cost extra.',
+        q: 'How much does a professional website cost?',
+        a: 'For a small business, $1,000 to $7,000 is the usual range for a 5-page site built by a freelancer or small agency. "Professional" should mean it works well on a phone, loads fast, and makes it easy to call, book or buy. Ask to see live sites that do.',
+      },
+      {
+        q: 'How much does a website cost per month in Canada?',
+        a: 'Hosting and a domain come to roughly $4 to $87 a month. A website builder plan is about $14 to $28 a month. Maintenance plans, email tools and paid apps cost extra.',
+      },
+      {
+        q: 'How much does a website cost in Toronto or Vancouver?',
+        a: `Use the same Canadian ranges. [Idea Marketing](${IDEA}) says there is no reliable data showing that prices differ by city, and most web work is done online anyway. Who you hire changes the price far more than where they are.`,
+      },
+      {
+        q: 'Do I pay tax on a website in Ontario?',
+        a: 'Usually, yes. HST in Ontario is 13%, so a $3,500 website becomes $3,955. Ask if the quote includes it. If your business is registered for HST, ask your accountant about claiming it back.',
       },
       {
         q: 'Can I build a website for free?',
@@ -190,7 +228,7 @@ const BASE_POSTS: Post[] = [
       },
       {
         q: 'Is it cheaper to hire a freelancer or an agency?',
-        a: "A freelancer is usually cheaper. Idea Marketing's 2026 guide lists $40 to $100 an hour for Canadian freelancers and $75 to $200 an hour for small agencies. Agencies can take on bigger projects with more people.",
+        a: `A freelancer is usually cheaper. [Idea Marketing](${IDEA}) lists $40 to $100 an hour for Canadian freelancers and $75 to $200 an hour for small agencies. Agencies can take on bigger projects with more people.`,
       },
       {
         q: 'Does the price of a website include SEO?',
@@ -205,53 +243,104 @@ const BASE_POSTS: Post[] = [
     // cluster: "seo pricing" (260, KD 47), "how much does seo cost" (170, KD 47), "is seo worth it" (140, KD 25),
     // "local seo cost" (90, KD 26), "local seo pricing" (90, KD 26), "seo packages canada" (70, KD 18),
     // "how long does seo take" (30), "is seo worth it for small business" (30)
+    // Dec 28 2026 pass: Search Console showed 664 views, position 23.8, 0 clicks. Added price-by-provider table, local cost,
+    // cost factors, budget steps and city questions. Every price below was opened at its source on Dec 28 2026.
     slug: 'how-much-does-seo-cost-in-canada',
-    metaTitle: 'SEO Cost in Canada: 2026 Prices for Small Businesses',
+    metaTitle: 'How Much Does SEO Cost in Canada? 2027 Pricing Guide',
     metaDescription:
-      'SEO cost in Canada for 2026: monthly retainers, hourly rates, project fees and local SEO pricing, plus what you should get for the money and the red flags.',
+      'SEO in Canada costs $500 to $5,000 a month. See prices for freelancers, local agencies and Toronto firms, what each gets you, and how to set your budget.',
     h1: 'How much does SEO cost in Canada?',
     quickAnswer:
-      "SEO in Canada usually costs $500 to $5,000 a month on a retainer, $70 to $180 an hour, or $175 to $5,000 or more per project. In Ahrefs' survey of SEO providers, 79% of those in the U.S. and Canada charged at least US$1,001 a month. Local SEO for one small business is usually at the lower end.",
+      'SEO in Canada usually costs $500 to $5,000 a month. A freelancer often charges $300 to $1,500 a month, and a Toronto agency $1,500 to $5,000 or more. You can also pay $70 to $180 an hour, or a set price for one job. Local SEO for one small business sits near the lower end.',
     proofLine:
-      'I run Boxx Automations in Vaughan, where I set up local search for small businesses as part of my website work. Before I recommend any SEO, I measure what people in the area actually search for. Those numbers are in this post too.',
+      "I run Boxx Automations in Vaughan, where I set up local search for small businesses as part of my website work. Every price on this page was checked at its source in December 2026, and I added what people near me actually search for.",
     published: '2026-10-25',
-    updated: '2026-10-25',
+    updated: '2026-12-28',
     mainTable: {
-      caption: 'SEO pricing in Canada by pricing model (2026)',
-      head: ['Pricing model', 'Typical cost', 'What you usually get'],
+      caption: 'What SEO costs per month in Canada, by who you hire',
+      head: ['Who you hire', 'Typical monthly cost', 'Good fit if'],
       rows: [
-        ['Monthly retainer', '$500 to $5,000+ a month', 'Ongoing work: fixes, content, links and reports'],
-        ['Hourly', '$70 to $180 an hour', 'Advice or one-off tasks, billed by time'],
-        ['Project', '$175 to $5,000+', 'A set job, like an audit or a site move'],
-        ['Performance-based', '5% to 20% of new revenue', 'A fee tied to results above a starting point'],
+        ['Do it yourself', '$0, plus your time', 'You serve one town and have a few hours a week'],
+        ['Freelancer', '$300 to $1,500', 'You need the basics done well'],
+        ['Small-town or local agency', '$750 to $2,500', 'You want steady work in one city or region'],
+        ['Toronto agency', '$1,500 to $5,000+', 'You compete with many businesses for the same searches'],
+        ['Tough fields (law, finance, insurance)', '$5,000 to $10,000+', 'Every business around you is paying for SEO too'],
       ],
-      note: `Canadian ranges from [Storyteller Media's SEO cost guide](${STORYTELLER}). Survey figures in this post are from [Ahrefs' poll of 439 SEO providers](${AHREFS}), in U.S. dollars.`,
+      note: 'Ranges combine [Georgian Bay SEO](https://georgianbayseo.ca/blog/how-much-does-local-seo-cost-ontario/), [Idea Marketing](https://ideamarketing.ca/how-much-does-a-website-cost-in-canada/) and [SEO Team Toronto](https://www.seoteamtoronto.ca/blog/how-much-does-seo-cost-canada), checked December 2026. Your quote will depend on the work involved.',
     },
+    midCta: "Not sure SEO is where your money should go? I'll look at your site for free and tell you what to fix first.",
     sections: [
+      {
+        h: 'How do SEO companies charge?',
+        answer:
+          'Most charge a monthly fee, called a retainer. Some charge by the hour or a set price for one project. A few take a share of new sales. A monthly fee suits ongoing work. A project price suits a job with a clear end, like an audit.',
+        table: {
+          caption: 'SEO pricing models in Canada',
+          head: ['Pricing model', 'Typical cost', 'What you usually get'],
+          rows: [
+            ['Monthly retainer', '$500 to $5,000+ a month', 'Ongoing fixes, content, links and reports'],
+            ['Hourly', '$70 to $180 an hour', 'Advice or one-off tasks, billed by time'],
+            ['Project', '$175 to $5,000+', 'A set job, like an audit or a site move'],
+            ['Performance-based', '5% to 20% of new revenue', 'A fee tied to results above a starting point'],
+          ],
+          note: `Canadian ranges from [Storyteller Media's SEO cost guide](${STORYTELLER}). For a full SEO audit alone, [SEO Team Toronto](https://www.seoteamtoronto.ca/blog/how-much-does-seo-cost-canada) lists $1,500 to $5,000 or more.`,
+        },
+      },
       {
         h: 'How much does SEO cost per month?',
         answer:
           "Most monthly SEO retainers in Canada cost $500 to $5,000. In Ahrefs' survey, the single most common retainer was US$501 to $1,000 a month, charged by 20.4% of providers. But among U.S. and Canadian providers, 79.1% charged at least US$1,001 a month.",
         p: [
           'Why such a wide range? A retainer pays for time. A plumber serving one town needs far fewer hours than an online store competing across Canada. The more keywords, pages and competitors involved, the more hours the job takes.',
-          `Experience matters too. [Ahrefs](${AHREFS}) found that providers with more than two years in business charged an average of US$2,023 a month, about 33% more than newer ones.`,
+          `Experience matters too. [Ahrefs](${AHREFS}) asked 439 SEO providers and found that those with more than two years in business charged an average of US$2,023 a month, about 33% more than newer ones.`,
         ],
       },
       {
-        h: 'How much does local SEO cost?',
+        h: 'How much does local SEO cost for a small business?',
         answer:
-          'Local SEO usually sits at the lower end of SEO pricing, because the job is smaller: one area, fewer keywords and fewer competitors. A lot of local SEO is setup work you do once, not something that needs a big fee every month.',
-        p: ['Here is what good local SEO setup covers:'],
+          'Local SEO for a small business usually costs $300 to $2,500 a month in Canada. A freelancer sits at the low end and an agency at the high end. The job is smaller than national SEO: one area, fewer keywords and fewer competitors.',
+        p: [
+          'In Ontario, [Georgian Bay SEO](https://georgianbayseo.ca/blog/how-much-does-local-seo-cost-ontario/) lists $300 to $800 a month for freelancers and $750 to $1,500 for small-town agencies. [SEO Team Toronto](https://www.seoteamtoronto.ca/blog/how-much-does-seo-cost-canada) lists $500 to $2,500 a month for local campaigns.',
+          'Here is what good local SEO setup covers:',
+        ],
         items: [
           'A complete, verified Google Business Profile with the right categories and services',
           'Your business name, address and phone written the same way everywhere',
           'Listings on Apple Maps, Bing, Yelp, Yellow Pages Canada and your local chamber of commerce',
           'One clear page on your website for each service you sell',
-          'A simple, honest way to ask happy customers for reviews',
+          'A simple, honest way to [ask happy customers for reviews](/blog/how-to-get-google-reviews)',
         ],
         after: [
           "Most of that is done once. If someone charges a monthly fee to keep doing setup that's already finished, ask what changes each month.",
           'I set up these local search basics as part of my website work. You can see what is included on my [SEO services page](/services/seo-vaughan).',
+        ],
+      },
+      {
+        h: 'What affects the cost of SEO?',
+        answer:
+          'Six things move the price: how many businesses compete for the same searches, how big an area you serve, the shape your website is in, how much writing you need, how many links you need, and how experienced the person doing it is.',
+        items: [
+          '**Competition.** A lawyer in Toronto pays more than a dog groomer in Orillia. More rivals means more work.',
+          '**Area.** One town is cheaper than all of Ontario, and Ontario is cheaper than all of Canada.',
+          '**Your website.** A slow or broken site needs repairs before anything else can work.',
+          '**Content.** Each new page or article takes hours to research and write.',
+          '**Links.** Getting other trusted sites to link to you takes time and real outreach.',
+          '**Experience.** People with a track record charge more, and often waste less of your money.',
+        ],
+      },
+      {
+        h: 'How much should you budget for SEO?',
+        answer:
+          'Start with what one new customer is worth to you, then work backward. If a customer brings in $1,000 and SEO costs $750 a month, you need about one extra customer a month to cover it. If that sounds unlikely, start smaller.',
+        ordered: true,
+        items: [
+          '**Fix the free things first.** Fill in your Google Business Profile and ask for reviews.',
+          '**Check that people search for you.** No searches means no customers from search.',
+          '**Fix the page they land on.** More visitors to a confusing page just means more people leaving.',
+          '**Then pick a monthly amount you can keep up for six months or more.** Stopping after two is money wasted.',
+        ],
+        after: [
+          'As a guide, [SEO Team Toronto](https://www.seoteamtoronto.ca/blog/how-much-does-seo-cost-canada) suggests $750 to $2,000 a month for a local business with modest competition, and $2,000 to $5,000 for a regional or national one. It also warns that about $300 a month cannot pay for much technical work.',
         ],
       },
       {
@@ -321,6 +410,7 @@ const BASE_POSTS: Post[] = [
           ['email marketing vaughan', '40'],
           ['shopify developer vaughan', '0'],
         ],
+        note: 'Looking for help here? See what my [SEO work in Vaughan](/services/seo-vaughan) covers.',
       },
       after: [
         "Two lessons. First, local numbers are small, and that's normal. Fifty people a month searching for exactly what you sell, close to you, can be worth more than thousands searching across the country.",
@@ -329,12 +419,24 @@ const BASE_POSTS: Post[] = [
     },
     faq: [
       {
-        q: 'How much does SEO cost per month in Canada?',
-        a: 'Most Canadian SEO retainers cost $500 to $5,000 a month. The price depends on how many keywords, pages and competitors are involved, and how experienced the provider is.',
+        q: 'How much does SEO cost in Toronto?',
+        a: 'Toronto SEO agencies usually charge $1,500 to $5,000 or more a month, per [Georgian Bay SEO](https://georgianbayseo.ca/blog/how-much-does-local-seo-cost-ontario/). Freelancers across Ontario charge less, at about $300 to $800 a month. Toronto costs more because more businesses compete for the same searches.',
       },
       {
-        q: 'How much does local SEO cost?',
-        a: 'Local SEO usually costs less than national SEO because it covers one area and fewer keywords. Much of it is one-time setup, like your Google Business Profile, listings and service pages.',
+        q: 'How much does SEO cost in Ottawa, London or a smaller Ontario city?',
+        a: 'There is no solid price list for each city that I know of, so use the Ontario ranges: about $300 to $800 a month for a freelancer and $750 to $1,500 for a small-town agency. The number of businesses you compete with matters more than the city name.',
+      },
+      {
+        q: 'How much does SEO cost in Vaughan and the GTA?',
+        a: 'Expect the same range as the rest of Ontario: a few hundred dollars a month for a freelancer, and $1,500 or more for a Toronto agency. My own [SEO setup in Vaughan](/services/seo-vaughan) comes with website work, so ask for a written quote for your site.',
+      },
+      {
+        q: 'What is a fair hourly rate for SEO?',
+        a: `In Canada, about $70 to $180 an hour, per [Storyteller Media](${STORYTELLER}). In [Ahrefs' survey](${AHREFS}), about two thirds of U.S. and Canadian providers who bill hourly charged US$75 to $200.`,
+      },
+      {
+        q: 'Is SEO cheaper in Canada than in the U.S.?',
+        a: 'Usually, yes. [SEO Team Toronto](https://www.seoteamtoronto.ca/blog/how-much-does-seo-cost-canada) puts Canadian prices about 10% to 25% below American ones.',
       },
       {
         q: 'Is SEO a one-time cost?',
@@ -345,8 +447,8 @@ const BASE_POSTS: Post[] = [
         a: 'Yes, for the basics. You can complete your Google Business Profile, ask customers for reviews, and write one clear page for each service. Paid help makes more sense for technical problems and competitive keywords.',
       },
       {
-        q: 'How long does SEO take?',
-        a: 'Google has said SEO usually takes four months to a year to show results. Local results from a complete Google Business Profile can come sooner.',
+        q: 'What should I ask an SEO company before I pay?',
+        a: 'Ask what they will do each month, who does the work, which searches they will aim for and how many people make those searches, how they will measure leads and not just rankings, and what you keep if you leave.',
       },
     ],
     bridge: `Want to know if SEO is worth it for your business? Start with a [free website audit](${AUDIT}). I'll show you how your site performs today and what I'd fix first, before you pay for any ongoing work.`,
@@ -357,28 +459,44 @@ const BASE_POSTS: Post[] = [
     // cluster: "web designer near me" (720, KD 30), "web designer vs web developer" (50, KD 0),
     // "questions to ask a web designer" (20, KD 0), "how to hire a web designer" (20), "how to find a web designer" (20)
     slug: 'how-to-choose-a-web-designer',
-    metaTitle: 'How to Choose a Web Designer: 10 Questions to Ask First',
+    metaTitle: 'How to Choose a Web Designer: 7 Steps and 10 Questions',
     metaDescription:
-      'How to choose a web designer for your small business: 10 questions to ask, red flags to avoid, and how to compare quotes. From a Vaughan designer.',
-    h1: 'How to choose a web designer',
+      'Choosing a web designer or developer? Follow 7 steps, ask 10 questions, and use the scorecard to compare quotes side by side. By a Vaughan web designer.',
+    h1: 'How to choose a web designer for your small business',
     quickAnswer:
-      "To choose a web designer, look past the portfolio and ask what the site will do for your business. Test that their live sites work, ask who writes the words, get the full cost in writing including hosting and updates, and ask what happens if you're not happy. Pick the one with clear answers.",
+      "To choose a web designer, decide what your site must do, set a budget, and shortlist three designers. Open their live sites on your phone, ask who writes the words, get the full cost in writing, and make sure you own the domain and logins. Pick the one with clear answers.",
     proofLine:
       "I'm a web designer in Vaughan, so read this knowing that. I've also reviewed local business websites against a 20-point conversion check, and the mistakes I found show exactly what to ask before you hire anyone, including me.",
     published: '2026-10-25',
-    updated: '2026-10-25',
+    updated: '2026-12-28',
     mainTable: {
-      caption: 'Do it yourself, freelancer or agency? (Canada, 2026, CAD)',
+      caption: 'Do it yourself, freelancer or agency? (Canada, CAD)',
       head: ['Option', 'Typical cost', 'Good fit if'],
       rows: [
         ['Website builder (do it yourself)', 'About $170 to $340 a year', 'You have more time than money'],
-        ['Freelancer', '$40 to $100 an hour; $1,000 to $5,000+ for a small business site', 'You want one person doing the work'],
-        ['Small agency', '$75 to $200 an hour; $3,500 to $20,000+', 'You need a team or a bigger build'],
-        ['Large agency', '$100 to $300+ an hour; $20,000 to $100,000+', 'You need a large custom site'],
+        ['Freelancer', '$40 to $100 an hour; $1,000 to $2,500 for 5 pages', 'You want one person doing the work'],
+        ['Small agency', '$75 to $200 an hour; $3,500 to $7,000 for 5 pages', 'You need a team or a bigger build'],
+        ['Large agency', '$100 to $300+ an hour; from about $20,000', 'You need a large custom site'],
       ],
-      note: `Sources: [Idea Marketing, 2026](${IDEA}) and [GoDaddy Canada, 2026](${GODADDY}). Full breakdown in [how much a website costs in Canada](/blog/how-much-does-a-website-cost-in-canada).`,
+      note: `Sources: [Idea Marketing](${IDEA}) and [GoDaddy Canada](${GODADDY}), checked December 2026. Full breakdown in [how much a website costs in Canada](/blog/how-much-does-a-website-cost-in-canada).`,
     },
+    midCta: "Know what's wrong with your current site before you brief a designer. I'll check it for free, and you can take the results to anyone.",
     sections: [
+      {
+        h: 'How do you choose a web designer, step by step?',
+        answer:
+          'Work through seven steps: pick the goal, set a budget, choose who to hire, shortlist three, test their live sites, ask the same questions, and compare quotes in writing. It takes about a week, and most of that is waiting for replies.',
+        ordered: true,
+        items: [
+          '**Pick one goal.** Calls, bookings, quote requests or sales. If you want all four, pick the one that pays the bills.',
+          '**Set a budget range.** Use the table above, and keep some back for costs after launch.',
+          '**Decide who to hire.** One person, a small team, or a builder you run yourself.',
+          '**Shortlist three designers.** Ask other owners first, then look at Google reviews.',
+          '**Open their live sites on your phone.** Press every button. Send a test message.',
+          '**Ask each one the same 10 questions.** They are further down this page.',
+          '**Compare the quotes with a scorecard.** Then pick the clearest answers, not the lowest price.',
+        ],
+      },
       {
         h: 'What should you look for in a web designer?',
         answer:
@@ -410,9 +528,9 @@ const BASE_POSTS: Post[] = [
         ],
       },
       {
-        h: 'Web designer vs web developer: what is the difference?',
+        h: 'Should you hire a web designer or a web developer?',
         answer:
-          'A web designer plans how a site looks and works for visitors: the layout, the words on the page, the buttons and the flow. A web developer writes the code that makes it run. Many small business sites are built by one person who does both, which is often simpler and cheaper.',
+          'For a small business site, hire someone who can do both. A web designer plans how a site looks and works for visitors: the layout, the words on the page, the buttons and the flow. A web developer writes the code that makes it run. Many small business sites are built by one person who does both, which is often simpler and cheaper.',
         p: [
           "For a five-page service site, you rarely need separate people. For an online store with custom features, or a site that connects to other systems, a developer's skills matter more.",
           'Either way, ask which parts they do themselves and which parts they hand off to someone else.',
@@ -454,7 +572,33 @@ const BASE_POSTS: Post[] = [
           'Hosting, domain and maintenance costs after launch',
           'What happens if you are not happy',
         ],
+        table: {
+          caption: 'Web designer scorecard: give each one 0, 1 or 2 points per row',
+          head: ['Check', '0 points', '2 points'],
+          rows: [
+            ['Live sites', 'Only screenshots', 'Three sites that work on your phone'],
+            ['Questions they ask', 'Colours and fonts', 'Your customers and your goal'],
+            ['Price', 'A number in an email', 'A written list of what is and is not included'],
+            ['Ownership', 'Not mentioned', 'You own the site, domain and logins'],
+            ['After launch', 'You are on your own', 'Clear costs and who to call'],
+            ['If you are not happy', 'Vague', 'A written promise'],
+          ],
+          note: 'A tie? Go with the one who replied faster and more clearly. That is how the project will feel.',
+        },
         after: ['For typical prices, read [how much a website costs in Canada](/blog/how-much-does-a-website-cost-in-canada).'],
+      },
+      {
+        h: 'What should be in a web design contract?',
+        answer:
+          'A web design contract should say what you get, what it costs, when it will be done, who owns it, and how either side can end it. If any of those five is missing, ask for it before you pay a deposit.',
+        items: [
+          '**What you get:** the number of pages, who writes the words, and how many rounds of changes',
+          '**What it costs:** the total with tax, when each payment is due, and what counts as extra',
+          '**When:** a start date, a launch date, and what they need from you to hit it',
+          '**Who owns it:** the design, the words, the domain and every login should be yours once you have paid',
+          '**How it ends:** what you pay and what you keep if either side stops early',
+        ],
+        after: ['This is general information, not legal advice. For a big project, have a lawyer read it.'],
       },
     ],
     field: {
@@ -469,7 +613,7 @@ const BASE_POSTS: Post[] = [
     faq: [
       {
         q: 'How much does it cost to hire a web designer in Canada?',
-        a: "Canadian freelance web designers charge about $40 to $100 an hour, and small agencies about $75 to $200 an hour, per Idea Marketing's 2026 guide. A small business site usually costs $1,000 to $5,000 or more with a freelancer.",
+        a: "Canadian freelance web designers charge about $40 to $100 an hour, and small agencies about $75 to $200 an hour, per Idea Marketing's guide. A 5-page site usually costs $1,000 to $2,500 with a freelancer and $3,500 to $7,000 with a small agency.",
       },
       {
         q: 'Should I hire a local web designer?',
@@ -478,6 +622,14 @@ const BASE_POSTS: Post[] = [
       {
         q: 'Should I own my website and domain?',
         a: "Yes. Your domain, hosting account and website logins should be in your name or your business's name. If a designer won't agree to that, look elsewhere.",
+      },
+      {
+        q: 'How do I choose a website developer?',
+        a: 'Use the same steps as for a designer, then ask one more thing: to see a live site with the feature you need, like booking or a store. Ask who fixes it if it breaks after launch, and how fast.',
+      },
+      {
+        q: 'How many web designers should I compare?',
+        a: 'Three is enough. With one you have nothing to compare, and with ten you will still be choosing next spring.',
       },
       {
         q: 'What is the difference between a web designer and a web developer?',

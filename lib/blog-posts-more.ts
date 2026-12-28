@@ -155,56 +155,48 @@ export const MORE_POSTS: Post[] = [
     // primary: "abandoned cart email" (50, KD 47)
     // cluster: "cart abandonment" (50, KD 0), "abandoned cart email examples" (30, KD 0), "abandoned cart emails" (30, KD 0),
     // "shopify abandoned cart email" (20), "abandoned cart recovery" (20)
+    // Dec 28 2026 pass: 1,063 views, position 69.8, 0 clicks. The subject line searches sit highest (positions 37 to 45),
+    // so subject lines now lead the title and get their own section.
     slug: 'abandoned-cart-emails',
-    metaTitle: 'Abandoned Cart Emails: How They Work, With 3 Examples',
+    metaTitle: 'Abandoned Cart Email Subject Lines and Examples to Copy',
     metaDescription:
-      'How abandoned cart emails work, when to send them, and 3 example emails you can copy. Plus why about 70% of carts are abandoned and what to fix first.',
-    h1: 'Abandoned cart emails: how they work, with examples',
+      '27 abandoned cart email subject lines and 3 full emails to copy, when to send each one, how to set them up in Shopify, and the CASL rules for Canada.',
+    h1: 'Abandoned cart emails: subject lines, examples and when to send them',
     quickAnswer:
-      "An abandoned cart email is an automatic reminder sent to a shopper who added items to their cart but didn't buy. A simple series is three emails: one within a few hours, one the next day, and a last one two or three days later. About 70% of online carts are abandoned, according to Baymard Institute.",
+      "An abandoned cart email reminds a shopper about items they left in their cart. Send three: one within a few hours, one the next day, and one two or three days later. The best subject lines are short, name what was left, and sound like a person, such as \"You left something in your cart\".",
     proofLine:
-      "I build abandoned cart emails and other automated flows for online stores, mostly in Klaviyo on Shopify. Here's how I'd set one up, with three example emails you can copy and make your own.",
+      "I build abandoned cart emails and other automated flows for online stores, mostly in Klaviyo on Shopify. Here's how I'd set one up, with subject lines and three full emails you can copy and make your own.",
     published: '2026-10-26',
-    updated: '2026-10-26',
+    updated: '2026-12-28',
     mainTable: {
       caption: 'A simple 3-email abandoned cart series',
-      head: ['Email', 'When to send', 'What it says'],
+      head: ['Email', 'When to send', 'What it says', 'Subject line to try'],
       rows: [
-        ['1. Reminder', '1 to 4 hours after they leave', 'You left something behind, with a photo and a link back to the cart'],
-        ['2. Help', 'About 24 hours later', 'Answers the doubt that stopped them: shipping, returns or sizing'],
-        ['3. Last nudge', '2 to 3 days later', 'A final reminder, plus an offer only if you choose to use one'],
+        ['1. Reminder', '1 to 4 hours after they leave', 'You left something behind, with a photo and a link back to the cart', 'You left something in your cart'],
+        ['2. Help', 'About 24 hours later', 'Answers the doubt that stopped them: shipping, returns or sizing', 'Any questions about your order?'],
+        ['3. Last nudge', '2 to 3 days later', 'A final reminder, plus an offer only if you choose to use one', 'Last reminder about your cart'],
       ],
       note: "Timing is a starting point. Test it against your own store's data.",
     },
+    midCta: "Emails can't fix a checkout that scares people off. I'll check yours for free and show you where shoppers leave.",
     sections: [
       {
-        h: 'Why do shoppers abandon their carts?',
+        h: 'What are the best abandoned cart email subject lines?',
         answer:
-          "The top reason is surprise costs. In Baymard Institute's research, 40% of shoppers who abandoned a cart said extra costs like shipping, tax or fees were too high. Slow delivery, not trusting the site with card details, and being forced to create an account came next.",
-        table: {
-          caption: 'Top reasons shoppers abandon carts',
-          head: ['Reason', 'Share of shoppers'],
-          rows: [
-            ['Extra costs too high (shipping, tax, fees)', '40%'],
-            ['Delivery too slow', '20%'],
-            ["Didn't trust the site with card details", '19%'],
-            ['Had to create an account', '18%'],
-            ['Checkout too long or complicated', '17%'],
-            ['Website errors or crashes', '17%'],
-          ],
-          note: `Source: [Baymard Institute cart abandonment research](${BAYMARD}), average of 50 studies. Excludes shoppers who were just browsing.`,
-        },
-        after: [
-          'Think of every abandoned cart as a shopping cart left in the middle of a parking lot. Somebody wanted that stuff enough to push it around. Then something got in the way, and they drove off. An abandoned cart email is you, politely, wheeling the cart back over to their car.',
+          'The best ones are short, clear and honest. Say what the shopper left, or answer the doubt that stopped them. Keep the main point in the first 40 to 50 characters, because phones cut off the rest. Here are 27 to copy, sorted by the job they do.',
+        items: [
+          '**Simple reminders:** "You left something in your cart" · "Your cart is still here" · "Still thinking it over?" · "We saved your cart"',
+          '**With the product name:** "Your {product} is waiting" · "{First name}, still want the {product}?" · "The {product} is still in your cart" · "Ready to finish your {product} order?"',
+          '**Helpful:** "Any questions about your order?" · "Not sure about your size?" · "Here\'s how returns work" · "Stuck at checkout? Reply and we\'ll help"',
+          '**Shipping and price:** "Your order ships free over $75" · "Here\'s your full total, shipping included" · "Order today, ships tomorrow" · "10% off the cart you left"',
+          '**Low stock (only if it is true):** "Only a few left in your size" · "Your {product} is almost sold out" · "We can hold your cart until tonight"',
+          '**Reviews:** "What buyers say about the {product}" · "See it on real people" · "Why people come back for this one"',
+          '**Funny:** "Your cart misses you. We\'re fine." · "Did the dog need out?" · "This cart won\'t push itself"',
+          '**Last email:** "Last reminder about your cart" · "We\'re about to empty your cart"',
         ],
-      },
-      {
-        h: 'Do abandoned cart emails actually work?',
-        answer:
-          "Yes, because they reach people who already showed they wanted to buy. A shopper who added items to a cart is far warmer than someone who never visited. The email doesn't have to convince them from scratch. It only has to remove whatever stopped them.",
-        p: [
-          'The catch: an email cannot fix a broken checkout. If surprise costs are the top reason people leave, and your shipping price only shows up on the last step, the email just sends them back to the same surprise. (Surprise! Still $19 shipping.)',
-          `That's why I look at the store first. A [free website audit](${AUDIT}) checks the checkout steps where shoppers bail, before you spend time on emails.`,
+        after: [
+          'Swap in your own numbers, and only send what is true. A fake "only 2 left" works once. Then people learn not to trust you.',
+          'Match the line to the email. A plain reminder goes first, a helpful one second, and a deadline or offer last. Then test two at a time and keep the one that brings back more orders, not just more opens.',
         ],
       },
       {
@@ -212,9 +204,9 @@ export const MORE_POSTS: Post[] = [
         answer:
           'These three examples follow the series above. Copy them, change the words so they sound like you, and add a photo of the product and a button back to the cart in each one.',
         items: [
-          '**Email 1. Subject: You left something good behind.** "Hey {first name}, your cart is still here, exactly how you left it. No pressure. If you got pulled away, it\'s one tap to pick up where you left off." Button: Back to my cart',
-          '**Email 2. Subject: Quick question about your order.** "Was anything unclear? Here\'s the short version: shipping is [your shipping], returns are [your policy], and if you\'re between sizes, [your sizing tip]. Reply to this email and a real person will answer." Button: Finish my order',
-          '**Email 3. Subject: Last call on your cart.** "We\'ll stop bugging you after this one, promise. Your items are still here, but we can\'t hold them forever. [Optional: here\'s 10% off if you finish today.]" Button: Complete my order',
+          '**Email 1. Subject: You left something in your cart.** "Hey {first name}, your cart is still here, exactly how you left it. No pressure. If you got pulled away, it\'s one tap to pick up where you left off." Button: Back to my cart',
+          '**Email 2. Subject: Any questions about your order?** "Was anything unclear? Here\'s the short version: shipping is [your shipping], returns are [your policy], and if you\'re between sizes, [your sizing tip]. Reply to this email and a real person will answer." Button: Finish my order',
+          '**Email 3. Subject: Last reminder about your cart.** "We\'ll stop bugging you after this one, promise. Your items are still here, but we can\'t hold them forever. [Optional: here\'s 10% off if you finish today.]" Button: Complete my order',
         ],
         after: [
           'Notice what is missing: guilt. No crying emoji. No "our hearts are broken." You\'re a store, not an ex.',
@@ -229,20 +221,61 @@ export const MORE_POSTS: Post[] = [
         ],
       },
       {
-        h: 'Should you offer a discount in an abandoned cart email?',
+        h: 'Do abandoned cart emails actually work?',
         answer:
-          'Not always. A discount can win back price-sensitive shoppers, but if every abandoned cart gets one, regular shoppers learn to leave carts on purpose. Try the series without a discount first, and add one only to the last email if your margins allow it.',
+          "Yes. They reach people who already showed they wanted to buy. Klaviyo's benchmark puts the average click rate for abandoned cart emails at about 6%, and at 11.3% for the top 10% of stores.",
         p: [
-          'Train your customers, or they will train you. Give a coupon to every abandoned cart and you will soon have a list full of professional cart-abandoners with a side hustle in coupons.',
+          'Those click rates come from [Shopify\'s guide to abandoned cart emails](https://www.shopify.com/blog/abandoned-cart-emails), which quotes Klaviyo\'s data.',
+          'The catch: an email cannot fix a broken checkout. If surprise costs are the top reason people leave, and your shipping price only shows up on the last step, the email just sends them back to the same surprise. (Surprise! Still $19 shipping.)',
+          `That's why I look at the store first. A [free website audit](${AUDIT}) checks the checkout steps where shoppers bail, before you spend time on emails.`,
+        ],
+      },
+      {
+        h: 'Why do shoppers abandon their carts?',
+        answer:
+          "The top reason is surprise costs. In Baymard Institute's research, 40% of shoppers who abandoned a cart said extra costs like shipping, tax or fees were too high. Slow delivery, not trusting the site with card details, and being forced to create an account came next.",
+        table: {
+          caption: 'Top reasons shoppers abandon carts, and the email that answers each one',
+          head: ['Reason', 'Share of shoppers', 'What to say in the email'],
+          rows: [
+            ['Extra costs too high (shipping, tax, fees)', '40%', 'Show the full total, or your free shipping line'],
+            ['Delivery too slow', '20%', 'Give a real delivery date'],
+            ["Didn't trust the site with card details", '19%', 'Show reviews and how you take payment'],
+            ['Had to create an account', '18%', 'Link to guest checkout'],
+            ['Checkout too long or complicated', '17%', 'Link straight to the filled cart'],
+            ['Website errors or crashes', '17%', 'Invite them to reply for help'],
+            ['Returns policy not good enough', '13%', 'Put your returns policy in one line'],
+          ],
+          note: `Source for the reasons: [Baymard Institute cart abandonment research](${BAYMARD}), which also puts the average abandonment rate at about 70% across 50 studies. Excludes shoppers who were just browsing. The last column is my advice.`,
+        },
+        after: [
+          'Think of every abandoned cart as a shopping cart left in the middle of a parking lot. Somebody wanted that stuff enough to push it around. Then something got in the way, and they drove off. An abandoned cart email is you, politely, wheeling the cart back over to their car.',
         ],
       },
       {
         h: 'How do you set up abandoned cart emails on Shopify?',
         answer:
-          'Shopify includes a basic abandoned checkout email you can turn on in its settings. Tools like Klaviyo add more control: a series of several emails, product images, and rules that skip people who already bought. Either way, test it yourself with a real cart before you trust it.',
+          'Shopify has a ready-made "Recover abandoned cart" automation in its Messaging app. You pick the template, change the words, set the timing and turn it on. Klaviyo gives you more control, like a series of emails and rules that skip people who already bought.',
+        ordered: true,
+        items: [
+          'In your Shopify admin, open **Apps**, then **Messaging**.',
+          'Go to **Automations** and choose **Create automation**.',
+          'Pick the **Recover abandoned cart** template.',
+          'Change the subject line and the words, and check the product picture shows up.',
+          'Set how long it waits before it sends.',
+          'Turn it on, then leave a cart yourself to test it.',
+        ],
+        after: [
+          "Menus move around, so the names may be a little different when you look. Testing sounds boring. It is boring. It's also how you find out your \"last call\" email goes out after the order is already delivered.",
+          `Want to use Klaviyo? See [what Klaviyo costs in Canada](/blog/klaviyo-pricing) first. If you'd rather have it built, tested and tracked for you, that's part of my [email follow-up service](${EMAIL}), with a 90-day money-back guarantee.`,
+        ],
+      },
+      {
+        h: 'Should you offer a discount in an abandoned cart email?',
+        answer:
+          'Not always. A discount can win back price-sensitive shoppers, but if every abandoned cart gets one, regular shoppers learn to leave carts on purpose. Try the series without a discount first, and add one only to the last email if your margins allow it.',
         p: [
-          "Testing sounds boring. It is boring. It's also how you find out your \"last call\" email goes out after the order is already delivered.",
-          `If you'd rather have it built, tested and tracked for you, that's part of my [email follow-up service](${EMAIL}), with a 90-day money-back guarantee.`,
+          'Train your customers, or they will train you. Give a coupon to every abandoned cart and you will soon have a list full of professional cart-abandoners with a side hustle in coupons.',
         ],
       },
     ],
@@ -261,6 +294,14 @@ export const MORE_POSTS: Post[] = [
     },
     faq: [
       {
+        q: 'What is a good subject line for an abandoned cart email?',
+        a: '"You left something in your cart" is a safe first pick. It is short, true and clear. Add the product name or the shopper\'s first name if your email tool can fill it in, then test it against a second line.',
+      },
+      {
+        q: 'How long should an abandoned cart subject line be?',
+        a: 'Keep it under about 70 characters, and put the important words in the first 40 to 50. Phones cut off the rest.',
+      },
+      {
         q: 'What makes a good abandoned cart email?',
         a: 'A good abandoned cart email is short, shows the product the shopper left, has one clear button back to the cart, and answers the doubt that stopped them, like shipping or returns.',
       },
@@ -269,16 +310,20 @@ export const MORE_POSTS: Post[] = [
         a: 'Two or three is a good starting point. More than that tends to annoy shoppers more than it helps. Stop the series as soon as they buy.',
       },
       {
+        q: 'What is the difference between an abandoned cart and an abandoned checkout email?',
+        a: 'A cart email goes to someone who added an item but never started to pay. A checkout email goes to someone who started checkout, often typed in their email, and then stopped. Checkout shoppers were closer to buying, so send that one first if you only set up one.',
+      },
+      {
         q: 'What is the average cart abandonment rate?',
-        a: 'Baymard Institute puts the average online shopping cart abandonment rate at about 70%, based on 50 studies.',
+        a: `[Baymard Institute](${BAYMARD}) puts the average online shopping cart abandonment rate at about 70%, based on 50 studies.`,
       },
       {
         q: 'Are abandoned cart emails allowed in Canada?',
-        a: 'They can be, but consent matters. CASL requires permission to send commercial emails, so make sure shoppers agreed to hear from you, for example with a clear signup checkbox at checkout. See [CASL in plain words](/blog/email-marketing-for-small-business). This is general information, not legal advice.',
+        a: `Yes, if you follow CASL, Canada's anti-spam law. You need express consent (they said yes) or implied consent (such as a recent purchase), you must say who you are, and every email needs a working unsubscribe link. The [CRTC explains the consent rules](${CRTC}), and I cover them [in plain words here](/blog/email-marketing-for-small-business). This is general information, not legal advice.`,
       },
     ],
     bridge: `Losing shoppers at checkout? Start with a [free website audit](${AUDIT}). I'll show you where your store loses people and what I'd fix first.`,
-    next: 'email-marketing-for-small-business',
+    next: 'klaviyo-pricing',
   },
   {
     // primary: "wix vs squarespace" (590, KD 27)

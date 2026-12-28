@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -102,8 +103,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           </div>
           <aside className={styles.sideCard}>
             {g.cover && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={g.cover} alt={`${g.title}: video cover`} className={styles.cover} width={720} height={1280} />
+              <Image src={g.cover} alt={`${g.title}: video cover`} className={styles.cover} width={720} height={1280} sizes="320px" quality={85} loading="eager" />
             )}
             <dl className={styles.counts}>
               <div><dt>Prompts</dt><dd>{n}</dd></div>

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import AuditTrigger from '@/components/audit/AuditTrigger'
@@ -33,8 +34,7 @@ export default function GuidesIndex() {
               <li key={g.slug}>
                 <Link href={`/guides/${g.slug}`} className={styles.indexCard}>
                   {g.cover && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={g.cover} alt="" className={styles.indexCover} width={720} height={1280} />
+                    <Image src={g.cover} alt="" className={styles.indexCover} width={720} height={1280} sizes="140px" quality={85} />
                   )}
                   <div className={styles.indexBody}>
                     <div className={styles.indexMeta}>

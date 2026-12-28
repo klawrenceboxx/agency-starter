@@ -1,13 +1,15 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { CARD, buildVCard } from '@/lib/card'
 
-export const dynamic = 'force-dynamic'
+// Built once at deploy time and served from Vercel's cache, so the tap on "Save contact" is instant.
+export const dynamic = 'force-static'
 
 // "Save contact" download. Phones open a .vcf served as text/vcard straight into Contacts.
-export async function GET(req: Request) {
+export async function GET() {
   let photo: string | undefined
   try {
-    const res = await fetch(new URL(CARD.photo, req.url), { cache: 'force-cache' })
-    if (res.ok) photo = Buffer.from(await res.arrayBuffer()).toString('base64')
+    photo = readFileSync(path.join(process.cwd(), 'public', CARD.photo)).toString('base64')
   } catch {
     // No photo is fine; the contact still saves.
   }

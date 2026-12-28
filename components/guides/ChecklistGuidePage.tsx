@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import AuditTrigger from '@/components/audit/AuditTrigger'
 import GuidePdfForm from '@/components/guides/GuidePdfForm'
@@ -55,8 +56,7 @@ export default function ChecklistGuidePage({ g }: { g: Guide & { checklist: Guid
           </div>
           <aside className={styles.sideCard}>
             {g.cover && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={g.cover} alt={`${g.title}: video cover`} className={styles.cover} width={720} height={1280} />
+              <Image src={g.cover} alt={`${g.title}: video cover`} className={styles.cover} width={720} height={1280} sizes="320px" quality={85} loading="eager" />
             )}
             <dl className={styles.counts}>
               <div><dt>Phases</dt><dd>{c.phases.length}</dd></div>

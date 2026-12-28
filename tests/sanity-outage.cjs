@@ -30,7 +30,7 @@ const { startBrowser } = require('./helpers/browser.cjs')
   // Public reads never carry a token: an expired one makes Sanity refuse everything.
   process.env.SANITY_API_TOKEN = 'expired'
   let config
-  b.loader({ 'next-sanity': { createClient: (c) => { config = c } } })('sanity/client.ts')
+  b.loader({ '@sanity/client': { createClient: (c) => { config = c } } })('sanity/client.ts')
   assert.ok(!('token' in config) || config.token === undefined, 'no token on public reads')
 
   console.log('sanity outage: all checks passed')

@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import posthog from 'posthog-js'
+import { startPostHog } from '@/lib/analytics'
 
 // Starts PostHog product analytics once per visit. It stays off until
 // NEXT_PUBLIC_POSTHOG_KEY is set, so merging this changes nothing on its own.
@@ -17,8 +17,8 @@ export default function PostHogInit() {
   const skip = pathname.startsWith('/studio')
 
   useEffect(() => {
-    if (!KEY || skip || posthog.__loaded) return
-    posthog.init(KEY, {
+    if (!KEY || skip) return
+    startPostHog(KEY, {
       api_host: HOST,
       defaults: '2025-05-24',
       person_profiles: 'identified_only',

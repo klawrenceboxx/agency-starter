@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import JsonLd from '@/components/JsonLd'
 import { CHAMBER_LISTING_URL, COMPANY_LINKEDIN_URL, GOOGLE_PROFILE_URL, INSTAGRAM_URL, LINKEDIN_URL, PHONE_E164 } from '@/lib/site-config'
 import HomeHero from '@/components/home/HomeHero'
+import FeaturedIn from '@/components/home/FeaturedIn'
 import ProjectShowcase from '@/components/home/ProjectShowcase'
 import ProblemSection from '@/components/home/ProblemSection'
 import ServicesCore from '@/components/ServicesCore'
@@ -11,6 +12,9 @@ import FinalCta from '@/components/home/FinalCta'
 import HomeGuides from '@/components/home/HomeGuides'
 
 export const metadata: Metadata = {
+  title: { absolute: 'Web Design & Email Follow-Up in Vaughan | Boxx Automations' },
+  description:
+    'I build websites and automatic follow-up emails for small businesses in Vaughan and the GTA, so more visitors call, book or buy. Start with a free audit.',
   alternates: { canonical: '/' },
 }
 
@@ -37,6 +41,7 @@ export default function HomePage() {
         }}
       />
       <HomeHero />
+      <FeaturedIn />
       <ProjectShowcase />
       <ProblemSection />
       <section className="tinted">

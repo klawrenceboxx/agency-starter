@@ -13,6 +13,7 @@ export const FOOTER_SERVICE_LINKS: { href: string; label: string }[] = [
 
 export const FOOTER_BLOG_LINKS: { href: string; label: string }[] = [
   { href: '/blog/how-much-does-a-website-cost-in-canada', label: 'What a website costs in Canada' },
+  { href: '/blog/website-hosting-cost-canada', label: 'What website hosting costs in Canada' },
   { href: '/blog/how-much-does-seo-cost-in-canada', label: 'What SEO costs in Canada' },
   { href: '/blog/how-to-choose-a-web-designer', label: 'How to choose a web designer' },
   { href: '/blog/website-conversion-checklist-small-business', label: 'Website conversion checklist' },
@@ -37,6 +38,7 @@ export const SERVICE_TO_POSTS: Record<string, string[]> = {
 // Blog post slug -> service page slugs shown as "Related services".
 export const POST_TO_SERVICES: Record<string, string[]> = {
   'how-much-does-a-website-cost-in-canada': ['web-design-vaughan', 'web-design-markham'],
+  'website-hosting-cost-canada': ['web-design-vaughan', 'web-design-richmond-hill'],
   'how-much-does-seo-cost-in-canada': ['seo-vaughan'],
   'how-to-choose-a-web-designer': ['web-design-vaughan', 'web-design-richmond-hill'],
   'website-conversion-checklist-small-business': ['web-design-vaughan', 'email-marketing-automation'],

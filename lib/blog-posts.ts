@@ -8,6 +8,7 @@
 
 import { MORE_POSTS } from './blog-posts-more'
 import { KLAVIYO_POSTS } from './blog-posts-klaviyo'
+import { HOSTING_POSTS } from './blog-posts-hosting'
 
 export type Table = { caption: string; head: string[]; rows: string[][]; note?: string }
 export type Block = { h: string; answer?: string; p?: string[]; items?: string[]; ordered?: boolean; table?: Table; after?: string[] }
@@ -131,7 +132,7 @@ const BASE_POSTS: Post[] = [
           note: `Source: [Idea Marketing](${IDEA}), checked December 2026.`,
         },
         after: [
-          "On a builder like Wix or Squarespace, hosting is part of the plan. On Shopify, it's part of the Shopify plan.",
+          "On a builder like Wix or Squarespace, hosting is part of the plan. On Shopify, it's part of the Shopify plan. For prices by type, and what they jump to at renewal, see [what website hosting costs in Canada](/blog/website-hosting-cost-canada).",
           'Using Klaviyo for email? I broke down [what Klaviyo costs in Canada](/blog/klaviyo-pricing) at every list size.',
         ],
       },
@@ -815,6 +816,6 @@ const BASE_POSTS: Post[] = [
   },
 ]
 
-export const POSTS: Post[] = [...BASE_POSTS, ...MORE_POSTS, ...KLAVIYO_POSTS]
+export const POSTS: Post[] = [...BASE_POSTS, ...MORE_POSTS, ...KLAVIYO_POSTS, ...HOSTING_POSTS]
 
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug)

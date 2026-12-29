@@ -835,6 +835,10 @@ section {
   color: var(--muted);
   font-size: 15px;
 }
+.featured-in__list small {
+  color: var(--muted);
+  font-size: 13px;
+}
 .featured-in__list a:hover span {
   color: var(--p);
 }

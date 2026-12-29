@@ -17,14 +17,15 @@ const { ROOT, startBrowser } = require('./helpers/browser.cjs')
   const client = { init: (...a) => calls.push(['init', ...a]), capture: (...a) => calls.push(['capture', ...a]) }
   const start = async (key, pathname = '/') => {
     calls.length = 0
-    if (key) process.env.NEXT_PUBLIC_POSTHOG_KEY = key; else delete process.env.NEXT_PUBLIC_POSTHOG_KEY
+    if (key) process.env.NEXT_PUBLIC_BOXX_POSTHOG_KEY = key; else delete process.env.NEXT_PUBLIC_BOXX_POSTHOG_KEY
     const load = b.loader({ 'next/navigation': { usePathname: () => pathname }, 'posthog-js': { __esModule: true, default: client } })
     const { track } = load('lib/analytics.ts')
     await b.open(b.React.createElement(load('components/PostHogInit.tsx').default))
     return { track }
   }
 
-  // 2. No key (today): PostHog never starts. GA still gets every event.
+  // 2. No key (today): PostHog never starts, even while the old variable is still set. GA still gets every event.
+  process.env.NEXT_PUBLIC_POSTHOG_KEY = 'phc_old_name'
   let { track } = await start('')
   b.events.length = 0
   track('audit_open', { from: 'hero' })
@@ -33,7 +34,7 @@ const { ROOT, startBrowser } = require('./helpers/browser.cjs')
   assert.deepEqual(b.events, [['audit_open', { page_path: '/', from: 'hero' }]])
 
   // 3. With a key: starts once with the same settings, and keeps events fired while it downloads, in order.
-  process.env.NEXT_PUBLIC_POSTHOG_KEY = 'phc_test'
+  process.env.NEXT_PUBLIC_BOXX_POSTHOG_KEY = 'phc_test'
   const load = b.loader({ 'posthog-js': { __esModule: true, default: client } })
   const analytics = load('lib/analytics.ts')
   analytics.capturePostHog('too_early')

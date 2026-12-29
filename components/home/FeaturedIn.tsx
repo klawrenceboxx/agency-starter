@@ -14,6 +14,7 @@ export default function FeaturedIn() {
             <li key={f.url}>
               <Link href="/press">
                 <strong>{f.outlet}</strong>
+                {f.note && <small>{f.note}</small>}
                 <span>{f.title} &rarr;</span>
               </Link>
             </li>

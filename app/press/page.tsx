@@ -33,7 +33,10 @@ export default function PressPage() {
                   </a>
                   <br />
                   <small>{formatDate(p.date)}</small>
-                  <p>{p.summary}</p>
+                  <p>
+                    {p.summary}
+                    {p.note && ` ${p.note}`}
+                  </p>
                 </li>
               ))}
             </ul>

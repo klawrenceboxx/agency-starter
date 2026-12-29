@@ -44,12 +44,13 @@ const fmt = (d: string) =>
 const slugId = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 function words(post: Post) {
-  const blocks = [...post.sections, post.field]
+  const blocks = post.field ? [...post.sections, post.field] : post.sections
   const text = [
-    post.quickAnswer,
-    post.proofLine,
+    post.intro ?? '',
+    post.quickAnswer ?? '',
+    post.proofLine ?? '',
     ...blocks.flatMap((b) => [b.h, b.answer ?? '', ...(b.p ?? []), ...(b.items ?? []), ...(b.after ?? [])]),
-    ...post.faq.flatMap((f) => [f.q, f.a]),
+    ...(post.faq ?? []).flatMap((f) => [f.q, f.a]),
     post.bridge,
   ].join(' ')
   return plain(text).split(/\s+/).filter(Boolean).length
@@ -92,6 +93,12 @@ function PostBlock({ b }: { b: Block }) {
       )}
       {b.table && <DataTable t={b.table} />}
       {b.after?.map((t) => <p key={t}><Rich text={t} /></p>)}
+      {/* Opens full size on tap: small numbers in screenshots are hard to read on a phone. */}
+      {b.images?.map((im) => (
+        <a key={im.src} className="post-picture" href={im.src} target="_blank" rel="noopener">
+          <Image src={im.src} alt={im.alt} width={im.width} height={im.height} sizes="(max-width: 760px) 100vw, 760px" />
+        </a>
+      ))}
     </div>
   )
 }
@@ -102,7 +109,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://boxxautomations.space'
   const url = `${siteUrl}/blog/${post.slug}`
   const minutes = Math.max(1, Math.round(words(post) / 220))
-  const next = getPost(post.next)
+  const next = post.next ? getPost(post.next) : undefined
 
   return (
     <>
@@ -125,16 +132,18 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
           mainEntityOfPage: url,
         }}
       />
-      <JsonLd
-        type="FAQPage"
-        data={{
-          mainEntity: post.faq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
-          })),
-        }}
-      />
+      {post.faq && (
+        <JsonLd
+          type="FAQPage"
+          data={{
+            mainEntity: post.faq.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
+            })),
+          }}
+        />
+      )}
 
       <section className="dark page-hero">
         <div className="wrap">
@@ -149,23 +158,28 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
 
       <section>
         <article className="wrap local-body">
-          <div className="post-answer">
-            <span className="post-answer-label">Quick answer</span>
-            <p><Rich text={post.quickAnswer} /></p>
-          </div>
-          <p className="post-proof"><Rich text={post.proofLine} /></p>
+          {post.intro && <p className="post-proof"><Rich text={post.intro} /></p>}
+          {post.quickAnswer && (
+            <div className="post-answer">
+              <span className="post-answer-label">Quick answer</span>
+              <p><Rich text={post.quickAnswer} /></p>
+            </div>
+          )}
+          {post.proofLine && <p className="post-proof"><Rich text={post.proofLine} /></p>}
 
-          <DataTable t={post.mainTable} />
+          {post.mainTable && <DataTable t={post.mainTable} />}
 
-          <details className="post-toc">
-            <summary>On this page</summary>
-            <ul>
-              {[...post.sections, post.field].map((b) => (
-                <li key={b.h}><a href={`#${slugId(b.h)}`}>{b.h}</a></li>
-              ))}
-              <li><a href="#common-questions">Common questions</a></li>
-            </ul>
-          </details>
+          {post.field && post.faq && (
+            <details className="post-toc">
+              <summary>On this page</summary>
+              <ul>
+                {[...post.sections, post.field].map((b) => (
+                  <li key={b.h}><a href={`#${slugId(b.h)}`}>{b.h}</a></li>
+                ))}
+                <li><a href="#common-questions">Common questions</a></li>
+              </ul>
+            </details>
+          )}
 
           {post.sections.map((b, i) => (
             <Fragment key={b.h}>
@@ -180,19 +194,21 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
             </Fragment>
           ))}
 
-          <PostBlock b={post.field} />
+          {post.field && <PostBlock b={post.field} />}
 
-          <div className="local-block">
-            <h2 className="h2" id="common-questions">Common questions</h2>
-            <div className="local-faq">
-              {post.faq.map((f) => (
-                <details key={f.q}>
-                  <summary>{f.q}</summary>
-                  <p><Rich text={f.a} /></p>
-                </details>
-              ))}
+          {post.faq && (
+            <div className="local-block">
+              <h2 className="h2" id="common-questions">Common questions</h2>
+              <div className="local-faq">
+                {post.faq.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p><Rich text={f.a} /></p>
+                  </details>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="post-bridge">
             <p><Rich text={post.bridge} /></p>

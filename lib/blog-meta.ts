@@ -14,6 +14,7 @@ const KIND: Record<string, string> = {
   'website-hosting-cost-canada': 'Pricing',
   'klaviyo-vs-mailchimp': 'Comparison',
   'klaviyo-vs-omnisend': 'Comparison',
+  'find-a-format-that-gets-more-views': 'Content',
 }
 
 export const postKind = (slug: string) => KIND[slug] ?? 'Guide'
@@ -22,12 +23,13 @@ const strip = (t: string) =>
   t.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
 
 export function readMinutes(post: Post) {
-  const blocks = [...post.sections, post.field]
+  const blocks = post.field ? [...post.sections, post.field] : post.sections
   const text = [
-    post.quickAnswer,
-    post.proofLine,
+    post.intro ?? '',
+    post.quickAnswer ?? '',
+    post.proofLine ?? '',
     ...blocks.flatMap((b) => [b.h, b.answer ?? '', ...(b.p ?? []), ...(b.items ?? []), ...(b.after ?? [])]),
-    ...post.faq.flatMap((f) => [f.q, f.a]),
+    ...(post.faq ?? []).flatMap((f) => [f.q, f.a]),
     post.bridge,
   ].join(' ')
   return Math.max(1, Math.round(strip(text).split(/\s+/).filter(Boolean).length / 220))

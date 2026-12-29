@@ -9,9 +9,11 @@
 import { MORE_POSTS } from './blog-posts-more'
 import { KLAVIYO_POSTS } from './blog-posts-klaviyo'
 import { HOSTING_POSTS } from './blog-posts-hosting'
+import { CONTENT_POSTS } from './blog-posts-content'
 
 export type Table = { caption: string; head: string[]; rows: string[][]; note?: string }
-export type Block = { h: string; answer?: string; p?: string[]; items?: string[]; ordered?: boolean; table?: Table; after?: string[] }
+export type Picture = { src: string; alt: string; width: number; height: number }
+export type Block = { h: string; answer?: string; p?: string[]; items?: string[]; ordered?: boolean; table?: Table; after?: string[]; images?: Picture[] }
 export type Faq = { q: string; a: string }
 
 export type Post = {
@@ -19,18 +21,20 @@ export type Post = {
   metaTitle: string
   metaDescription: string
   h1: string
-  quickAnswer: string
-  proofLine: string
+  /** Plain opening line, for short posts that skip the quick answer, table and FAQ. */
+  intro?: string
+  quickAnswer?: string
+  proofLine?: string
   published: string
   updated: string
-  mainTable: Table
+  mainTable?: Table
   /** One line shown in a free-audit box partway down the post. */
   midCta?: string
   sections: Block[]
-  field: Block
-  faq: Faq[]
+  field?: Block
+  faq?: Faq[]
   bridge: string
-  next: string
+  next?: string
 }
 
 const AUDIT = '/audit'
@@ -816,6 +820,6 @@ const BASE_POSTS: Post[] = [
   },
 ]
 
-export const POSTS: Post[] = [...BASE_POSTS, ...MORE_POSTS, ...KLAVIYO_POSTS, ...HOSTING_POSTS]
+export const POSTS: Post[] = [...BASE_POSTS, ...MORE_POSTS, ...KLAVIYO_POSTS, ...HOSTING_POSTS, ...CONTENT_POSTS]
 
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug)

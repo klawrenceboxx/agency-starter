@@ -95,10 +95,25 @@ const clean = s => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g
 const errors = []
 const email = clean(b.email).toLowerCase()
 if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.push('invalid_email')
-const slug = clean(b.slug).toLowerCase()
+// Relaybox "Email gate" posts its standard lead payload ({ source: 'relaybox', email, username, ... })
+// to /webhook/boxx-guide?guide=<slug>. The guide comes from the URL; no marketing consent is implied.
+const q = $('Guide form webhook').first().json.query || {}
+const dm = b.source === 'relaybox'
+const slug = clean(dm ? q.guide : b.slug).toLowerCase()
 if (!cfg.guides[slug]) errors.push('unknown_guide')
 if (clean(b.company)) errors.push('honeypot') // bots fill the hidden field
-const lead = {
+const lead = dm ? {
+  email, slug,
+  email_marketing_consent: false,
+  consent_text: '',
+  source: 'instagram-dm',
+  page: '',
+  utm_source: 'instagram', utm_medium: 'dm', utm_campaign: slug, utm_content: 'email-gate',
+  resource: '',
+  channel: 'dm',
+  dlv: '',
+  first_touch: ('relaybox @' + clean(b.username)).slice(0, 600),
+} : {
   email, slug,
   email_marketing_consent: b.email_marketing_consent === true,
   consent_text: clean(b.consent_text).slice(0, 300),
@@ -159,8 +174,9 @@ if (L.email_marketing_consent) {
   row.consent_text = L.consent_text
 }
 return [{ json: { row, lead: Object.assign({}, L, { lead_id: row.lead_id }), send: !recentSame, reason: recentSame ? 'duplicate_within_window' : 'send_pdf',
-  // First request ever (no Guide Leads row yet): also send the one-time welcome email.
-  welcome: !ex } }]`), 5, 1)
+  // First request ever (no Guide Leads row yet) and opted in to the weekly email: also send the
+  // one-time welcome email. Relaybox DM leads never opt in, so they only get the PDF they asked for.
+  welcome: !ex && consent } }]`), 5, 1)
 
 A(code('Row only', "return [{ json: $input.first().json.row }]"), 6, 1)
 A(sheetsWrite('Save guide lead (upsert by email)', 'Guide Leads', 'appendOrUpdate', 'email'), 7, 1)
@@ -169,6 +185,9 @@ A(ifTrue('Send PDF email?', "={{ $('Decide').first().json.send }}"), 9, 1)
 
 A(code('Build PDF email', String.raw`const cfg = $('Config').first().json
 const L = $('Decide').first().json.lead
+// Only mention the weekly email to people who opted in (Relaybox DM leads never do).
+const optIn = $('Decide').first().json.row.email_marketing_consent === 'TRUE'
+const askedWhere = L.source === 'instagram-dm' ? 'in my Instagram DMs' : 'on boxxautomations.space'
 const g = cfg.guides[L.slug]
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 // Angus-style tags: guide number, which link, and a unique ID for this send (dlv).
@@ -196,8 +215,8 @@ const text = [
   'Kaleel',
   '',
   'BOXX Automations · ' + cfg.mailingAddress,
-  "You're getting this because you asked for this guide on boxxautomations.space.",
-  "You'll also get a weekly email from BOXX. Unsubscribe: " + unsub,
+  "You're getting this because you asked for this guide " + askedWhere + ".",
+  optIn ? "You'll also get a weekly email from BOXX. Unsubscribe: " + unsub : 'Unsubscribe: ' + unsub,
 ].join('\n')
 const btn = (href, label, bg, border) => '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-radius:10px;background:' + bg + ';border:1px solid ' + border + '"><a href="' + esc(href) + '" style="display:inline-block;padding:16px 26px;font:700 16px/1 Inter,Arial,Helvetica,sans-serif;color:#ffffff;text-decoration:none;border-radius:10px">' + label + '</a></td></tr></table>'
 const html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>' + esc(subject) + '</title></head>'
@@ -222,8 +241,8 @@ const html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewp
  + '</td></tr>'
  + '<tr><td style="font:400 16px/1.6 Inter,Arial,Helvetica,sans-serif;color:#ffffff;padding:28px 0 0">If you get stuck on anything, just reply here. It comes straight to me.<br>Kaleel</td></tr>'
  + '<tr><td style="font:400 12px/1.6 Inter,Arial,Helvetica,sans-serif;color:#8d7f9c;padding:32px 0 0;border-top:1px solid #2c1a3c">'
- +   'BOXX Automations · ' + esc(cfg.mailingAddress) + '<br>You&#39;re getting this because you asked for this guide on boxxautomations.space.<br>'
- +   'You&#39;ll also get a weekly email from BOXX. <a href="' + unsub + '" style="color:#d3a0ff">Unsubscribe</a>'
+ +   'BOXX Automations · ' + esc(cfg.mailingAddress) + '<br>You&#39;re getting this because you asked for this guide ' + askedWhere + '.<br>'
+ +   (optIn ? 'You&#39;ll also get a weekly email from BOXX. ' : '') + '<a href="' + unsub + '" style="color:#d3a0ff">Unsubscribe</a>'
  + '</td></tr></table></td></tr></table></body></html>'
 const common = {
   from: { email: cfg.fromEmail, name: cfg.fromName }, reply_to: { email: cfg.replyTo },
